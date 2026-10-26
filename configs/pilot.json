@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "Short feasibility run; use core.json for final comparisons.",
+  "sizes": [64, 128, 256],
+  "threads": [1, 2, 4],
+  "seed": 42,
+  "input": "random",
+  "tile": 16,
+  "warmup": 1,
+  "repeats": 3,
+  "atol": 0.001,
+  "rtol": 0.001
+}

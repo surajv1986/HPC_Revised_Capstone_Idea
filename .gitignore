@@ -1,0 +1,11 @@
+build*/
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+results/
+!results/.gitkeep
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+

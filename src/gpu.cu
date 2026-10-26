@@ -1,0 +1,229 @@
+#include "gpu.hpp"
+
+#include <cuda_runtime.h>
+
+#include <chrono>
+#include <limits>
+#include <stdexcept>
+#include <string>
+#include <utility>
+
+namespace matmul {
+namespace {
+
+constexpr unsigned kTile = 16;
+using Clock = std::chrono::steady_clock;
+
+void check_cuda(cudaError_t status, const char* operation) {
+    if (status != cudaSuccess) {
+        throw std::runtime_error(std::string(operation) + ": " +
+                                 cudaGetErrorString(status));
+    }
+}
+
+double elapsed_ms(Clock::time_point begin, Clock::time_point end) {
+    return std::chrono::duration<double, std::milli>(end - begin).count();
+}
+
+struct DeviceBuffer {
+    float* data = nullptr;
+    ~DeviceBuffer() {
+        // Destructors must also work while unwinding a failed CUDA operation.
+        if (data != nullptr) cudaFree(data);
+    }
+    DeviceBuffer() = default;
+    DeviceBuffer(const DeviceBuffer&) = delete;
+    DeviceBuffer& operator=(const DeviceBuffer&) = delete;
+
+    void allocate(std::size_t bytes) {
+        check_cuda(cudaMalloc(reinterpret_cast<void**>(&data), bytes), "cudaMalloc");
+    }
+};
+
+struct Event {
+    cudaEvent_t value = nullptr;
+    ~Event() {
+        if (value != nullptr) cudaEventDestroy(value);
+    }
+    Event() = default;
+    Event(const Event&) = delete;
+    Event& operator=(const Event&) = delete;
+
+    void create() { check_cuda(cudaEventCreate(&value), "cudaEventCreate"); }
+};
+
+__global__ void basic_matmul(const float* a, const float* b, float* c,
+                             std::size_t n) {
+    const std::size_t row = static_cast<std::size_t>(blockIdx.y) * blockDim.y +
+                            threadIdx.y;
+    const std::size_t col = static_cast<std::size_t>(blockIdx.x) * blockDim.x +
+                            threadIdx.x;
+    if (row < n && col < n) {
+        float sum = 0.0f;
+        for (std::size_t k = 0; k < n; ++k) {
+            sum += a[row * n + k] * b[k * n + col];
+        }
+        c[row * n + col] = sum;
+    }
+}
+
+template <unsigned Tile>
+__global__ void tiled_matmul(const float* a, const float* b, float* c,
+                             std::size_t n) {
+    __shared__ float as[Tile][Tile];
+    __shared__ float bs[Tile][Tile];
+    const unsigned tx = threadIdx.x;
+    const unsigned ty = threadIdx.y;
+    const std::size_t row = static_cast<std::size_t>(blockIdx.y) * Tile + ty;
+    const std::size_t col = static_cast<std::size_t>(blockIdx.x) * Tile + tx;
+    const std::size_t tile_count = n / Tile + (n % Tile != 0);
+    float sum = 0.0f;
+
+    // Even threads outside the last partial output tile visit every barrier.
+    // Invalid loads write zero so partial input tiles have defined contents.
+    for (std::size_t q = 0; q < tile_count; ++q) {
+        const std::size_t a_col = q * Tile + tx;
+        const std::size_t b_row = q * Tile + ty;
+        as[ty][tx] = (row < n && a_col < n) ? a[row * n + a_col] : 0.0f;
+        bs[ty][tx] = (b_row < n && col < n) ? b[b_row * n + col] : 0.0f;
+        __syncthreads();
+
+        for (unsigned k = 0; k < Tile; ++k) {
+            sum += as[ty][k] * bs[k][tx];
+        }
+        // No thread may overwrite a shared tile until all readers finish.
+        __syncthreads();
+    }
+    if (row < n && col < n) c[row * n + col] = sum;
+}
+
+void launch(GpuVariant variant, dim3 grid, const float* a, const float* b,
+            float* c, std::size_t n) {
+    const dim3 block(kTile, kTile);
+    switch (variant) {
+        case GpuVariant::Basic:
+            basic_matmul<<<grid, block>>>(a, b, c, n);
+            break;
+        case GpuVariant::Tiled:
+            tiled_matmul<kTile><<<grid, block>>>(a, b, c, n);
+            break;
+        default:
+            throw std::invalid_argument("Unknown GPU variant");
+    }
+    check_cuda(cudaGetLastError(), "CUDA kernel launch");
+}
+
+}  // namespace
+
+struct GpuRunner::Impl {
+    std::size_t n;
+    std::size_t bytes;
+    const float* host_a;
+    const float* host_b;
+    DeviceBuffer a;
+    DeviceBuffer b;
+    DeviceBuffer c;
+    Event start;
+    Event stop;
+    dim3 grid;
+    double setup_duration_ms = 0.0;
+    std::string name;
+    int runtime = 0;
+    int driver = 0;
+
+    Impl(std::size_t size, int tile, const float* input_a, const float* input_b)
+        : n(size), bytes(0), host_a(input_a), host_b(input_b) {
+        const auto begin = Clock::now();
+        if (tile != static_cast<int>(kTile)) {
+            throw std::invalid_argument("The core CUDA profile requires --tile 16");
+        }
+        if (n == 0 || input_a == nullptr || input_b == nullptr) {
+            throw std::invalid_argument("CUDA inputs require n > 0 and non-null buffers");
+        }
+        const auto limit = std::numeric_limits<std::size_t>::max();
+        if (n > limit / n || n * n > limit / sizeof(float)) {
+            throw std::invalid_argument("CUDA matrix dimensions overflow the byte size");
+        }
+        bytes = n * n * sizeof(float);
+
+        int count = 0;
+        check_cuda(cudaGetDeviceCount(&count), "cudaGetDeviceCount");
+        if (count == 0) throw std::runtime_error("No CUDA-capable device is available");
+        check_cuda(cudaSetDevice(0), "cudaSetDevice(0)");
+        cudaDeviceProp properties{};
+        check_cuda(cudaGetDeviceProperties(&properties, 0), "cudaGetDeviceProperties");
+        name = properties.name;
+        check_cuda(cudaRuntimeGetVersion(&runtime), "cudaRuntimeGetVersion");
+        check_cuda(cudaDriverGetVersion(&driver), "cudaDriverGetVersion");
+
+        const auto blocks = n / kTile + (n % kTile != 0);
+        if (blocks > static_cast<std::size_t>(properties.maxGridSize[0]) ||
+            blocks > static_cast<std::size_t>(properties.maxGridSize[1]) ||
+            blocks > std::numeric_limits<unsigned>::max()) {
+            throw std::invalid_argument("Matrix exceeds the CUDA device's 2D grid limits");
+        }
+        if (properties.maxThreadsPerBlock < static_cast<int>(kTile * kTile) ||
+            properties.sharedMemPerBlock < 2 * kTile * kTile * sizeof(float)) {
+            throw std::runtime_error("CUDA device cannot execute the 16x16 core profile");
+        }
+        grid = dim3(static_cast<unsigned>(blocks), static_cast<unsigned>(blocks));
+        a.allocate(bytes);
+        b.allocate(bytes);
+        c.allocate(bytes);
+        start.create();
+        stop.create();
+        check_cuda(cudaMemcpy(a.data, host_a, bytes, cudaMemcpyHostToDevice),
+                   "initial A host-to-device copy");
+        check_cuda(cudaMemcpy(b.data, host_b, bytes, cudaMemcpyHostToDevice),
+                   "initial B host-to-device copy");
+        check_cuda(cudaDeviceSynchronize(), "CUDA setup completion");
+        setup_duration_ms = elapsed_ms(begin, Clock::now());
+    }
+
+    GpuTimings run(GpuVariant variant, float* output) {
+        if (output == nullptr) throw std::invalid_argument("CUDA output buffer is null");
+
+        // Scope 1: a single multiplication of resident inputs. Event creation,
+        // initial uploads, output download, and validation are outside this.
+        check_cuda(cudaEventRecord(start.value), "cudaEventRecord(start)");
+        launch(variant, grid, a.data, b.data, c.data, n);
+        check_cuda(cudaEventRecord(stop.value), "cudaEventRecord(stop)");
+        check_cuda(cudaEventSynchronize(stop.value), "resident kernel completion");
+        float kernel_duration_ms = 0.0f;
+        check_cuda(cudaEventElapsedTime(&kernel_duration_ms, start.value, stop.value),
+                   "cudaEventElapsedTime");
+
+        // Scope 2: a separate complete offload operation. Synchronous pageable
+        // host copies deliberately model the project's ordinary vector inputs.
+        // Complete any prior device work before this timer begins.
+        check_cuda(cudaDeviceSynchronize(), "pre-operation synchronisation");
+        const auto begin = Clock::now();
+        check_cuda(cudaMemcpy(a.data, host_a, bytes, cudaMemcpyHostToDevice),
+                   "A host-to-device copy");
+        check_cuda(cudaMemcpy(b.data, host_b, bytes, cudaMemcpyHostToDevice),
+                   "B host-to-device copy");
+        launch(variant, grid, a.data, b.data, c.data, n);
+        check_cuda(cudaMemcpy(output, c.data, bytes, cudaMemcpyDeviceToHost),
+                   "C device-to-host copy and kernel completion");
+        check_cuda(cudaDeviceSynchronize(), "offload operation completion");
+        const auto end = Clock::now();
+        return {static_cast<double>(kernel_duration_ms), elapsed_ms(begin, end)};
+    }
+};
+
+GpuRunner::GpuRunner(std::size_t n, int tile, const float* a, const float* b)
+    : impl_(std::make_unique<Impl>(n, tile, a, b)) {}
+GpuRunner::~GpuRunner() = default;
+GpuRunner::GpuRunner(GpuRunner&&) noexcept = default;
+GpuRunner& GpuRunner::operator=(GpuRunner&&) noexcept = default;
+
+GpuTimings GpuRunner::run(GpuVariant variant, float* c) {
+    if (!impl_) throw std::logic_error("Cannot run a moved-from GpuRunner");
+    return impl_->run(variant, c);
+}
+double GpuRunner::setup_ms() const { return impl_->setup_duration_ms; }
+std::string GpuRunner::device_name() const { return impl_->name; }
+int GpuRunner::runtime_version() const { return impl_->runtime; }
+int GpuRunner::driver_version() const { return impl_->driver; }
+
+}  // namespace matmul

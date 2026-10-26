@@ -1,0 +1,76 @@
+#include "gpu.hpp"
+#include "matmul.hpp"
+
+#include <algorithm>
+#include <cstddef>
+#include <exception>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+
+void check_fixture(const matmul::Inputs& inputs,
+                   const std::vector<double>& expected,
+                   double atol, double rtol,
+                   const std::string& label) {
+    matmul::GpuRunner runner(inputs.n, 16, inputs.a.data(), inputs.b.data());
+    for (const auto variant : {matmul::GpuVariant::Basic, matmul::GpuVariant::Tiled}) {
+        std::vector<float> c(inputs.a.size());
+        // Check each invocation independently. Poison the host buffer again so
+        // a missing download cannot pass by retaining a previous valid result.
+        for (int invocation = 0; invocation < 2; ++invocation) {
+            std::fill(c.begin(), c.end(), std::numeric_limits<float>::quiet_NaN());
+            runner.run(variant, c.data());
+            const auto check = matmul::validate(c, expected, atol, rtol);
+            if (!check.passed) {
+                const auto name = variant == matmul::GpuVariant::Basic ? "basic" : "tiled";
+                throw std::runtime_error(label + " / " + name +
+                                         " / invocation " + std::to_string(invocation + 1) +
+                                         ": failed full-matrix comparison");
+            }
+        }
+    }
+}
+
+}  // namespace
+
+int main() {
+    try {
+        // The documented hand calculation is independent of the reference code.
+        const matmul::Inputs manual{2, {1, 2, 3, 4}, {5, 6, 7, 8}};
+        check_fixture(manual, {19, 22, 43, 50}, 0, 0, "manual 2x2");
+
+        for (const std::size_t n : {1u, 17u, 31u, 33u, 257u}) {
+            const auto random = matmul::make_inputs(n, 42, matmul::InputKind::Random);
+            check_fixture(random, matmul::reference_fp64(random), 1e-3, 1e-3,
+                          "seeded mixed-sign random n=" + std::to_string(n));
+
+            // Build expected structured results directly rather than invoking
+            // another matrix multiplication implementation as the oracle.
+            auto identity = random;
+            identity.b.assign(n * n, 0.0f);
+            for (std::size_t i = 0; i < n; ++i) identity.b[i * n + i] = 1.0f;
+            check_fixture(identity, std::vector<double>(random.a.begin(), random.a.end()),
+                          0, 0, "A times I n=" + std::to_string(n));
+
+            auto zero = random;
+            zero.b.assign(n * n, 0.0f);
+            check_fixture(zero, std::vector<double>(n * n, 0.0),
+                          0, 0, "A times zero n=" + std::to_string(n));
+
+            matmul::Inputs ones{n, std::vector<float>(n * n, 1.0f),
+                               std::vector<float>(n * n, 1.0f)};
+            check_fixture(ones, std::vector<double>(n * n, static_cast<double>(n)),
+                          0, 0, "ones n=" + std::to_string(n));
+        }
+        std::cout << "CUDA basic and tiled checks passed: manual, random, identity, "
+                     "zero, ones, and partial tiles through n=257.\n";
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr << "CUDA correctness failure: " << error.what() << '\n';
+        return 1;
+    }
+}

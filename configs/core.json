@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "Frozen core grid; CUDA variants require --include-cuda.",
+  "sizes": [256, 512, 1024, 2048],
+  "threads": [1, 2, 4, 8],
+  "seed": 42,
+  "input": "random",
+  "tile": 16,
+  "warmup": 1,
+  "repeats": 5,
+  "atol": 0.001,
+  "rtol": 0.001
+}
