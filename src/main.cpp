@@ -65,10 +65,11 @@ struct Options {
     int threads = 1, tile = 16, warmup = 1, repeats = 5;
     std::uint32_t seed = 42;
     std::string input = "random";
+    std::string profile_scope = "kernel";
     double atol = 1e-3, rtol = 1e-3;
     fs::path output_dir = "results/manual";
     fs::path reference;
-    bool save_inputs = false, prepare_only = false;
+    bool save_inputs = false, prepare_only = false, profile_only = false;
 };
 struct Trial {
     double cpu_ms = 0, kernel_ms = 0, operation_ms = 0;
@@ -182,13 +183,15 @@ void help() {
       "  --tile 16         fixed core CUDA block/tile size\n"
       "  --seed S          uint32 seed, default 42\n"
       "  --input random|identity|zero|ones|manual    default random\n"
-      "  --warmup W        untimed calls, default 1\n"
-      "  --repeats R       measured calls, default 5\n"
+      "  --warmup W        untimed calls outside capture, default 1\n"
+      "  --repeats R       measured trials or captured kernel launches, default 5\n"
       "  --atol X --rtol X numerical tolerance, defaults 0.001 each\n"
       "  --reference FILE  little-endian FP64 N*N reference (otherwise computed)\n"
       "  --output-dir DIR  result directory, default results/manual\n"
       "  --save-inputs     write A.f32 and B.f32 as well as C.f32\n"
       "  --prepare-only    write inputs and metadata without multiplication\n"
+      "  --profile-only    CUDA profiler capture with no benchmark rows\n"
+      "  --profile-scope kernel|operation  capture scope, default kernel\n"
       "  --help --version\n\n"
       "Artifacts: timings.csv, validation.json, metadata.json, matrix.json, C.f32.\n"
       "Exit codes: 0 success; 2 argument/runtime error; 3 numerical failure.\n"
@@ -202,6 +205,7 @@ Options parse(int argc, char** argv) {
         if (!seen.insert(flag).second) throw std::invalid_argument("Duplicate option: " + flag);
         if (flag == "--save-inputs") { options.save_inputs = true; continue; }
         if (flag == "--prepare-only") { options.prepare_only = true; continue; }
+        if (flag == "--profile-only") { options.profile_only = true; continue; }
         if (i + 1 >= argc) throw std::invalid_argument("Missing value for " + flag);
         const std::string value = argv[++i];
         if (flag == "--variant") options.variant = value;
@@ -212,6 +216,7 @@ Options parse(int argc, char** argv) {
         else if (flag == "--warmup") options.warmup = static_cast<int>(integer(value, flag, 1000));
         else if (flag == "--repeats") options.repeats = static_cast<int>(integer(value, flag, 1000));
         else if (flag == "--input") options.input = value;
+        else if (flag == "--profile-scope") options.profile_scope = value;
         else if (flag == "--atol") options.atol = tolerance(value, flag);
         else if (flag == "--rtol") options.rtol = tolerance(value, flag);
         else if (flag == "--output-dir") options.output_dir = fs::u8path(value);
@@ -225,6 +230,14 @@ Options parse(int argc, char** argv) {
     if (options.threads < 1 || options.repeats < 1) throw std::invalid_argument("Threads and repeats must be positive");
     if (options.tile != 16) throw std::invalid_argument("The frozen core profile supports --tile 16 only");
     if (options.prepare_only && !options.reference.empty()) throw std::invalid_argument("--reference does not apply to --prepare-only");
+    if (options.prepare_only && options.profile_only)
+        throw std::invalid_argument("--profile-only cannot be combined with --prepare-only");
+    if (options.profile_only && options.variant.rfind("cuda-", 0) != 0)
+        throw std::invalid_argument("--profile-only requires cuda-basic or cuda-tiled");
+    if (seen.count("--profile-scope") && !options.profile_only)
+        throw std::invalid_argument("--profile-scope requires --profile-only");
+    if (options.profile_scope != "kernel" && options.profile_scope != "operation")
+        throw std::invalid_argument("--profile-scope must be kernel or operation");
     if (!options.prepare_only && options.variant != "omp" && options.threads != 1)
         throw std::invalid_argument("--threads only applies to the omp variant; use 1 for other variants");
 #ifndef MATMUL_HAS_CUDA
@@ -269,7 +282,8 @@ void write_validation(const Options& options, const matmul::Validation& result, 
 }
 void write_metadata(const Options& options, const std::string& hash, double setup_ms, double reference_ms,
                     const std::string& source, const std::string& ref_hash, int actual,
-                    const std::string& device = "", int runtime = 0, int driver = 0) {
+                    const std::string& device = "", int runtime = 0, int driver = 0,
+                    int captured_launches = 0) {
     auto out = output_file(options.output_dir / "metadata.json");
     std::string cpu = environment("PROCESSOR_IDENTIFIER");
     if (cpu.empty()) {
@@ -289,7 +303,7 @@ void write_metadata(const Options& options, const std::string& hash, double setu
 #endif
     const bool gpu = options.variant.rfind("cuda-", 0) == 0 && !options.prepare_only;
     out << "{\n  \"schema_version\": 1,\n  \"version\": " << quote(MATMUL_VERSION)
-        << ",\n  \"mode\": " << quote(options.prepare_only ? "prepare" : "benchmark")
+        << ",\n  \"mode\": " << quote(options.prepare_only ? "prepare" : (options.profile_only ? "profile" : "benchmark"))
         << ",\n  \"variant\": " << quote(options.variant) << ",\n  \"n\": " << options.n
         << ",\n  \"seed\": " << options.seed << ",\n  \"input\": " << quote(options.input)
         << ",\n  \"input_hash\": " << quote(hash)
@@ -330,6 +344,21 @@ void write_metadata(const Options& options, const std::string& hash, double setu
         << ",\n  \"device\": " << (device.empty() ? "null" : quote(device))
         << ",\n  \"cuda_runtime_version\": " << (gpu ? std::to_string(runtime) : "null")
         << ",\n  \"cuda_driver_version\": " << (gpu ? std::to_string(driver) : "null")
+        << ",\n  \"profiling\": {\n"
+        << "    \"enabled\": " << boolean(options.profile_only)
+        << ",\n    \"capture_api\": " << (options.profile_only ? quote("cudaProfilerStart/cudaProfilerStop") : "null")
+        << ",\n    \"scope\": " << (options.profile_only ? quote(options.profile_scope) : "null")
+        << ",\n    \"captured_launches\": " << captured_launches
+        << ",\n    \"launch_count_semantics\": " << (options.profile_only ? quote("application launches; external profilers may replay launches for metric collection") : "null")
+        << ",\n    \"captured_operations\": " << (options.profile_only && options.profile_scope == "operation" ? captured_launches : 0)
+        << ",\n    \"capture_scope\": " << (options.profile_only ? quote(options.profile_scope == "kernel" ?
+               "resident-input selected kernel launches and checked device completion only" :
+               "sequential complete H2D(A,B), selected kernel, D2H(C) and checked completion operations") : "null")
+        << ",\n    \"excluded_from_capture\": " << (options.profile_only ? quote(options.profile_scope == "kernel" ?
+               "input/reference generation, context/allocation/initial upload, resident warmup, D2H output download, validation and artifact writes" :
+               "input/reference generation, context/allocation/initial upload, resident warmup, validation and artifact writes") : "null")
+        << ",\n    \"output_validation\": " << (options.profile_only ? quote("each resident warmup output before capture; the final captured output after capture") : "null")
+        << ",\n    \"benchmark_rows_written\": " << (options.profile_only ? "false" : "null") << "\n  }"
         << ",\n  \"timing_scopes\": {\n"
         << "    \"cpu_ms\": \"multiplication and OpenMP completion; monotonic host clock\",\n"
         << "    \"kernel_ms\": \"one resident-input launch; CUDA events and event completion\",\n"
@@ -438,19 +467,46 @@ int main(int argc, char** argv) {
             overall.relative_frobenius_error = std::max(overall.relative_frobenius_error, trial.validation.relative_frobenius_error);
             actual_threads = trial.threads_actual;
         };
-        for (int i = 0; i < options.warmup; ++i) collect(run());
         std::vector<Trial> trials;
-        for (int i = 0; i < options.repeats; ++i) { trials.push_back(run()); collect(trials.back()); }
+        int captured_launches = 0;
+#ifdef MATMUL_HAS_CUDA
+        if (options.profile_only) {
+            const auto variant = options.variant == "cuda-basic" ? matmul::GpuVariant::Basic : matmul::GpuVariant::Tiled;
+            for (int i = 0; i < options.warmup; ++i) {
+                gpu->run_resident(variant, c.data());
+                Trial warmup;
+                warmup.threads_actual = 0;
+                warmup.validation = matmul::validate(c, reference, options.atol, options.rtol);
+                collect(warmup);
+            }
+            // Profile only a kernel whose warmup outputs passed correctness.
+            if (overall.passed) {
+                gpu->profile(variant, options.repeats, c.data(), options.profile_scope == "kernel" ?
+                             matmul::GpuProfileScope::Kernel : matmul::GpuProfileScope::Operation);
+                captured_launches = options.repeats;
+                Trial captured;
+                captured.threads_actual = 0;
+                captured.validation = matmul::validate(c, reference, options.atol, options.rtol);
+                collect(captured);
+            }
+        } else
+#endif
+        {
+            for (int i = 0; i < options.warmup; ++i) collect(run());
+            for (int i = 0; i < options.repeats; ++i) { trials.push_back(run()); collect(trials.back()); }
+        }
         write_binary(options.output_dir / "C.f32", c);
         write_manifest(options, hash, true);
         write_validation(options, overall, source, checked);
-        write_metadata(options, hash, setup_ms, reference_ms, source, ref_hash, actual_threads, device, runtime, driver);
-        write_csv(options, hash, trials, setup_ms, overall.passed);
+        write_metadata(options, hash, setup_ms, reference_ms, source, ref_hash, actual_threads, device, runtime, driver, captured_launches);
+        write_csv(options, hash, trials, setup_ms, overall.passed && !options.profile_only);
         std::cout << "{\"validation_passed\":" << boolean(overall.passed) << ",\"variant\":" << quote(options.variant)
+                  << ",\"mode\":" << quote(options.profile_only ? "profile" : "benchmark")
                   << ",\"n\":" << options.n << ",\"input_hash\":" << quote(hash)
                   << ",\"max_abs_error\":" << json_number(overall.max_abs_error)
                   << ",\"relative_frobenius_error\":" << json_number(overall.relative_frobenius_error)
-                  << ",\"measured_trials\":" << trials.size() << ",\"output_dir\":" << quote(fs::absolute(options.output_dir).u8string()) << "}\n";
+                  << ",\"measured_trials\":" << trials.size() << ",\"captured_launches\":" << captured_launches
+                  << ",\"output_dir\":" << quote(fs::absolute(options.output_dir).u8string()) << "}\n";
         return overall.passed ? 0 : 3;
     } catch (const std::exception& error) {
         std::cerr << "matmul_bench: " << error.what() << '\n';

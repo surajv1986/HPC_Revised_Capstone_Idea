@@ -35,6 +35,29 @@ void check_fixture(const matmul::Inputs& inputs,
     }
 }
 
+void check_profile_api() {
+    const auto inputs = matmul::make_inputs(17, 42, matmul::InputKind::Random);
+    const auto expected = matmul::reference_fp64(inputs);
+    matmul::GpuRunner runner(inputs.n, 16, inputs.a.data(), inputs.b.data());
+    std::vector<float> c(inputs.a.size());
+    for (auto variant : {matmul::GpuVariant::Basic, matmul::GpuVariant::Tiled}) {
+        std::fill(c.begin(), c.end(), std::numeric_limits<float>::quiet_NaN());
+        runner.run_resident(variant, c.data());
+        if (!matmul::validate(c, expected, 1e-3, 1e-3).passed)
+            throw std::runtime_error("Resident profile warmup output is incorrect");
+        for (auto scope : {matmul::GpuProfileScope::Kernel, matmul::GpuProfileScope::Operation}) {
+            std::fill(c.begin(), c.end(), std::numeric_limits<float>::quiet_NaN());
+            runner.profile(variant, 2, c.data(), scope);
+            if (!matmul::validate(c, expected, 1e-3, 1e-3).passed)
+                throw std::runtime_error("Captured profile output is incorrect");
+        }
+    }
+    bool rejected = false;
+    try { runner.profile(matmul::GpuVariant::Basic, 0, c.data()); }
+    catch (const std::invalid_argument&) { rejected = true; }
+    if (!rejected) throw std::runtime_error("Profile API accepted zero launches");
+}
+
 }  // namespace
 
 int main() {
@@ -66,6 +89,7 @@ int main() {
             check_fixture(ones, std::vector<double>(n * n, static_cast<double>(n)),
                           0, 0, "ones n=" + std::to_string(n));
         }
+        check_profile_api();
         std::cout << "CUDA basic and tiled checks passed: manual, random, identity, "
                      "zero, ones, and partial tiles through n=257.\n";
         return 0;

@@ -1,15 +1,23 @@
 # CPU and GPU optimisation of matrix multiplication
 
-A C++17/OpenMP/CUDA capstone starter based on the supplied `Matrix_Multiplication_HPC_Project.pptx`. It computes square row-major FP32 `C = A x B` and saves correctness and timing evidence.
+A C++17/OpenMP/CUDA capstone implementation based on the supplied `Matrix_Multiplication_HPC_Project.pptx`. It computes square row-major FP32 `C = A x B` and saves correctness, benchmark and profiler evidence.
 
 | Version | Implementation | Current verification |
 | --- | --- | --- |
 | V0 | Serial C++, ijk dot products | Built and tested locally |
 | V1 | OpenMP, static row ownership | Built and tested locally |
-| V2 | Basic CUDA, one output per thread | Source and tests implemented; real CUDA build/run pending |
-| V3 | CUDA shared-memory tiles, 16x16 | Source and partial-tile tests implemented; real CUDA build/run pending |
+| V2 | Basic CUDA, one output per thread | Compiled and tested on a real GPU through WSL2 |
+| V3 | CUDA shared-memory tiles, 16x16 | Compiled and tested on a real GPU, including partial tiles |
 
-The local CPU build uses GCC 15.1 and OpenMP. `nvidia-smi` detects an RTX 3050 Ti Laptop GPU with 4096 MiB. No `nvcc` was found in PATH or the standard CUDA Toolkit location. GPU timings, sanitizer checks and profiling are still to be collected. This is an implemented and tested CPU starting point, not a completed capstone submission.
+On 29 October 2026, all four versions compiled and ran on the laptop's RTX 3050 Ti (4096 MiB), using Ubuntu 24.04 under WSL2, GCC 13.3 and a project-local CUDA 12.8.93 toolchain. All 13 CTests, 20 Python tests and 36 independent NumPy checks passed. The complete core grid passed 28 configurations and 140 measured trials, generating all five plots. Real Nsight Systems captures succeeded for both CUDA variants, including verification of exported kernel/copy events. Hardware-counter access and Compute Sanitizer instrumentation were restricted in this local environment; they remain explicit verification gaps. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
+
+The native Windows CPU build also works with GCC 15.1/OpenMP. A native Windows CUDA toolchain is separate from the tested WSL route. Live Kaggle execution must still verify its own compiler, GPU and profiler permissions.
+
+## Kaggle execution
+
+Import [the Kaggle notebook](notebooks/Kaggle_HPC_Runbook.ipynb), attach the supplied source ZIP as a private Kaggle Input, select a GPU accelerator and run the cells in order. The notebook detects the actual GPU architecture, executes a real CUDA smoke test, builds/tests all four versions, validates outputs and runs benchmark/profiling stages. It records unavailable tools and denied permissions explicitly.
+
+[Kaggle commands and profiling guide](docs/KAGGLE_RUNBOOK.md) contains the full command sequence, optional user-space Nsight setup, compatibility checks and output download instructions. [The PowerPoint runbook](artifacts/Kaggle_HPC_Run_and_Profile.pptx) provides copyable commands and the evidence each tool should produce.
 
 ## Start on this Windows laptop
 
@@ -80,7 +88,9 @@ The plotting script creates `summary.csv` plus available runtime, CPU scaling, G
 - GPU operation timing includes H2D copies, a separate kernel launch, D2H copy and completion.
 - Setup and reference preparation have separate metadata timings. Validation and file output stay outside compute timing.
 
-Each GPU trial executes two kernels, one for each timing scope. Subtracting their times is not a direct transfer measurement. CPU speedup uses serial compute/OMP compute; GPU offload speedup uses serial compute/GPU transfer-inclusive operation; tiling speedup uses basic kernel/tiled kernel. GFLOPS uses `2*N^3/(median_seconds*1e9)` with an explicit timing scope. CPU and GPU offload comparisons need the same host/session.
+Each GPU benchmark trial executes two kernels, one for each timing scope. Subtracting their times is not a direct transfer measurement. CPU speedup uses serial compute/OMP compute; GPU offload speedup uses serial compute/GPU transfer-inclusive operation; tiling speedup uses basic kernel/tiled kernel. GFLOPS uses `2*N^3/(median_seconds*1e9)` with an explicit timing scope. CPU and GPU offload comparisons need the same host/session.
+
+For focused profiling, `--profile-only --profile-scope kernel|operation` captures only the selected region using `cudaProfilerStart`/`cudaProfilerStop`. Setup/reference generation, warm-up and validation stay outside capture. Kernel scope uses resident inputs; operation scope includes H2D, one kernel, D2H and completion per repeat. Profiling writes **no benchmark timing rows**. See `scripts/profile_project.py` for commands and evidence classification.
 
 ## Three-member, one-month execution
 
@@ -92,4 +102,4 @@ Each GPU trial executes two kernels, one for each timing scope. Subtracting thei
 
 Use **week 1** for a working CPU pilot and real GPU execution, **week 2** for full correctness and code/configuration freeze, **week 3** for final measurements/profiling, and **week 4** for independent reproduction and report/demo. Keep the final few days for fixes. Dates assume 26 October 2026 kickoff and must be reconciled with the official deadline.
 
-Read [the detailed team plan](docs/TEAM_PLAN.md), [gaps and fixes](docs/GAPS_AND_FIXES.md), [GPU and profiling instructions](docs/GPU_AND_PROFILING.md), and [report template](docs/REPORT_TEMPLATE.md). The important unresolved items are GPU toolchain execution, profiler access, the official rubric/deadline and final full-grid measurements. Kubernetes, distributed execution and model training are outside the proposed scope.
+Read [the detailed team plan](docs/TEAM_PLAN.md), [gaps and fixes](docs/GAPS_AND_FIXES.md), [GPU and profiling instructions](docs/GPU_AND_PROFILING.md), and [report template](docs/REPORT_TEMPLATE.md). The remaining submission work includes a live Kaggle campaign, any required restricted profiling/sanitizer evidence, the official rubric/deadline and the team's report/demo. Kubernetes, distributed execution and model training remain outside the proposed scope.

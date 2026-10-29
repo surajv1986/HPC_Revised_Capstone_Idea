@@ -84,10 +84,34 @@ if(BUILD_TESTING)
     --warmup 1 --repeats 2 --output-dir "${CMAKE_CURRENT_BINARY_DIR}/test-results/omp")
   add_test(NAME cli_reject_invalid_size COMMAND matmul_bench --variant serial --n 0)
   set_tests_properties(cli_reject_invalid_size PROPERTIES WILL_FAIL TRUE)
+  add_test(NAME cli_reject_profile_cpu COMMAND matmul_bench --variant serial --n 2 --profile-only)
+  add_test(NAME cli_reject_profile_prepare COMMAND matmul_bench --prepare-only --profile-only)
+  add_test(NAME cli_reject_profile_scope_without_mode COMMAND matmul_bench --profile-scope kernel)
+  add_test(NAME cli_reject_invalid_profile_scope COMMAND matmul_bench --variant cuda-basic --profile-only --profile-scope invalid)
+  set_tests_properties(cli_reject_profile_cpu cli_reject_profile_prepare
+    cli_reject_profile_scope_without_mode cli_reject_invalid_profile_scope PROPERTIES WILL_FAIL TRUE)
   if(MATMUL_ENABLE_CUDA)
     add_executable(test_cuda tests/test_cuda.cpp)
     target_link_libraries(test_cuda PRIVATE matmul_core matmul_gpu)
     add_test(NAME cuda_correctness COMMAND test_cuda)
     set_tests_properties(cuda_correctness PROPERTIES LABELS "cuda")
+    add_executable(test_profile_output tests/test_profile_output.cpp)
+    add_test(NAME cli_profile_kernel COMMAND matmul_bench --variant cuda-basic --n 17
+      --profile-only --profile-scope kernel --warmup 1 --repeats 2
+      --output-dir "${CMAKE_CURRENT_BINARY_DIR}/test-results/profile-kernel")
+    add_test(NAME cli_profile_operation COMMAND matmul_bench --variant cuda-tiled --n 17
+      --profile-only --profile-scope operation --warmup 1 --repeats 2
+      --output-dir "${CMAKE_CURRENT_BINARY_DIR}/test-results/profile-operation")
+    add_test(NAME cli_profile_kernel_artifacts COMMAND test_profile_output
+      "${CMAKE_CURRENT_BINARY_DIR}/test-results/profile-kernel" kernel)
+    add_test(NAME cli_profile_operation_artifacts COMMAND test_profile_output
+      "${CMAKE_CURRENT_BINARY_DIR}/test-results/profile-operation" operation)
+    set_tests_properties(cli_profile_kernel_artifacts PROPERTIES DEPENDS cli_profile_kernel)
+    set_tests_properties(cli_profile_operation_artifacts PROPERTIES DEPENDS cli_profile_operation)
+    set_tests_properties(cli_profile_kernel cli_profile_operation cli_profile_kernel_artifacts
+      cli_profile_operation_artifacts PROPERTIES LABELS "cuda;profile")
+  else()
+    add_test(NAME cli_reject_profile_without_cuda COMMAND matmul_bench --variant cuda-basic --n 2 --profile-only)
+    set_tests_properties(cli_reject_profile_without_cuda PROPERTIES WILL_FAIL TRUE)
   endif()
 endif()

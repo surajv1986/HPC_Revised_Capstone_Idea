@@ -1,10 +1,10 @@
 # Project gaps and fixes
 
-Review date: **26 October 2026**. The PowerPoint is a proposal, not evidence of completed experiments. The screenshots show program guidance allowing a multicore laptop or free online resources. The exact grading rubric, final deadline and any required minimum speedup are still unverified.
+Initial review: **26 October 2026**; update: **29 October 2026**. The original PowerPoint is a proposal. All four kernels have now compiled and passed real GPU correctness tests locally through WSL2. Nsight Systems captures succeeded. Local counter permission and WSL sanitizer-debugger restrictions remain, as does live Kaggle execution. See [current verification evidence](IMPLEMENTATION_STATUS.md) and [the Kaggle runbook](KAGGLE_RUNBOOK.md). The exact grading rubric, final deadline and any required minimum speedup are still unverified.
 
 | Priority | Gap or risk | Fix and owner | Checkpoint |
 | --- | --- | --- | --- |
-| Critical | CUDA build has not been demonstrated | B establishes a supported CUDA toolkit/host-compiler pair and runs both kernels. Local `nvidia-smi` reports an RTX 3050 Ti Laptop GPU, 4096 MiB, driver 610.60; `nvcc` was not found in PATH or the standard toolkit directory | 28 Oct setup; 1 Nov real execution |
+| Resolved locally | CUDA build originally had not been demonstrated | Real CUDA 12.8.93/GCC 13.3 build and both kernels now pass on the RTX 3050 Ti through Ubuntu 24.04/WSL2. Kaggle must establish its own compatible toolchain | Local gate passed 29 Oct |
 | Critical | Four-version scope depends on GPU access | Try local GPU first; keep a Linux/Colab route. If both fail by day 7, obtain a documented CPU-only scope change from the supervisor | 1 Nov |
 | High | Slide 26 describes a rubric that was not supplied | C obtains the official rubric, deadline, submission format and profiling requirements. General program advice about laptop use does not by itself approve dropping CUDA | First team meeting |
 | High | A baseline may run but produce the wrong output | Exact 2x2/identity/zero/ones checks, mixed-sign random tests, full FP64 reference and independent NumPy verification; test nonmultiples of 16 | Before accepting timings |
@@ -17,7 +17,7 @@ Review date: **26 October 2026**. The PowerPoint is a proposal, not evidence of 
 | Medium | Requested OpenMP threads can differ from actual threads | Save the observed team size. Runner limits the configured sweep to allowed CPUs when known. Check physical cores/hybrid cores manually before interpreting efficiency | Pilot metadata |
 | Medium | Fixed execution order and laptop heat can bias trials | Keep per-config raw rows, inspect order/variability, repeat the campaign in reverse order if a conclusion is marginal. Do not cherry-pick fastest samples | Week 3 |
 | Medium | Raw files or matrix data may overwrite an earlier campaign | Use a new results directory for each campaign. Archive config, metadata, binary/source identity and all validation outputs alongside CSV | Every run |
-| Medium | Version control and team integration are not established | A creates the shared Git repository, tags the experiment freeze and checks source identity in metadata. Starter does not publish or create a remote automatically | Day 1 |
+| Medium | Team review and experiment freeze still need coordination | The private GitHub repository exists. A tags the reviewed experiment freeze and checks source identity in metadata; every member independently reproduces another member's work | Before final measurements |
 | Medium | A naive strided serial baseline can inflate apparent GPU advantage | Describe its exact ijk implementation and matching CPU flags. Conclusions apply to these kernels, not to optimized BLAS or complete neural-network training. An optimized-library context measurement is optional after the core is complete | Report review |
 | Medium | Matrix buffers alone understate memory use | At N=2048, A+B+C are 48 MiB, but a FP64 reference adds 32 MiB. NumPy conversions, runtime contexts and temporary buffers raise peak memory further. Record measured process/device usage separately | Final metadata |
 

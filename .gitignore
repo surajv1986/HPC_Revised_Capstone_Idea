@@ -8,4 +8,5 @@ results/
 *.ncu-rep
 *.nsys-rep
 *.sqlite
+artifacts/hpc_source.zip*
 

@@ -1,6 +1,7 @@
 #include "gpu.hpp"
 
 #include <cuda_runtime.h>
+#include <cuda_profiler_api.h>
 
 #include <chrono>
 #include <limits>
@@ -209,6 +210,51 @@ struct GpuRunner::Impl {
         const auto end = Clock::now();
         return {static_cast<double>(kernel_duration_ms), elapsed_ms(begin, end)};
     }
+
+    void run_resident(GpuVariant variant, float* output) {
+        if (output == nullptr) throw std::invalid_argument("CUDA output buffer is null");
+        launch(variant, grid, a.data, b.data, c.data, n);
+        check_cuda(cudaDeviceSynchronize(), "resident warmup completion");
+        check_cuda(cudaMemcpy(output, c.data, bytes, cudaMemcpyDeviceToHost),
+                   "resident warmup output download");
+    }
+
+    void profile(GpuVariant variant, int launches, float* output, GpuProfileScope scope) {
+        if (output == nullptr) throw std::invalid_argument("CUDA output buffer is null");
+        if (launches < 1) throw std::invalid_argument("Profile launch count must be positive");
+        if (variant != GpuVariant::Basic && variant != GpuVariant::Tiled)
+            throw std::invalid_argument("Unknown GPU variant");
+        if (scope != GpuProfileScope::Kernel && scope != GpuProfileScope::Operation)
+            throw std::invalid_argument("Unknown GPU profile scope");
+        check_cuda(cudaDeviceSynchronize(), "pre-profile completion");
+        check_cuda(cudaProfilerStart(), "cudaProfilerStart");
+        try {
+            for (int i = 0; i < launches; ++i) {
+                if (scope == GpuProfileScope::Operation) {
+                    check_cuda(cudaMemcpy(a.data, host_a, bytes, cudaMemcpyHostToDevice),
+                               "profiled A host-to-device copy");
+                    check_cuda(cudaMemcpy(b.data, host_b, bytes, cudaMemcpyHostToDevice),
+                               "profiled B host-to-device copy");
+                }
+                launch(variant, grid, a.data, b.data, c.data, n);
+                if (scope == GpuProfileScope::Operation) {
+                    check_cuda(cudaMemcpy(output, c.data, bytes, cudaMemcpyDeviceToHost),
+                               "profiled C device-to-host copy");
+                    check_cuda(cudaDeviceSynchronize(), "profiled offload operation completion");
+                }
+            }
+            check_cuda(cudaDeviceSynchronize(), "profiled resident kernels completion");
+        } catch (...) {
+            // Close a started capture even when a launch/completion failed.
+            // Preserve the original CUDA exception during cleanup.
+            cudaProfilerStop();
+            throw;
+        }
+        check_cuda(cudaProfilerStop(), "cudaProfilerStop");
+        if (scope == GpuProfileScope::Kernel)
+            check_cuda(cudaMemcpy(output, c.data, bytes, cudaMemcpyDeviceToHost),
+                       "profile output download after capture");
+    }
 };
 
 GpuRunner::GpuRunner(std::size_t n, int tile, const float* a, const float* b)
@@ -220,6 +266,16 @@ GpuRunner& GpuRunner::operator=(GpuRunner&&) noexcept = default;
 GpuTimings GpuRunner::run(GpuVariant variant, float* c) {
     if (!impl_) throw std::logic_error("Cannot run a moved-from GpuRunner");
     return impl_->run(variant, c);
+}
+
+void GpuRunner::run_resident(GpuVariant variant, float* c) {
+    if (!impl_) throw std::logic_error("Cannot run a moved-from GpuRunner");
+    impl_->run_resident(variant, c);
+}
+
+void GpuRunner::profile(GpuVariant variant, int launches, float* c, GpuProfileScope scope) {
+    if (!impl_) throw std::logic_error("Cannot run a moved-from GpuRunner");
+    impl_->profile(variant, launches, c, scope);
 }
 double GpuRunner::setup_ms() const { return impl_->setup_duration_ms; }
 std::string GpuRunner::device_name() const { return impl_->name; }

@@ -38,7 +38,7 @@ All members should explain C = AB, the four timing scopes and the correctness ru
 
 ## Working rhythm
 
-Use a shared Git repository with short reviewed changes. No remote repository has been created by this starter. Have a brief daily check-in covering completed evidence, today's task and blockers. Review integration together twice a week. Keep raw results immutable and give every campaign its own directory. Share profiler files and the final dataset outside Git if they are large.
+Use the [private project repository](https://github.com/surajv1986/HPC_Revised_Capstone_Idea) with short reviewed changes. Have a brief daily check-in covering completed evidence, today's task and blockers. Review integration together twice a week. Keep raw results immutable and give every campaign its own directory. Share profiler files and the final dataset outside Git if they are large. The 29 October local WSL GPU verification completes the first-week local execution milestone; Kaggle execution and its profiler permissions still need session-specific checks.
 
 ## Completion checklist
 
