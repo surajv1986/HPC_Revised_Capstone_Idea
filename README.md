@@ -77,9 +77,12 @@ Random inputs are deterministic FP32 values in [-1,1). The C++ engine uses `mt19
 
 Validation checks every element for finiteness and `abs(C-Cref) <= 1e-3 + 1e-3*abs(Cref)`. Exact fixtures use zero error in the independent checker. Tests include manual, identity, zero, ones and mixed-sign random inputs, with boundary dimensions 1,17,31,33,257. Each CLI warm-up and measured call validates its output outside the timer. The independent Python check verifies the saved final matrix. Any failure excludes that configuration from accepted benchmark evidence.
 
-## Real-data use case
+## Real-data use cases
 
-[`usecase/`](usecase/README.md) runs the same four kernels on MovieLens 100K: item-to-item movie similarity (`S = X X^T`) and recommendation scoring (`P = R S`), checked against an FP64 reference and scored with precision@10. It reads real matrices through `matmul_bench --input file --a A.f32 --b B.f32`.
+[`usecase/`](usecase/README.md) runs the same four kernels on public data, reading real matrices through `matmul_bench --input file --a A.f32 --b B.f32`:
+
+- [MovieLens 100K recommendations](usecase/movielens/README.md): movie-to-movie similarity `S = X X^T` and scores `P = R S`, checked against FP64 and scored with precision@10.
+- [Football Expected Threat](usecase/football/README.md): StatsBomb World Cup 2022 events on pitch grids of 256 to 2,048 zones; a chain of 9 dense products per grid.
 
 ## Outputs and timing interpretation
 

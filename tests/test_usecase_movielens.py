@@ -7,7 +7,7 @@ import unittest
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "usecase"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "usecase" / "movielens"))
 from movielens_similarity import (centre_users, item_vectors, overlap, pad, precision_at_k, rating_matrix,
                                   size_subset, top_k)
 

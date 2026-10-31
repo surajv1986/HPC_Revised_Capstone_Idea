@@ -25,7 +25,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import urllib.request
 import zipfile
@@ -33,7 +32,9 @@ import zipfile
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+sys.path.insert(0, str(HERE.parent))
+from kernels import add_speedups, find_binary, multiply, resolve_variants  # noqa: E402
+
 DATA_URL = "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
 N_USERS, N_ITEMS = 943, 1682
 EXPECTED_ROWS = {"u.data": 100_000, "u1.base": 80_000, "u1.test": 20_000}
@@ -140,75 +141,11 @@ def precision_at_k(recommended: np.ndarray, test: np.ndarray, k: int, threshold:
     return float(np.mean(hits)) if hits else 0.0
 
 
-# ---------------------------------------------------------------- kernels
-# Build folders used by the project's scripts, CUDA-capable ones first.
-BUILD_DIRS = ("build-slurm-gpu", "build-cuda", "build-kaggle", "build-slurm-cpu", "build-cmake", "build")
-
-
-def find_binary(requested: str | None) -> Path:
-    if requested:
-        candidates = [Path(requested)]
-    else:
-        candidates = [ROOT / folder / sub / name for folder in BUILD_DIRS for sub in ("", "Release")
-                      for name in ("matmul_bench", "matmul_bench.exe")]
-    for path in candidates:
-        if path.is_file():
-            usage = subprocess.run([str(path), "--help"], capture_output=True, text=True).stdout
-            if "|file" not in usage:
-                raise ValueError(f"{path} was built before --input file existed; rebuild it from this branch "
-                                 f"(cmake --build {path.parent}) or pass --binary")
-            return path.resolve()
-    raise ValueError("matmul_bench not found in " + ", ".join(BUILD_DIRS) +
-                     "; build the project first (see usecase/README.md) or pass --binary")
-
-
-def cuda_available(binary: Path, scratch: Path) -> bool:
-    probe = subprocess.run([str(binary), "--variant", "cuda-basic", "--n", "2", "--input", "manual", "--warmup", "0",
-                            "--repeats", "1", "--output-dir", str(scratch / "cuda-probe")], capture_output=True, text=True)
-    return probe.returncode == 0
-
-
-def write_problem(directory: Path, a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    """Write A/B FP32 inputs and the FP64 reference of exactly those FP32 values; return the reference."""
-    directory.mkdir(parents=True, exist_ok=True)
-    a.astype("<f4").tofile(directory / "A.f32")
-    b.astype("<f4").tofile(directory / "B.f32")
-    reference = a.astype(np.float64) @ b.astype(np.float64)
-    reference.astype("<f8").tofile(directory / "reference.f64")
-    return reference
-
-
-def run_kernel(binary: Path, variant: str, threads: int, n: int, problem: Path, output: Path,
-               warmup: int, repeats: int) -> dict:
-    command = [str(binary), "--variant", variant, "--n", str(n), "--threads", str(threads if variant == "omp" else 1),
-               "--input", "file", "--a", str(problem / "A.f32"), "--b", str(problem / "B.f32"),
-               "--reference", str(problem / "reference.f64"), "--warmup", str(warmup), "--repeats", str(repeats),
-               "--output-dir", str(output)]
-    print(f"  {variant:<10} N={n:<5}", end="", flush=True)
-    result = subprocess.run(command, capture_output=True, text=True)
-    if result.returncode not in (0, 3):
-        raise RuntimeError(f"matmul_bench failed ({result.returncode}): {result.stderr.strip()}")
-    summary = json.loads(result.stdout.strip().splitlines()[-1])
-    with (output / "timings.csv").open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream))
-    def median(field: str) -> float | None:
-        values = [float(r[field]) for r in rows if r.get(field)]
-        return float(np.median(values)) if values else None
-    record = {"variant": variant, "n": n, "threads": int(rows[0]["threads_actual"]) if rows and rows[0]["threads_actual"] else 1,
-              "validation_passed": summary["validation_passed"], "max_abs_error": summary["max_abs_error"],
-              "cpu_ms": median("cpu_ms"), "kernel_ms": median("kernel_ms"), "operation_ms": median("operation_ms"),
-              "trials": len(rows)}
-    record["compute_ms"] = record["cpu_ms"] if variant in ("serial", "omp") else record["kernel_ms"]
-    print(f" {record['compute_ms']:10.2f} ms  valid={summary['validation_passed']}", flush=True)
-    c = np.fromfile(output / "C.f32", dtype="<f4").reshape(n, n)
-    return {**record, "c": c}
-
-
 # ---------------------------------------------------------------- pipeline
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--binary", help="matmul_bench executable (default: first found in the project's build folders)")
-    parser.add_argument("--data-dir", default=str(HERE / "data"), help="Where ml-100k/ lives or is downloaded")
+    parser.add_argument("--data-dir", default=str(HERE.parent / "data" / "movielens"), help="Where ml-100k/ lives or is downloaded")
     parser.add_argument("--output-dir", help="Default: usecase/results/<UTC timestamp>")
     parser.add_argument("--variants", default="auto", help="Comma list, or auto = serial,omp (+ CUDA if built)")
     parser.add_argument("--threads", type=int, default=min(8, os.cpu_count() or 1), help="OpenMP threads")
@@ -222,13 +159,10 @@ def main() -> int:
     try:
         binary = find_binary(args.binary)
         sizes = sorted({int(value) for value in args.sizes.split(",")})
-        output = Path(args.output_dir) if args.output_dir else HERE / "results" / dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        output = Path(args.output_dir) if args.output_dir else HERE.parent / "results" / "movielens" / dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         output = output.resolve()
         output.mkdir(parents=True, exist_ok=False)
-        if args.variants == "auto":
-            variants = ["serial", "omp"] + (["cuda-basic", "cuda-tiled"] if cuda_available(binary, output) else [])
-        else:
-            variants = args.variants.split(",")
+        variants = resolve_variants(args.variants, binary, output)
         folder = ensure_dataset(Path(args.data_dir).resolve())
         train, test = read_ratings(folder / "u1.base"), read_ratings(folder / "u1.test")
         titles = read_titles(folder / "u.item")
@@ -242,15 +176,16 @@ def main() -> int:
         for n in sorted(set(sizes) | {FULL_N}):
             items, users = size_subset(ratings, n)
             x = item_vectors(centred[np.ix_(users, items)])          # items x users
-            problem = output / f"similarity-n{n}" / "inputs"
-            reference = write_problem(problem, pad(x, n), pad(x.T, n))
+            a, b = pad(x, n), pad(x.T, n)
+            reference = a.astype(np.float64) @ b.astype(np.float64)
             useful = 2.0 * len(items) * len(users) * len(items)
             ref_top = top_k(reference[:len(items), :len(items)], np.eye(len(items), dtype=bool), args.k)
             print(f"Similarity N={n}: {len(items)} movies x {len(users)} users", flush=True)
             for variant in variants:
-                run = run_kernel(binary, variant, args.threads, n, problem, output / f"similarity-n{n}" / variant,
-                                 args.warmup, args.repeats)
-                block = run.pop("c")[:len(items), :len(items)]
+                c, run = multiply(binary, variant, a, b, output / f"similarity-n{n}" / variant, threads=args.threads,
+                                  warmup=args.warmup, repeats=args.repeats, reference=reference,
+                                  keep=args.keep_matrices, label="similarity")
+                block = c[:len(items), :len(items)]
                 run.update(stage="similarity", movies=len(items), users=len(users),
                            useful_gflops=useful / (run["compute_ms"] * 1e6),
                            neighbour_overlap=overlap(top_k(block, np.eye(len(items), dtype=bool), args.k), ref_top))
@@ -262,17 +197,18 @@ def main() -> int:
 
         # Stage 2: scores P = R * S for every user at N = 2,048, from the FP64 similarity rounded to FP32
         # so every variant multiplies identical inputs.
-        problem = output / "scoring-n2048" / "inputs"
-        reference = write_problem(problem, pad(centred, FULL_N), pad(full_reference, FULL_N))
+        a, b = pad(centred, FULL_N), pad(full_reference, FULL_N)
+        reference = a.astype(np.float64) @ b.astype(np.float64)
         seen = ratings > 0
         ref_recs = top_k(reference[:N_USERS, :N_ITEMS], seen, args.k)
         popularity_recs = top_k(np.broadcast_to(seen.sum(axis=0).astype(float), seen.shape), seen, args.k)
         print("Scoring N=2048: 943 users x 1682 movies", flush=True)
         recommendations = {}
         for variant in variants:
-            run = run_kernel(binary, variant, args.threads, FULL_N, problem, output / "scoring-n2048" / variant,
-                             args.warmup, args.repeats)
-            recs = top_k(run.pop("c")[:N_USERS, :N_ITEMS], seen, args.k)
+            c, run = multiply(binary, variant, a, b, output / "scoring-n2048" / variant, threads=args.threads,
+                              warmup=args.warmup, repeats=args.repeats, reference=reference,
+                              keep=args.keep_matrices, label="scoring")
+            recs = top_k(c[:N_USERS, :N_ITEMS], seen, args.k)
             recommendations[variant] = recs
             run.update(stage="scoring", movies=N_ITEMS, users=N_USERS,
                        useful_gflops=2.0 * N_USERS * N_ITEMS * N_ITEMS / (run["compute_ms"] * 1e6),
@@ -288,9 +224,6 @@ def main() -> int:
                     "similar_to": {"movie": titles[DEMO_ITEM - 1], "neighbours": [titles[i] for i in neighbours]},
                     "recommended_for_user": {"user": DEMO_USER, "movies": [titles[i] for i in recommendations[demo_variant][DEMO_USER - 1]]}}
         write_outputs(output, records, quality, examples, args, binary, variants)
-        if not args.keep_matrices:
-            for path in [*output.rglob("*.f32"), *output.rglob("*.f64")]:
-                path.unlink()
         failed = [r for r in records if not r["validation_passed"]]
         print(f"\nPrecision@{args.k}: FP64 reference {quality['precision_at_k_reference_fp64']:.3f}, "
               f"popularity baseline {quality['precision_at_k_popularity_baseline']:.3f}")
@@ -307,10 +240,7 @@ def write_outputs(output: Path, records: list[dict], quality: dict, examples: di
     fields = ["stage", "n", "movies", "users", "variant", "threads", "trials", "validation_passed", "max_abs_error",
               "cpu_ms", "kernel_ms", "operation_ms", "compute_ms", "useful_gflops", "speedup_vs_serial",
               "neighbour_overlap", "recommendation_overlap", "precision_at_k"]
-    serial = {(r["stage"], r["n"]): r["compute_ms"] for r in records if r["variant"] == "serial"}
-    for record in records:
-        base = serial.get((record["stage"], record["n"]))
-        record["speedup_vs_serial"] = base / record["compute_ms"] if base else None
+    add_speedups(records, ("stage", "n"))
     with (output / "usecase_results.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
