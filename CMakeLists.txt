@@ -90,6 +90,20 @@ if(BUILD_TESTING)
   add_test(NAME cli_reject_invalid_profile_scope COMMAND matmul_bench --variant cuda-basic --profile-only --profile-scope invalid)
   set_tests_properties(cli_reject_profile_cpu cli_reject_profile_prepare
     cli_reject_profile_scope_without_mode cli_reject_invalid_profile_scope PROPERTIES WILL_FAIL TRUE)
+  # --input file: the manual fixture written by --prepare-only is read back as external A/B files.
+  set(_file_inputs "${CMAKE_CURRENT_BINARY_DIR}/test-results/file-inputs")
+  add_test(NAME cli_prepare_file_inputs COMMAND matmul_bench --prepare-only --n 2 --input manual --output-dir "${_file_inputs}")
+  set_tests_properties(cli_prepare_file_inputs PROPERTIES FIXTURES_SETUP matmul_file_inputs)
+  add_test(NAME cli_file_input_serial COMMAND matmul_bench --variant serial --n 2 --input file
+    --a "${_file_inputs}/A.f32" --b "${_file_inputs}/B.f32" --warmup 0 --repeats 1
+    --output-dir "${CMAKE_CURRENT_BINARY_DIR}/test-results/file-serial")
+  add_test(NAME cli_reject_file_wrong_size COMMAND matmul_bench --variant serial --n 3 --input file
+    --a "${_file_inputs}/A.f32" --b "${_file_inputs}/B.f32" --output-dir "${CMAKE_CURRENT_BINARY_DIR}/test-results/file-bad")
+  set_tests_properties(cli_file_input_serial cli_reject_file_wrong_size PROPERTIES FIXTURES_REQUIRED matmul_file_inputs)
+  add_test(NAME cli_reject_file_without_paths COMMAND matmul_bench --variant serial --n 2 --input file)
+  add_test(NAME cli_reject_paths_without_file COMMAND matmul_bench --variant serial --n 2 --a A.f32 --b B.f32)
+  set_tests_properties(cli_reject_file_wrong_size cli_reject_file_without_paths cli_reject_paths_without_file
+    PROPERTIES WILL_FAIL TRUE)
   if(MATMUL_ENABLE_CUDA)
     add_executable(test_cuda tests/test_cuda.cpp)
     target_link_libraries(test_cuda PRIVATE matmul_core matmul_gpu)

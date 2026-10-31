@@ -69,6 +69,7 @@ struct Options {
     double atol = 1e-3, rtol = 1e-3;
     fs::path output_dir = "results/manual";
     fs::path reference;
+    fs::path a_file, b_file;
     bool save_inputs = false, prepare_only = false, profile_only = false;
 };
 struct Trial {
@@ -148,6 +149,29 @@ std::vector<double> read_reference(const fs::path& path, std::size_t elements) {
         if (!std::isfinite(value)) throw std::invalid_argument("FP64 reference contains a non-finite value");
     return values;
 }
+std::vector<float> read_input(const fs::path& path, std::size_t elements, const char* name) {
+    if (fs::file_size(path) != elements * sizeof(float))
+        throw std::invalid_argument(std::string(name) + " input size must be exactly N*N*4 bytes: " + path.u8string());
+    std::vector<float> values(elements);
+    std::ifstream in(path, std::ios::binary);
+    in.exceptions(std::ios::badbit | std::ios::failbit);
+    in.read(reinterpret_cast<char*>(values.data()), static_cast<std::streamsize>(elements * sizeof(float)));
+    if (!host_is_little_endian()) {
+        for (auto& value : values) {
+            auto* bytes = reinterpret_cast<unsigned char*>(&value);
+            std::reverse(bytes, bytes + sizeof(float));
+        }
+    }
+    for (float value : values)
+        if (!std::isfinite(value)) throw std::invalid_argument(std::string(name) + " input contains a non-finite value");
+    return values;
+}
+matmul::Inputs load_inputs(const Options& options) {
+    if (options.input != "file")
+        return matmul::make_inputs(options.n, options.seed, matmul::parse_input_kind(options.input));
+    const auto count = matmul::checked_elements(options.n);
+    return matmul::Inputs{options.n, read_input(options.a_file, count, "A"), read_input(options.b_file, count, "B")};
+}
 std::string reference_hash(const std::vector<double>& reference) {
     std::uint64_t hash = 14695981039346656037ULL;
     for (double value : reference) {
@@ -182,7 +206,8 @@ void help() {
       "  --threads P       OpenMP requested threads, default 1\n"
       "  --tile 16         fixed core CUDA block/tile size\n"
       "  --seed S          uint32 seed, default 42\n"
-      "  --input random|identity|zero|ones|manual    default random\n"
+      "  --input random|identity|zero|ones|manual|file    default random\n"
+      "  --a FILE --b FILE little-endian FP32 N*N row-major inputs for --input file\n"
       "  --warmup W        untimed calls outside capture, default 1\n"
       "  --repeats R       measured trials or captured kernel launches, default 5\n"
       "  --atol X --rtol X numerical tolerance, defaults 0.001 each\n"
@@ -221,10 +246,19 @@ Options parse(int argc, char** argv) {
         else if (flag == "--rtol") options.rtol = tolerance(value, flag);
         else if (flag == "--output-dir") options.output_dir = fs::u8path(value);
         else if (flag == "--reference") options.reference = fs::u8path(value);
+        else if (flag == "--a") options.a_file = fs::u8path(value);
+        else if (flag == "--b") options.b_file = fs::u8path(value);
         else throw std::invalid_argument("Unknown option: " + flag);
     }
     matmul::checked_elements(options.n);
-    matmul::parse_input_kind(options.input);
+    if (options.input == "file") {
+        if (options.a_file.empty() || options.b_file.empty())
+            throw std::invalid_argument("--input file requires --a FILE and --b FILE");
+    } else {
+        matmul::parse_input_kind(options.input);
+        if (!options.a_file.empty() || !options.b_file.empty())
+            throw std::invalid_argument("--a and --b require --input file");
+    }
     if (options.variant != "serial" && options.variant != "omp" && options.variant != "cuda-basic" && options.variant != "cuda-tiled")
         throw std::invalid_argument("Unknown variant: " + options.variant);
     if (options.threads < 1 || options.repeats < 1) throw std::invalid_argument("Threads and repeats must be positive");
@@ -266,6 +300,9 @@ void invalidate_previous_results(const Options& options) {
         const auto path = options.output_dir / name;
         if (!options.reference.empty() && fs::exists(options.reference) && fs::exists(path) && fs::equivalent(options.reference, path))
             throw std::invalid_argument("The reference path conflicts with an output artifact: " + path.u8string());
+        for (const auto& input : {options.a_file, options.b_file})
+            if (!input.empty() && fs::exists(input) && fs::exists(path) && fs::equivalent(input, path))
+                throw std::invalid_argument("An --a/--b input conflicts with an output artifact; read inputs from another directory: " + path.u8string());
     }
     for (const char* name : names) fs::remove(options.output_dir / name);
 }
@@ -404,7 +441,7 @@ int main(int argc, char** argv) {
         // Clear performance rows before work, so a failed rerun cannot retain old timings.
         if (!options.prepare_only) write_csv(options, "", {}, 0, false);
         const auto setup_start = Clock::now();
-        const auto inputs = matmul::make_inputs(options.n, options.seed, matmul::parse_input_kind(options.input));
+        const auto inputs = load_inputs(options);
         std::vector<float> c(options.prepare_only ? 0 : matmul::checked_elements(options.n));
         double setup_ms = elapsed_ms(setup_start);
         const auto hash = matmul::input_hash(inputs);

@@ -77,6 +77,10 @@ Random inputs are deterministic FP32 values in [-1,1). The C++ engine uses `mt19
 
 Validation checks every element for finiteness and `abs(C-Cref) <= 1e-3 + 1e-3*abs(Cref)`. Exact fixtures use zero error in the independent checker. Tests include manual, identity, zero, ones and mixed-sign random inputs, with boundary dimensions 1,17,31,33,257. Each CLI warm-up and measured call validates its output outside the timer. The independent Python check verifies the saved final matrix. Any failure excludes that configuration from accepted benchmark evidence.
 
+## Real-data use case
+
+[`usecase/`](usecase/README.md) runs the same four kernels on MovieLens 100K: item-to-item movie similarity (`S = X X^T`) and recommendation scoring (`P = R S`), checked against an FP64 reference and scored with precision@10. It reads real matrices through `matmul_bench --input file --a A.f32 --b B.f32`.
+
 ## Outputs and timing interpretation
 
 Each campaign saves the configuration, hardware/environment metadata, source/binary hashes, per-configuration commands/logs, raw `benchmark.csv`, shared inputs/references, output matrices and validation records. Per-run matrix metadata states shape, dtype, row order and little-endian byte order. Read a saved output using `np.fromfile(path, dtype='<f4').reshape(n,n)`.

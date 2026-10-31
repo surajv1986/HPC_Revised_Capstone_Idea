@@ -1,0 +1,4 @@
+# MovieLens may not be redistributed; it is downloaded at run time.
+data/
+# Run outputs; archive final ones with scripts/archive_results.py if needed.
+results/
