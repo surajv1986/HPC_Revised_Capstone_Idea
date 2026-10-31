@@ -21,9 +21,29 @@ Initial review: **26 October 2026**; update: **29 October 2026**. The original P
 | Medium | A naive strided serial baseline can inflate apparent GPU advantage | Describe its exact ijk implementation and matching CPU flags. Conclusions apply to these kernels, not to optimized BLAS or complete neural-network training. An optimized-library context measurement is optional after the core is complete | Report review |
 | Medium | Matrix buffers alone understate memory use | At N=2048, A+B+C are 48 MiB, but a FP64 reference adds 32 MiB. NumPy conversions, runtime contexts and temporary buffers raise peak memory further. Record measured process/device usage separately | Final metadata |
 
+## Abstract alignment (31 October 2026)
+
+The submitted abstract (see README) was checked against the code. Items marked *needs a run* are implemented but have no saved evidence yet.
+
+| Abstract claim | Where it is implemented | Status |
+| --- | --- | --- |
+| Serial, OpenMP rows, basic CUDA, tiled CUDA | `src/matmul.cpp`, `src/gpu.cu` | Done; verified 29 Oct on RTX 3050 Ti |
+| Seeded N = 256 to 2,048; FP64 reference; manual fixtures, identities, boundary sizes, tolerances | `configs/core.json`, `src/main.cpp`, `scripts/validate.py` | Done |
+| One warm-up and five timed trials | `configs/core.json` (`warmup: 1`, `repeats: 5`) | Done |
+| CPU thread sweep 1 to 8 | `configs/core.json`; the runner drops counts above the CPU allowance | Needs a host with at least 8 cores: `scripts/slurm/cpu_sweep.sbatch` (branch `feature/slurm-cluster-runs`) |
+| Separate kernel and transfer-inclusive GPU timing | `kernel_ms`, `operation_ms` | Done; pageable memory and `--fmad=false` must be stated in the report |
+| perf for cache behaviour | `scripts/profile_project.py` (L1/LLC events added on branch `feature/roofline-analysis`) | Needs a run where perf is permitted (not WSL2) |
+| Nsight Systems | `scripts/profile_project.py` | Done locally |
+| Nsight Compute for memory bandwidth and occupancy | `scripts/profile_project.py` (DRAM/L2 byte metrics and details-page export on `feature/roofline-analysis`) | Needs a run: blocked by ERR_NVGPUCTRPERM on the laptop; use the cluster GPU job and confirm counter permission |
+| Compute Sanitizer | `scripts/profile_project.py` | Needs a run: blocked by WDDM under WSL2; native Linux GPU required |
+| Arithmetic intensity | `scripts/roofline.py` (branch `feature/roofline-analysis`) | Done (analytic); measured once Nsight Compute runs |
+| Speed-up, parallel efficiency, GFLOPS, median and IQR | `scripts/plot_results.py` | Done |
+| Raw benchmark data as a deliverable | `scripts/archive_results.py` into `evidence/` | Done; archive the final campaigns |
+| Reproducible code | Codex runtime paths removed from `run_cpu.ps1`; deck builder marked optional | Done |
+
 ## Hardware and resource route
 
-Kubernetes and a cluster are unnecessary for the shared-memory OpenMP and single-GPU CUDA design. Start with the existing laptop. Native Windows CUDA compilation needs a supported Visual Studio C++ toolchain as well as the CUDA Toolkit; the available MSYS2 GCC CPU build is a separate toolchain. Follow NVIDIA's compiler compatibility table for the toolkit actually installed. Avoid mixing MinGW C++ objects with an MSVC CUDA build.
+Kubernetes and multi-node execution are unnecessary for the shared-memory OpenMP and single-GPU CUDA design. One IIT Bombay cluster node is still useful: it provides the 8 cores the thread sweep needs and a native-Linux GPU for Nsight Compute and Compute Sanitizer (see the cluster runbook on branch `feature/slurm-cluster-runs`). Development can stay on the existing laptop. Native Windows CUDA compilation needs a supported Visual Studio C++ toolchain as well as the CUDA Toolkit; the available MSYS2 GCC CPU build is a separate toolchain. Follow NVIDIA's compiler compatibility table for the toolkit actually installed. Avoid mixing MinGW C++ objects with an MSVC CUDA build.
 
 Colab can provide a fallback GPU runtime, but availability, runtime duration and device type vary. Save results before ending a session. Run all four variants in that same GPU session if reporting GPU offload speedup; laptop CPU timings divided by Colab GPU timings do not isolate offload performance.
 

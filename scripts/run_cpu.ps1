@@ -10,8 +10,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 if (-not $Python) {
     $candidatePaths = @(
-        (Join-Path $projectRoot '.venv/Scripts/python.exe'),
-        (Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe')
+        (Join-Path $projectRoot '.venv/Scripts/python.exe')
     )
     foreach ($candidate in $candidatePaths) {
         if (Test-Path -LiteralPath $candidate) { $Python = $candidate; break }

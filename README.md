@@ -2,6 +2,16 @@
 
 A C++17/OpenMP/CUDA capstone implementation based on the supplied `Matrix_Multiplication_HPC_Project.pptx`. It computes square row-major FP32 `C = A x B` and saves correctness, benchmark and profiler evidence.
 
+**Submitted title:** CPU and GPU Optimisation of Matrix Multiplication using OpenMP and CUDA
+
+<details><summary>Submitted abstract (198 words)</summary>
+
+Dense matrix multiplication is the core operation behind neural-network layers and much of scientific computing, and its speed depends on how well parallel execution reuses data in the memory hierarchy. This project implements the same FP32 matrix product C = A × B four ways: a serial C++ baseline, an OpenMP version that distributes output rows across CPU threads, a basic CUDA kernel with one thread per output element, and a shared-memory tiled CUDA kernel that reuses input tiles within each thread block. The arithmetic stays fixed at O(N³); only execution mapping and data reuse change. A common command-line harness generates seeded square matrices (N = 256 to 2,048) and validates every variant against an FP64 reference using manual fixtures, structured identities, boundary sizes and declared tolerances. Each configuration runs one warm-up and five timed trials, with CPU thread sweeps of 1 to 8 and separate kernel and transfer-inclusive GPU timing. Profiling with perf, Nsight Systems, Nsight Compute and Compute Sanitizer links runtime to cache behaviour, memory bandwidth, arithmetic intensity and occupancy. Results are reported as speed-up, parallel efficiency and GFLOPS, as median and interquartile range. Deliverables are reproducible code, raw benchmark data, plots and a concise technical report.
+
+</details>
+
+How each claim in the abstract maps to code, and what still needs a run, is tracked in [gaps and fixes](docs/GAPS_AND_FIXES.md#abstract-alignment-31-october-2026).
+
 | Version | Implementation | Current verification |
 | --- | --- | --- |
 | V0 | Serial C++, ijk dot products | Built and tested locally |
@@ -96,14 +106,17 @@ Each GPU benchmark trial executes two kernels, one for each timing scope. Subtra
 
 For focused profiling, `--profile-only --profile-scope kernel|operation` captures only the selected region using `cudaProfilerStart`/`cudaProfilerStop`. Setup/reference generation, warm-up and validation stay outside capture. Kernel scope uses resident inputs; operation scope includes H2D, one kernel, D2H and completion per repeat. Profiling writes **no benchmark timing rows**. See `scripts/profile_project.py` for commands and evidence classification.
 
-## Three-member, one-month execution
+## Four-member, one-month execution
 
 | Member | Ownership |
 | --- | --- |
 | A | CPU implementations, build integration, thread scaling and CPU profiling |
 | B | GPU toolchain, CUDA kernels, sanitizer and GPU profiling |
 | C | Independent validation, benchmark pipeline, plots and report integration |
+| D | Cluster (Slurm) runs, Nsight Compute counters, arithmetic intensity/roofline and the committed raw-evidence archive |
 
 Use **week 1** for a working CPU pilot and real GPU execution, **week 2** for full correctness and code/configuration freeze, **week 3** for final measurements/profiling, and **week 4** for independent reproduction and report/demo. Keep the final few days for fixes. Dates assume 26 October 2026 kickoff and must be reconciled with the official deadline.
+
+Final campaigns are copied into `evidence/` with `scripts/archive_results.py`, so the raw benchmark data is part of the repository (see [evidence/README.md](evidence/README.md)).
 
 Read [the detailed team plan](docs/TEAM_PLAN.md), [gaps and fixes](docs/GAPS_AND_FIXES.md), [GPU and profiling instructions](docs/GPU_AND_PROFILING.md), and [report template](docs/REPORT_TEMPLATE.md). The remaining submission work includes a live Kaggle campaign, any required restricted profiling/sanitizer evidence, the official rubric/deadline and the team's report/demo. Kubernetes, distributed execution and model training remain outside the proposed scope.
