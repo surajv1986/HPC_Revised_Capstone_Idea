@@ -141,14 +141,25 @@ def precision_at_k(recommended: np.ndarray, test: np.ndarray, k: int, threshold:
 
 
 # ---------------------------------------------------------------- kernels
+# Build folders used by the project's scripts, CUDA-capable ones first.
+BUILD_DIRS = ("build-slurm-gpu", "build-cuda", "build-kaggle", "build-slurm-cpu", "build-cmake", "build")
+
+
 def find_binary(requested: str | None) -> Path:
-    candidates = [Path(requested)] if requested else [
-        ROOT / name for name in ("build/matmul_bench", "build/matmul_bench.exe", "build/Release/matmul_bench.exe",
-                                 "build-cuda/matmul_bench", "build-cuda/matmul_bench.exe", "build-cmake/matmul_bench.exe")]
+    if requested:
+        candidates = [Path(requested)]
+    else:
+        candidates = [ROOT / folder / sub / name for folder in BUILD_DIRS for sub in ("", "Release")
+                      for name in ("matmul_bench", "matmul_bench.exe")]
     for path in candidates:
         if path.is_file():
+            usage = subprocess.run([str(path), "--help"], capture_output=True, text=True).stdout
+            if "|file" not in usage:
+                raise ValueError(f"{path} was built before --input file existed; rebuild it from this branch "
+                                 f"(cmake --build {path.parent}) or pass --binary")
             return path.resolve()
-    raise ValueError("matmul_bench not found; build the project first or pass --binary")
+    raise ValueError("matmul_bench not found in " + ", ".join(BUILD_DIRS) +
+                     "; build the project first (see usecase/README.md) or pass --binary")
 
 
 def cuda_available(binary: Path, scratch: Path) -> bool:
@@ -196,7 +207,7 @@ def run_kernel(binary: Path, variant: str, threads: int, n: int, problem: Path, 
 # ---------------------------------------------------------------- pipeline
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--binary", help="matmul_bench executable (default: build/ or build-cuda/)")
+    parser.add_argument("--binary", help="matmul_bench executable (default: first found in the project's build folders)")
     parser.add_argument("--data-dir", default=str(HERE / "data"), help="Where ml-100k/ lives or is downloaded")
     parser.add_argument("--output-dir", help="Default: usecase/results/<UTC timestamp>")
     parser.add_argument("--variants", default="auto", help="Comma list, or auto = serial,omp (+ CUDA if built)")

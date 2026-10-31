@@ -47,7 +47,16 @@ to milliseconds, fast enough to refresh recommendations on demand rather than ov
 
 ## Run it
 
-Build `matmul_bench` first (CPU-only or with CUDA; see the main README), then from the repository root:
+The script uses the first `matmul_bench` it finds in `build-slurm-gpu/`, `build-cuda/`, `build-kaggle/`,
+`build-slurm-cpu/`, `build-cmake/` or `build/` (CUDA builds first). It needs a binary built from this branch,
+because `--input file` is new; an older binary is reported with a rebuild hint. To build one from the repository root:
+
+```bash
+cmake -S . -B build-cuda -DCMAKE_BUILD_TYPE=Release -DMATMUL_ENABLE_CUDA=ON   # or =OFF for CPU only
+cmake --build build-cuda -j
+```
+
+Then, with the project's Python environment active:
 
 ```bash
 python3 usecase/movielens_similarity.py                       # auto: serial, omp, and CUDA if built
