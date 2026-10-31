@@ -65,3 +65,25 @@ perf stat -e cycles,instructions,cache-references,cache-misses ./build/matmul_be
 That process-level capture includes setup, FP64 reference and validation as well as multiplication. It is a feasibility check, not proof that cache misses belong to the FP32 kernel. For a kernel-specific diagnosis, use a sampling profiler and inspect the `multiply_serial`/`multiply_openmp` call stacks, or a dedicated isolated profiling harness. On Windows, use an available CPU sampling profiler and save its configuration/capture. Keep all instrumented runs separate from the final uninstrumented five-trial campaign.
 
 [Compute Sanitizer documentation](https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html) describes memory, race and synchronization checks. Use profiler observations to support explanations; a runtime alone does not measure cache traffic or occupancy.
+
+## Arithmetic intensity and roofline
+
+`scripts/profile_project.py` asks Nsight Compute for `dram__bytes_read.sum`, `dram__bytes_write.sum`, `lts__t_bytes.sum` and `gpu__time_duration.sum` alongside the SpeedOfLight, MemoryWorkloadAnalysis, Occupancy and LaunchStats sections, and exports the long-form details page in base units. `perf stat` now also requests L1 and last-level-cache load/miss events; events a CPU does not expose are reported as `<not supported>` rather than failing.
+
+After `plot_results.py` has written `summary.csv`, run:
+
+```bash
+python3 scripts/roofline.py --summary results/<run>/plots/summary.csv \
+  --profile-dir results/<profiles-run> \
+  --peak-gflops <device FP32 peak> --peak-bandwidth-gbs <device memory bandwidth> --device "<GPU name>"
+```
+
+It writes `arithmetic_intensity.csv` and `roofline.png`. Analytic models (FP32, 2N^3 FLOPs):
+
+| Model | Bytes moved | Intensity |
+|---|---|---|
+| compulsory (ideal reuse) | 12 N^2 | N/6 FLOP/byte |
+| no reuse (serial, omp, cuda-basic without cache help) | 8 N^3 + 4 N^2 | ~0.25 FLOP/byte |
+| tiled, tile T (cuda-tiled) | 8 T^2 ceil(N/T)^3 + 4 N^2 | ~T/4 = 4 FLOP/byte at T = 16 |
+
+Measured DRAM and L2 intensities are added for the profiled N when an `ncu` export exists. The gap between the no-reuse model and the measured DRAM intensity of `cuda-basic` shows how much the L1/L2 caches already recover; the tiled kernel should sit near its modelled intensity. `--profile-dir` and the peaks are optional: without them the script still reports analytic intensities and achieved GFLOPS. `kaggle_run.py core`/`all` runs it automatically after plotting. Peaks must come from the specification of the GPU actually used (note that `--fmad=false` halves the attainable FP32 rate relative to the FMA peak).
