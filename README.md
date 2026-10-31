@@ -19,6 +19,10 @@ Import [the Kaggle notebook](notebooks/Kaggle_HPC_Runbook.ipynb), attach the sup
 
 [Kaggle commands and profiling guide](docs/KAGGLE_RUNBOOK.md) contains the full command sequence, optional user-space Nsight setup, compatibility checks and output download instructions. [The PowerPoint runbook](artifacts/Kaggle_HPC_Run_and_Profile.pptx) provides copyable commands and the evidence each tool should produce.
 
+## IIT Bombay cluster (Slurm)
+
+The 1-8 thread OpenMP sweep needs a node with at least 8 cores, and Nsight Compute / Compute Sanitizer need a native-Linux GPU driver. `scripts/slurm/submit.sh cpu|gpu --partition=<name>` runs the full campaign on the cluster; see the [cluster runbook](docs/CLUSTER_RUNBOOK.md).
+
 ## Start on this Windows laptop
 
 From PowerShell in this project folder:
