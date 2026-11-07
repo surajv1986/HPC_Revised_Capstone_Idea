@@ -1,0 +1,1188 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-07",
+  "review_timezone": "Asia/Kolkata",
+  "repository": "https://github.com/surajv1986/HPC_Revised_Capstone_Idea",
+  "reviewed_main_commit": "72af97b17cf17b5d325cae9103a3ed218a250896",
+  "fetch": {
+    "command": [
+      "git",
+      "fetch",
+      "--all",
+      "--tags"
+    ],
+    "exit_code": 0
+  },
+  "branches": [
+    {
+      "ref": "origin/main",
+      "commit": "72af97b17cf17b5d325cae9103a3ed218a250896",
+      "tree": "9b9d114e3f28687eab78ecae29e2b4de3018265e",
+      "tracked_file_count": 36,
+      "main_unique_commits": 0,
+      "branch_unique_commits": 0
+    },
+    {
+      "ref": "origin/feature/abstract-alignment",
+      "commit": "e7dd216ddf8be19eef6687b9f9fc6e1d4c19ae68",
+      "tree": "8998743000c91d8d3203b53ca0dcf6f5a0f59b42",
+      "tracked_file_count": 45,
+      "main_unique_commits": 1,
+      "branch_unique_commits": 4
+    },
+    {
+      "ref": "origin/feature/usecase-movielens",
+      "commit": "fd16f733b5dfb67e546dc5ec1e3009492eb9f03c",
+      "tree": "36b9c978dde5916031552066863906021a919be5",
+      "tracked_file_count": 44,
+      "main_unique_commits": 1,
+      "branch_unique_commits": 3
+    },
+    {
+      "ref": "origin/feature/multi-gpu-and-kaggle-reports",
+      "commit": "abbc48c300bfd2b94603b9903d8222d065129bdd",
+      "tree": "cfd155527b6df052f6b812dd39ae95df9dc169f3",
+      "tracked_file_count": 56,
+      "main_unique_commits": 0,
+      "branch_unique_commits": 1
+    }
+  ],
+  "scope": {
+    "local_branches_before_review": [
+      "main"
+    ],
+    "standalone_transcript_found": false,
+    "embedded_submitted_abstract": {
+      "ref": "origin/feature/abstract-alignment",
+      "path": "README.md",
+      "blob": "b5c178be296fb8d3ffe655629e49337f00c3571f",
+      "submission_authenticity": "not independently established; full labeled text is present"
+    },
+    "official_rubric_or_deadline_found": false,
+    "inventory_readable_files_at_capture": 18431,
+    "unreadable_toolchain_links": 30,
+    "inventory_groups": {
+      "(root files)": {
+        "readable_file_count": 6,
+        "bytes": 204595
+      },
+      ".tools": {
+        "readable_file_count": 13653,
+        "bytes": 3058862435
+      },
+      "artifacts": {
+        "readable_file_count": 3,
+        "bytes": 186135
+      },
+      "build": {
+        "readable_file_count": 2,
+        "bytes": 504287
+      },
+      "build-cmake": {
+        "readable_file_count": 266,
+        "bytes": 3308403
+      },
+      "build-deck": {
+        "readable_file_count": 55,
+        "bytes": 3371383
+      },
+      "build-package": {
+        "readable_file_count": 2,
+        "bytes": 82861
+      },
+      "build-review-20261104": {
+        "readable_file_count": 938,
+        "bytes": 11534204
+      },
+      "build-review-20261107": {
+        "readable_file_count": 1,
+        "bytes": 2901
+      },
+      "build-review-20261107-code": {
+        "readable_file_count": 607,
+        "bytes": 6189150
+      },
+      "build-wsl-cuda": {
+        "readable_file_count": 334,
+        "bytes": 11838798
+      },
+      "configs": {
+        "readable_file_count": 2,
+        "bytes": 549
+      },
+      "docs": {
+        "readable_file_count": 6,
+        "bytes": 37928
+      },
+      "include": {
+        "readable_file_count": 2,
+        "bytes": 2862
+      },
+      "notebooks": {
+        "readable_file_count": 1,
+        "bytes": 18345
+      },
+      "scripts": {
+        "readable_file_count": 16,
+        "bytes": 227776
+      },
+      "src": {
+        "readable_file_count": 3,
+        "bytes": 48068
+      },
+      "tests": {
+        "readable_file_count": 7,
+        "bytes": 44913
+      },
+      "results": {
+        "readable_file_count": 2527,
+        "bytes": 307171305
+      }
+    },
+    "boundary": "Project-authored content and relevant evidence reviewed; third-party toolchain internals and generated objects inventoried rather than exhaustively audited."
+  },
+  "source_artifacts": [
+    {
+      "path": "Matrix_Multiplication_HPC_Project.pptx",
+      "sha256": "a0f20840065fc5a5124ad30a3df3bc2898a7c375e0a5f733aff8454605bdaeaa",
+      "read_method": "OOXML text including speaker notes/comments where present"
+    },
+    {
+      "path": "artifacts/Kaggle_HPC_Run_and_Profile.pptx",
+      "sha256": "347882034903798e210335132f11909ea6cfc9f265cfcea0b1e8fba553b0b9d2",
+      "read_method": "OOXML text including speaker notes/comments where present"
+    },
+    {
+      "path": "alignement_check_1.docx",
+      "sha256": "ef9539caa638bbcbc3c84f4a49907aaa17b0697d78df70dda2a1f320f316c497",
+      "read_method": "OOXML text including speaker notes/comments where present"
+    }
+  ],
+  "fresh_verification": {
+    "platform": "Windows",
+    "compiler": "GCC 15.1.0",
+    "build_type": "Release",
+    "openmp": "4.5",
+    "cuda_enabled": false,
+    "cpu_build_command": [
+      "powershell",
+      "-File",
+      "scripts/build_cpu.ps1",
+      "-BuildDir",
+      "build-review-20261107-code"
+    ],
+    "independent_cpu_checks": {
+      "passed": 18,
+      "total": 18,
+      "summary": "build-review-20261107-code/independent-validation/validation_summary.json"
+    },
+    "pilot": {
+      "configuration_count": 9,
+      "measured_trial_count": 27,
+      "max_threads": 2,
+      "plot_count": 3,
+      "root": "build-review-20261107-code/pilot"
+    },
+    "checks": [
+      {
+        "check": "main-ctest",
+        "observed_result": "passed: 9/9 CTests",
+        "command": {
+          "argv": [
+            "<REPO>\\.tools\\python\\cmake\\data\\bin\\ctest.exe",
+            "--test-dir",
+            "<REPO>\\build-review-20261107-code",
+            "-C",
+            "Release",
+            "--output-on-failure"
+          ],
+          "cwd": "<REPO>",
+          "exit_code": 0,
+          "PYTHONPATH": "<REPO>\\.tools\\python"
+        },
+        "local_artifacts": [
+          {
+            "path": "build-review-20261107-code/audit-logs/main-ctest.command.json",
+            "sha256": "c9098aa017554d019e9276399c8468cc3ae5b2e6623812edbd0e2d2389158522"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/main-ctest.stdout.txt",
+            "sha256": "8076a18a2b64d01a13f1c515edd93b7eba47d908e0b40eb7805fea26466ab0f5"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/main-ctest.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      {
+        "check": "main-python-tests",
+        "observed_result": "passed: 20/20 tests",
+        "command": {
+          "argv": [
+            "<BUNDLED_RUNTIME>\\python\\python.exe",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_*.py",
+            "-v"
+          ],
+          "cwd": "<REPO>",
+          "exit_code": 0,
+          "PYTHONPATH": "<REPO>\\.tools\\python"
+        },
+        "local_artifacts": [
+          {
+            "path": "build-review-20261107-code/audit-logs/main-python-tests.command.json",
+            "sha256": "b8742873fce760ca84e70256803e903148088d7200f86f49b2c913f9eea5c020"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/main-python-tests.stdout.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/main-python-tests.stderr.txt",
+            "sha256": "4966665f6c025895bff93a1ed1c5fea104654e0118c1b38b0976dba2d5940109"
+          }
+        ]
+      },
+      {
+        "check": "usecase-python-tests",
+        "observed_result": "passed: 32/32 tests",
+        "command": {
+          "argv": [
+            "<BUNDLED_RUNTIME>\\python\\python.exe",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_*.py",
+            "-v"
+          ],
+          "cwd": "<REPO>\\build-review-20261107-code\\snapshot-usecases",
+          "exit_code": 0,
+          "PYTHONPATH": "<REPO>\\.tools\\python"
+        },
+        "local_artifacts": [
+          {
+            "path": "build-review-20261107-code/audit-logs/usecase-python-tests.command.json",
+            "sha256": "46df0c70bae91c8bd38e6b0186e39fd7d4de2962bc35d39a9d63132277820181"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/usecase-python-tests.stdout.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/usecase-python-tests.stderr.txt",
+            "sha256": "7a79f821adb869764bd21d0a57ea540552058f7241e8a65ff9186b99ef1a94a0"
+          }
+        ]
+      },
+      {
+        "check": "usecase-package",
+        "observed_result": "package generated; acceptance depends on extracted suite",
+        "command": {
+          "argv": [
+            "<BUNDLED_RUNTIME>\\python\\python.exe",
+            "<REPO>\\build-review-20261107-code\\snapshot-usecases\\scripts\\package_source.py",
+            "--source-root",
+            "<REPO>\\build-review-20261107-code\\snapshot-usecases",
+            "--output",
+            "<REPO>\\build-review-20261107-code\\usecase-package.zip"
+          ],
+          "cwd": "<REPO>\\build-review-20261107-code\\snapshot-usecases",
+          "exit_code": 0,
+          "PYTHONPATH": "<REPO>\\.tools\\python"
+        },
+        "local_artifacts": [
+          {
+            "path": "build-review-20261107-code/audit-logs/usecase-package.command.json",
+            "sha256": "a21473cd4aa3753a1bf0543e5f26a156cd0c2035f07f74863fc18fda8ed6f87f"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/usecase-package.stdout.txt",
+            "sha256": "cc7efc154433a8c2ea770616ec00d668069508c38710691ae528e39764658f3c"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/usecase-package.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      {
+        "check": "packaged-usecase-python-tests",
+        "observed_result": "expected defect reproduction: two missing-module import errors",
+        "command": {
+          "argv": [
+            "<BUNDLED_RUNTIME>\\python\\python.exe",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_*.py",
+            "-v"
+          ],
+          "cwd": "<REPO>\\build-review-20261107-code\\snapshot-usecase-package",
+          "exit_code": 1,
+          "PYTHONPATH": "<REPO>\\.tools\\python"
+        },
+        "local_artifacts": [
+          {
+            "path": "build-review-20261107-code/audit-logs/packaged-usecase-python-tests.command.json",
+            "sha256": "732a39dbfe239e3a6f3ac6855d792d9d0b26b32119ffe17b892297332c40d411"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/packaged-usecase-python-tests.stdout.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/packaged-usecase-python-tests.stderr.txt",
+            "sha256": "60388c2502c8b55525d2d90327b738c534af90034b9adfb268e9c6e299fa9b9b"
+          }
+        ]
+      },
+      {
+        "check": "abstract-python-tests",
+        "observed_result": "passed: 27/27 tests",
+        "command": {
+          "argv": [
+            "<BUNDLED_RUNTIME>\\python\\python.exe",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_*.py",
+            "-v"
+          ],
+          "cwd": "<REPO>\\build-review-20261107-code\\snapshot-abstract",
+          "exit_code": 0,
+          "PYTHONPATH": "<REPO>\\.tools\\python"
+        },
+        "local_artifacts": [
+          {
+            "path": "build-review-20261107-code/audit-logs/abstract-python-tests.command.json",
+            "sha256": "5bf5534cd59f5023c1a11ff547dfb2cadfef01d5b2fde2e861846aa075637cdf"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/abstract-python-tests.stdout.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/abstract-python-tests.stderr.txt",
+            "sha256": "4e0a61c3e32290a3a25e83c2438d7199b20a9efeb4889173f697d5409a86fb21"
+          }
+        ]
+      },
+      {
+        "check": "roofline-missing-write-counter-repro",
+        "observed_result": "expected defect reproduction: missing write metric accepted as measured traffic",
+        "command": {
+          "argv": [
+            "<BUNDLED_RUNTIME>\\python\\python.exe",
+            "-c",
+            "import json, sys\nsys.path.insert(0, 'scripts')\nfrom roofline import analyse\nrow={'variant':'cuda-tiled','n':'1024','threads_actual':'','tile':'16','timing_scope':'gpu_kernel','median_ms':'2'}\nprint(json.dumps(analyse([row],1024,{'cuda-tiled':{'dram__bytes_read.sum':100}},None,None),indent=2))\n"
+          ],
+          "cwd": "<REPO>\\build-review-20261107-code\\snapshot-abstract",
+          "exit_code": 0,
+          "PYTHONPATH": "<REPO>\\.tools\\python"
+        },
+        "local_artifacts": [
+          {
+            "path": "build-review-20261107-code/audit-logs/roofline-missing-write-counter-repro.command.json",
+            "sha256": "f50cf3e41ebf825b94c9cc08e294abce2823e09f44e31797ffbcd01a0518aa0d"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/roofline-missing-write-counter-repro.stdout.txt",
+            "sha256": "700b657324d2d4112e53a6db427126cf9c4f4213f8b0df5d38f112d3f04f2ad2"
+          },
+          {
+            "path": "build-review-20261107-code/audit-logs/roofline-missing-write-counter-repro.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      }
+    ],
+    "normalized_log": {
+      "path": "docs/reviews/2026-11-07/verification.log",
+      "sha256": "0e7644bc18f9328563c828e2b216ff5661a5970e34631c8dc1255bcdb32064ee"
+    },
+    "limits": [
+      "No fresh CUDA or multi-GPU execution",
+      "No Kaggle or Slurm session",
+      "No fresh sanitizer/profiler capture",
+      "No external dataset campaign",
+      "Native nvcc absent in PATH; sandbox WSL inventory denied",
+      "Plotting used preexisting ignored .tools/python packages; no dependencies installed"
+    ]
+  },
+  "persisted_artifact_verification": {
+    "local_source": "build-review-20261107-evidence/persisted_artifact_verification.json",
+    "source_sha256": "5b06c173b77e52bfc722f443a7f4e14273b00a97c29d78a84cfaa522b03d7359",
+    "record": {
+      "schema_version": 1,
+      "verified_at_utc": "2026-11-07T17:44:58.813103+00:00",
+      "scope": "Fresh read-only revalidation of persisted 29 October core matrices, reference/input hashes and binary. No new GPU execution, no FP64 reference regeneration, no performance measurements.",
+      "metadata_path": "results/verification-20261029/core/benchmark/metadata.json",
+      "historical_source_identity": {
+        "source_commit": "3cf548b06f2dd2d6dc1e7b9c83219dee2aaa0364",
+        "source_dirty": true,
+        "source_tree_sha256": "11d9c1d3c2eab4a1b3c595e4f2eb43eea43f6796e913716f89dcaa8f92c691fc",
+        "binary_sha256": "e7efe3a5968ad579a9e95e56654186e4af3831bc4973e937b3414299cab7df00"
+      },
+      "current_git_head": "72af97b17cf17b5d325cae9103a3ed218a250896",
+      "source_check_note": "Current working tree includes root agent documentation edits. README.md was already different before this review; all eight differences listed also existed before those edits.",
+      "summary": {
+        "matrix_count": 28,
+        "all_matrices_passed": true,
+        "reference_input_hash_count": 12,
+        "all_reference_input_hashes_passed": true,
+        "max_abs_error": 0.0001647624402778547,
+        "source_manifest_file_count": 30,
+        "source_difference_count": 8
+      },
+      "binary_check": {
+        "path": "build-wsl-cuda/matmul_bench",
+        "expected_sha256": "e7efe3a5968ad579a9e95e56654186e4af3831bc4973e937b3414299cab7df00",
+        "actual_sha256": "e7efe3a5968ad579a9e95e56654186e4af3831bc4973e937b3414299cab7df00",
+        "passed": true
+      },
+      "source_differences": [
+        {
+          "path": ".gitignore",
+          "expected_sha256": "37141b4ee8b4953c6a6aefa42cada06374d4611935baa15a3333f1a5997b59c7",
+          "actual_sha256": "9faf2d7e363fb1d0915b8f05de6e5c8d65e79ae14eadee328bb6c006f9000117",
+          "passed": false
+        },
+        {
+          "path": "README.md",
+          "expected_sha256": "243e31af63dc1242acc4c3c8abda952952d7340e7ec5359557006007232f1d88",
+          "actual_sha256": "f491fe05ce5340f92ac2c128f12896d35889c1b7541b6b54a5f3057d985f8b61",
+          "passed": false
+        },
+        {
+          "path": "docs/GAPS_AND_FIXES.md",
+          "expected_sha256": "9d94634015542ff8acba577284d198b83177ee591c06e4e8bf04e313b54d6941",
+          "actual_sha256": "84d6ce537208dda044586ef9323bcdc26d8901fe2498c241b04b0f808517e88e",
+          "passed": false
+        },
+        {
+          "path": "docs/KAGGLE_RUNBOOK.md",
+          "expected_sha256": "421613d65e6c64e9eed60a72934f3ee2e39da9ad880fee6046dd8eb58eb02725",
+          "actual_sha256": "e233d383f7ef7ee7c1f0aceeaeead89607a049c9a54bc024ee03c8026bf003b9",
+          "passed": false
+        },
+        {
+          "path": "docs/TEAM_PLAN.md",
+          "expected_sha256": "e122d8f7568bea9fbe986812d7e61bab7330d116d2bf03aef809321dbe7bd2b4",
+          "actual_sha256": "fe7df0afdcf4fc2f27f8423e8c6874e6d4fed25ac8e091b3e0d9fd273a25094d",
+          "passed": false
+        },
+        {
+          "path": "scripts/kaggle_run.py",
+          "expected_sha256": "f0b32fbe36495e57a2d7cbeb1654fc17b8ee64856164196943e5fa27da84d397",
+          "actual_sha256": "a3836fa14acfbb3d7f318b9a11fdc364f9dc8ae2f320cbe5b607f871ebce5088",
+          "passed": false
+        },
+        {
+          "path": "scripts/profile_project.py",
+          "expected_sha256": "8df8cc41b17997caf972809bce86abc09757175013cdecc23d671be08323518f",
+          "actual_sha256": "2e2d4fd6d35e1a0b1bd1390879829be1b4464d6de0e6a8c444138d723cbe3a2d",
+          "passed": false
+        },
+        {
+          "path": "tests/test_kaggle.py",
+          "expected_sha256": "eda9c70112cc380fd1eeccaf076872024afb593cf59d630f55dbdf87e28e7732",
+          "actual_sha256": "e9bc5da0058b7f38a4ad9cef7cad17985f0895df91fc105a4a040ec9b2a34939",
+          "passed": false
+        }
+      ],
+      "matrix_checks": [
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n1024-cuda-basic-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n1024-cuda-basic-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n1024-cuda-basic-p1/independent_validation.json",
+          "input_hash": "fnv1a64:007a81dca163f414",
+          "shape": [
+            1024,
+            1024
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 8.416080497397616e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n1024-cuda-tiled-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n1024-cuda-tiled-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n1024-cuda-tiled-p1/independent_validation.json",
+          "input_hash": "fnv1a64:007a81dca163f414",
+          "shape": [
+            1024,
+            1024
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 8.416080497397616e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p1/independent_validation.json",
+          "input_hash": "fnv1a64:007a81dca163f414",
+          "shape": [
+            1024,
+            1024
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 8.416080497397616e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p2/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p2/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p2/independent_validation.json",
+          "input_hash": "fnv1a64:007a81dca163f414",
+          "shape": [
+            1024,
+            1024
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 8.416080497397616e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p4/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p4/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p4/independent_validation.json",
+          "input_hash": "fnv1a64:007a81dca163f414",
+          "shape": [
+            1024,
+            1024
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 8.416080497397616e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p8/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p8/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n1024-omp-p8/independent_validation.json",
+          "input_hash": "fnv1a64:007a81dca163f414",
+          "shape": [
+            1024,
+            1024
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 8.416080497397616e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n1024-serial-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n1024-serial-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n1024-serial-p1/independent_validation.json",
+          "input_hash": "fnv1a64:007a81dca163f414",
+          "shape": [
+            1024,
+            1024
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 8.416080497397616e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n2048-cuda-basic-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n2048-cuda-basic-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n2048-cuda-basic-p1/independent_validation.json",
+          "input_hash": "fnv1a64:50d4970e4850f7fe",
+          "shape": [
+            2048,
+            2048
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 0.0001647624402778547
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n2048-cuda-tiled-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n2048-cuda-tiled-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n2048-cuda-tiled-p1/independent_validation.json",
+          "input_hash": "fnv1a64:50d4970e4850f7fe",
+          "shape": [
+            2048,
+            2048
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 0.0001647624402778547
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p1/independent_validation.json",
+          "input_hash": "fnv1a64:50d4970e4850f7fe",
+          "shape": [
+            2048,
+            2048
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 0.0001647624402778547
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p2/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p2/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p2/independent_validation.json",
+          "input_hash": "fnv1a64:50d4970e4850f7fe",
+          "shape": [
+            2048,
+            2048
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 0.0001647624402778547
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p4/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p4/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p4/independent_validation.json",
+          "input_hash": "fnv1a64:50d4970e4850f7fe",
+          "shape": [
+            2048,
+            2048
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 0.0001647624402778547
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p8/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p8/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n2048-omp-p8/independent_validation.json",
+          "input_hash": "fnv1a64:50d4970e4850f7fe",
+          "shape": [
+            2048,
+            2048
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 0.0001647624402778547
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n2048-serial-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n2048-serial-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n2048-serial-p1/independent_validation.json",
+          "input_hash": "fnv1a64:50d4970e4850f7fe",
+          "shape": [
+            2048,
+            2048
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 0.0001647624402778547
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n256-cuda-basic-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n256-cuda-basic-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n256-cuda-basic-p1/independent_validation.json",
+          "input_hash": "fnv1a64:58d58475ad99a37e",
+          "shape": [
+            256,
+            256
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 1.3011244888616602e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n256-cuda-tiled-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n256-cuda-tiled-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n256-cuda-tiled-p1/independent_validation.json",
+          "input_hash": "fnv1a64:58d58475ad99a37e",
+          "shape": [
+            256,
+            256
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 1.3011244888616602e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p1/independent_validation.json",
+          "input_hash": "fnv1a64:58d58475ad99a37e",
+          "shape": [
+            256,
+            256
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 1.3011244888616602e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p2/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p2/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p2/independent_validation.json",
+          "input_hash": "fnv1a64:58d58475ad99a37e",
+          "shape": [
+            256,
+            256
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 1.3011244888616602e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p4/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p4/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p4/independent_validation.json",
+          "input_hash": "fnv1a64:58d58475ad99a37e",
+          "shape": [
+            256,
+            256
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 1.3011244888616602e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p8/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p8/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n256-omp-p8/independent_validation.json",
+          "input_hash": "fnv1a64:58d58475ad99a37e",
+          "shape": [
+            256,
+            256
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 1.3011244888616602e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n256-serial-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n256-serial-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n256-serial-p1/independent_validation.json",
+          "input_hash": "fnv1a64:58d58475ad99a37e",
+          "shape": [
+            256,
+            256
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 1.3011244888616602e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n512-cuda-basic-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n512-cuda-basic-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n512-cuda-basic-p1/independent_validation.json",
+          "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+          "shape": [
+            512,
+            512
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 3.352968651881838e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n512-cuda-tiled-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n512-cuda-tiled-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n512-cuda-tiled-p1/independent_validation.json",
+          "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+          "shape": [
+            512,
+            512
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 3.352968651881838e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p1/independent_validation.json",
+          "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+          "shape": [
+            512,
+            512
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 3.352968651881838e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p2/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p2/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p2/independent_validation.json",
+          "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+          "shape": [
+            512,
+            512
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 3.352968651881838e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p4/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p4/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p4/independent_validation.json",
+          "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+          "shape": [
+            512,
+            512
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 3.352968651881838e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p8/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p8/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n512-omp-p8/independent_validation.json",
+          "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+          "shape": [
+            512,
+            512
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 3.352968651881838e-05
+        },
+        {
+          "matrix_path": "results/verification-20261029/core/benchmark/runs/n512-serial-p1/C.f32",
+          "metadata_path": "results/verification-20261029/core/benchmark/runs/n512-serial-p1/matrix.json",
+          "validation_record_path": "results/verification-20261029/core/benchmark/runs/n512-serial-p1/independent_validation.json",
+          "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+          "shape": [
+            512,
+            512
+          ],
+          "atol": 0.001,
+          "rtol": 0.001,
+          "passed": true,
+          "max_abs_error": 3.352968651881838e-05
+        }
+      ],
+      "reference_input_hash_checks": [
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n1024-seed42-random/reference.f64",
+          "expected_sha256": "6a8122221defc2bb6c56c6e68bc77062b879b6320e07473f227412193674d067",
+          "actual_sha256": "6a8122221defc2bb6c56c6e68bc77062b879b6320e07473f227412193674d067",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n1024-seed42-random/A.f32",
+          "expected_sha256": "839f49cf22a078f1364935693521228b3d2e414946128961b10a233f2f90226a",
+          "actual_sha256": "839f49cf22a078f1364935693521228b3d2e414946128961b10a233f2f90226a",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n1024-seed42-random/B.f32",
+          "expected_sha256": "4b428a3ece9ac3ca89c851d3e25ff6d793395063303fa13e396de3dfb0c2de98",
+          "actual_sha256": "4b428a3ece9ac3ca89c851d3e25ff6d793395063303fa13e396de3dfb0c2de98",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n2048-seed42-random/reference.f64",
+          "expected_sha256": "befdb4feb2f4d16143e0260aca7ac7a928e72307c20e92c97484ddf8f7448a90",
+          "actual_sha256": "befdb4feb2f4d16143e0260aca7ac7a928e72307c20e92c97484ddf8f7448a90",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n2048-seed42-random/A.f32",
+          "expected_sha256": "64bf49d6d9aeec1f1d074e9fdece81d0c5ee047ad5ddebb88b57c96fa70c5e9e",
+          "actual_sha256": "64bf49d6d9aeec1f1d074e9fdece81d0c5ee047ad5ddebb88b57c96fa70c5e9e",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n2048-seed42-random/B.f32",
+          "expected_sha256": "cd349ebe231265755e7e29715e2297c3070f01d35f317d2770f43ad815a48839",
+          "actual_sha256": "cd349ebe231265755e7e29715e2297c3070f01d35f317d2770f43ad815a48839",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n256-seed42-random/reference.f64",
+          "expected_sha256": "7d17805db8af81b68ad07e844b5e1312d15dad46e09ed7a3d6f3c8573ae3155e",
+          "actual_sha256": "7d17805db8af81b68ad07e844b5e1312d15dad46e09ed7a3d6f3c8573ae3155e",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n256-seed42-random/A.f32",
+          "expected_sha256": "33ce9abbf09406cd91d565b9c0b1c23721b204877c90826f5600e366beb0999c",
+          "actual_sha256": "33ce9abbf09406cd91d565b9c0b1c23721b204877c90826f5600e366beb0999c",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n256-seed42-random/B.f32",
+          "expected_sha256": "d012b7ab41a62b5bdd35cd734b5d9db3da5c0a0b4a76a8383e127c97fe53dd31",
+          "actual_sha256": "d012b7ab41a62b5bdd35cd734b5d9db3da5c0a0b4a76a8383e127c97fe53dd31",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n512-seed42-random/reference.f64",
+          "expected_sha256": "992081e00d1b671941fb578f587a7f01f756e8b8cd90fdb6b2983c86aed2bd36",
+          "actual_sha256": "992081e00d1b671941fb578f587a7f01f756e8b8cd90fdb6b2983c86aed2bd36",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n512-seed42-random/A.f32",
+          "expected_sha256": "f621c9b545205281e9d7dea925df4ac5b15b5cb86f03e8dc48f7b86934d21336",
+          "actual_sha256": "f621c9b545205281e9d7dea925df4ac5b15b5cb86f03e8dc48f7b86934d21336",
+          "passed": true
+        },
+        {
+          "path": "results/verification-20261029/core/benchmark/references/n512-seed42-random/B.f32",
+          "expected_sha256": "df8f95f341c6f828e91d15768a6f5216da193c0a781191459d08484639e12c7e",
+          "actual_sha256": "df8f95f341c6f828e91d15768a6f5216da193c0a781191459d08484639e12c7e",
+          "passed": true
+        }
+      ],
+      "source_file_hash_checks": [
+        {
+          "path": ".gitignore",
+          "expected_sha256": "37141b4ee8b4953c6a6aefa42cada06374d4611935baa15a3333f1a5997b59c7",
+          "actual_sha256": "9faf2d7e363fb1d0915b8f05de6e5c8d65e79ae14eadee328bb6c006f9000117",
+          "passed": false
+        },
+        {
+          "path": "CMakeLists.txt",
+          "expected_sha256": "543fa62dfe4a34da093470fdbf6c2d56956e4d12833ab3937ab02212ab39a2b5",
+          "actual_sha256": "543fa62dfe4a34da093470fdbf6c2d56956e4d12833ab3937ab02212ab39a2b5",
+          "passed": true
+        },
+        {
+          "path": "README.md",
+          "expected_sha256": "243e31af63dc1242acc4c3c8abda952952d7340e7ec5359557006007232f1d88",
+          "actual_sha256": "f491fe05ce5340f92ac2c128f12896d35889c1b7541b6b54a5f3057d985f8b61",
+          "passed": false
+        },
+        {
+          "path": "configs/core.json",
+          "expected_sha256": "2563e7cb198d625592746746e07be61ed6376d46e1af0d6a64e83c55c26c8ebf",
+          "actual_sha256": "2563e7cb198d625592746746e07be61ed6376d46e1af0d6a64e83c55c26c8ebf",
+          "passed": true
+        },
+        {
+          "path": "configs/pilot.json",
+          "expected_sha256": "38dfc1c4baa2c1e50363371526d6cb620ade5e06849dec9578db55449e601108",
+          "actual_sha256": "38dfc1c4baa2c1e50363371526d6cb620ade5e06849dec9578db55449e601108",
+          "passed": true
+        },
+        {
+          "path": "docs/GAPS_AND_FIXES.md",
+          "expected_sha256": "9d94634015542ff8acba577284d198b83177ee591c06e4e8bf04e313b54d6941",
+          "actual_sha256": "84d6ce537208dda044586ef9323bcdc26d8901fe2498c241b04b0f808517e88e",
+          "passed": false
+        },
+        {
+          "path": "docs/GPU_AND_PROFILING.md",
+          "expected_sha256": "c8527f2f014b2c0019f35e0f556277d7579fe5bcd27f1b74d32cd46edb9a44c0",
+          "actual_sha256": "c8527f2f014b2c0019f35e0f556277d7579fe5bcd27f1b74d32cd46edb9a44c0",
+          "passed": true
+        },
+        {
+          "path": "docs/KAGGLE_RUNBOOK.md",
+          "expected_sha256": "421613d65e6c64e9eed60a72934f3ee2e39da9ad880fee6046dd8eb58eb02725",
+          "actual_sha256": "e233d383f7ef7ee7c1f0aceeaeead89607a049c9a54bc024ee03c8026bf003b9",
+          "passed": false
+        },
+        {
+          "path": "docs/REPORT_TEMPLATE.md",
+          "expected_sha256": "84204c4dda7beed1355a73ccd6c43bcd76504661d7ea5506f9ae4195db34b173",
+          "actual_sha256": "84204c4dda7beed1355a73ccd6c43bcd76504661d7ea5506f9ae4195db34b173",
+          "passed": true
+        },
+        {
+          "path": "docs/TEAM_PLAN.md",
+          "expected_sha256": "e122d8f7568bea9fbe986812d7e61bab7330d116d2bf03aef809321dbe7bd2b4",
+          "actual_sha256": "fe7df0afdcf4fc2f27f8423e8c6874e6d4fed25ac8e091b3e0d9fd273a25094d",
+          "passed": false
+        },
+        {
+          "path": "include/gpu.hpp",
+          "expected_sha256": "5efe0ec3d3f90b25b8e59f0e176047970ef7723a073f26e5d0421d896185d1ee",
+          "actual_sha256": "5efe0ec3d3f90b25b8e59f0e176047970ef7723a073f26e5d0421d896185d1ee",
+          "passed": true
+        },
+        {
+          "path": "include/matmul.hpp",
+          "expected_sha256": "a67f2d641bc046a0964aba9eef7f57f63bb75c4b9b0305b8153210b44f2541d1",
+          "actual_sha256": "a67f2d641bc046a0964aba9eef7f57f63bb75c4b9b0305b8153210b44f2541d1",
+          "passed": true
+        },
+        {
+          "path": "requirements.txt",
+          "expected_sha256": "a5b743f043931b9c946aa9a447166b78b228430d9d9a1fb1c91758b2755cfda3",
+          "actual_sha256": "a5b743f043931b9c946aa9a447166b78b228430d9d9a1fb1c91758b2755cfda3",
+          "passed": true
+        },
+        {
+          "path": "scripts/build_cpu.ps1",
+          "expected_sha256": "ced249f240e15db1657d9df28b477c9686f2982de9daf00af0cb332d07d52a47",
+          "actual_sha256": "ced249f240e15db1657d9df28b477c9686f2982de9daf00af0cb332d07d52a47",
+          "passed": true
+        },
+        {
+          "path": "scripts/common.py",
+          "expected_sha256": "bbe19b31eed83b54796e5cb24f2bda2c75ad89538736dcd394e51443cffedee8",
+          "actual_sha256": "bbe19b31eed83b54796e5cb24f2bda2c75ad89538736dcd394e51443cffedee8",
+          "passed": true
+        },
+        {
+          "path": "scripts/kaggle_run.py",
+          "expected_sha256": "f0b32fbe36495e57a2d7cbeb1654fc17b8ee64856164196943e5fa27da84d397",
+          "actual_sha256": "a3836fa14acfbb3d7f318b9a11fdc364f9dc8ae2f320cbe5b607f871ebce5088",
+          "passed": false
+        },
+        {
+          "path": "scripts/package_source.py",
+          "expected_sha256": "ddaa5a4dea064f743e9afd118a3a0071df69b9f8f17c742738836080c4be2312",
+          "actual_sha256": "ddaa5a4dea064f743e9afd118a3a0071df69b9f8f17c742738836080c4be2312",
+          "passed": true
+        },
+        {
+          "path": "scripts/plot_results.py",
+          "expected_sha256": "91a6fb9b6353c0297729ed0bb2d89efc6e2dabe5cebec9034f5c9fb8c3e2f653",
+          "actual_sha256": "91a6fb9b6353c0297729ed0bb2d89efc6e2dabe5cebec9034f5c9fb8c3e2f653",
+          "passed": true
+        },
+        {
+          "path": "scripts/profile_project.py",
+          "expected_sha256": "8df8cc41b17997caf972809bce86abc09757175013cdecc23d671be08323518f",
+          "actual_sha256": "2e2d4fd6d35e1a0b1bd1390879829be1b4464d6de0e6a8c444138d723cbe3a2d",
+          "passed": false
+        },
+        {
+          "path": "scripts/run_benchmarks.py",
+          "expected_sha256": "c9f64d81a052c736a67db3ff05b7f895a100ed8caf0d2c5e39d06fa87ae768be",
+          "actual_sha256": "c9f64d81a052c736a67db3ff05b7f895a100ed8caf0d2c5e39d06fa87ae768be",
+          "passed": true
+        },
+        {
+          "path": "scripts/run_cpu.ps1",
+          "expected_sha256": "f4b95faf2eaa174acdc1b8c169fae48001245bab41b96b5c552cee7d8d8399c9",
+          "actual_sha256": "f4b95faf2eaa174acdc1b8c169fae48001245bab41b96b5c552cee7d8d8399c9",
+          "passed": true
+        },
+        {
+          "path": "scripts/validate.py",
+          "expected_sha256": "9e61783fa3180094617048283a46e232a14d4549804058c96e53b59f0f4ae589",
+          "actual_sha256": "9e61783fa3180094617048283a46e232a14d4549804058c96e53b59f0f4ae589",
+          "passed": true
+        },
+        {
+          "path": "src/gpu.cu",
+          "expected_sha256": "b5a3b91752f779155237021d7f80f95ba8a52e9382a586d7e5f861e0434069eb",
+          "actual_sha256": "b5a3b91752f779155237021d7f80f95ba8a52e9382a586d7e5f861e0434069eb",
+          "passed": true
+        },
+        {
+          "path": "src/main.cpp",
+          "expected_sha256": "53bd5ae84d26955cc568d7bd1d5fce41f0936202c24800eb7cc1611773e79f7e",
+          "actual_sha256": "53bd5ae84d26955cc568d7bd1d5fce41f0936202c24800eb7cc1611773e79f7e",
+          "passed": true
+        },
+        {
+          "path": "src/matmul.cpp",
+          "expected_sha256": "a3fee66d47e28e1de39c9e92dde62a1edb05685b3f680295e8e2addccf48a0e5",
+          "actual_sha256": "a3fee66d47e28e1de39c9e92dde62a1edb05685b3f680295e8e2addccf48a0e5",
+          "passed": true
+        },
+        {
+          "path": "tests/test_cuda.cpp",
+          "expected_sha256": "ac8b5f2e42496e1609b9b73c2f3194a4cb17daf47dd32f386820236760448c7d",
+          "actual_sha256": "ac8b5f2e42496e1609b9b73c2f3194a4cb17daf47dd32f386820236760448c7d",
+          "passed": true
+        },
+        {
+          "path": "tests/test_kaggle.py",
+          "expected_sha256": "eda9c70112cc380fd1eeccaf076872024afb593cf59d630f55dbdf87e28e7732",
+          "actual_sha256": "e9bc5da0058b7f38a4ad9cef7cad17985f0895df91fc105a4a040ec9b2a34939",
+          "passed": false
+        },
+        {
+          "path": "tests/test_matmul.cpp",
+          "expected_sha256": "ecf078c1f69ecd6f7b25a52c657dfa124137ad336f8fd0c85c621b6cae85b4d9",
+          "actual_sha256": "ecf078c1f69ecd6f7b25a52c657dfa124137ad336f8fd0c85c621b6cae85b4d9",
+          "passed": true
+        },
+        {
+          "path": "tests/test_profile_output.cpp",
+          "expected_sha256": "f004ef5fc3144624f900cd77cfd7e52a0cc7b5562189ec533f71c2fffd83a1e6",
+          "actual_sha256": "f004ef5fc3144624f900cd77cfd7e52a0cc7b5562189ec533f71c2fffd83a1e6",
+          "passed": true
+        },
+        {
+          "path": "tests/test_tools.py",
+          "expected_sha256": "b99740a96cda0099cb44e8c6c293114f8bf4f565d6a7c4567a92470c0bb2a790",
+          "actual_sha256": "b99740a96cda0099cb44e8c6c293114f8bf4f565d6a7c4567a92470c0bb2a790",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "historical_evidence": {
+    "root": "results/verification-20261029",
+    "core_configurations": 28,
+    "core_measured_trials": 140,
+    "core_summary_scope_rows": 36,
+    "pilot_configurations": 18,
+    "pilot_measured_trials": 54,
+    "independent_checks": 36,
+    "ctests": 13,
+    "python_tests": 20,
+    "profiles": {
+      "summary": "results/verification-20261029/profiles-final/profile_summary.json",
+      "nsys_successes": 2,
+      "ncu_permission_denied": 2,
+      "sanitizer_unsupported_environment": 12,
+      "perf": "unavailable"
+    },
+    "limit": "Historical local WSL/laptop evidence. Ignored result files are not published by this review."
+  },
+  "kaggle_report_evidence": {
+    "ref": "origin/feature/multi-gpu-and-kaggle-reports",
+    "one_gpu_manifest_configuration_count": 24,
+    "two_gpu_manifest_configuration_count": 28,
+    "two_gpu_summary_scope_rows": 40,
+    "raw_trials_validation_and_profile_archives_available_in_checkout": false,
+    "status": "reported summaries present; raw campaign provenance pending retrieval or rerun"
+  },
+  "mutations": "Documentation feedback and review evidence only; no feature merge or implementation fix."
+}

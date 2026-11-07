@@ -2,6 +2,8 @@
 
 A C++17/OpenMP/CUDA capstone implementation based on the supplied `Matrix_Multiplication_HPC_Project.pptx`. It computes square row-major FP32 `C = A x B` and saves correctness, benchmark and profiler evidence.
 
+The [7 November repository and branch review](docs/REPOSITORY_REVIEW_2026-11-07.md) records verified gaps across all fetched feature branches. The [detailed implementation plan](docs/IMPLEMENTATION_PLAN_2026-11-07.md) sets out the remaining work, owners, integration order and acceptance gates. These documents distinguish historical local GPU evidence from fresh checks and reported Kaggle results awaiting raw evidence.
+
 | Version | Implementation | Current verification |
 | --- | --- | --- |
 | V0 | Serial C++, ijk dot products | Built and tested locally |
