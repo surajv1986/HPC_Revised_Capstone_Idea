@@ -13,7 +13,7 @@ from common import (capture, check_output, environment_metadata, find_binary, ne
 def execute(args: argparse.Namespace) -> Path:
     binary = find_binary(args.binary)
     output = new_output_dir(args.output_dir, "validation")
-    variants = ["serial", "omp"] + (["cuda-basic", "cuda-tiled"] if args.include_cuda else [])
+    variants = ["serial", "omp"] + (["cuda-basic", "cuda-tiled"] if args.include_cuda else []) + (["cuda-multi"] if getattr(args, "include_multi_gpu", False) else [])
     cases = [("manual", 2), ("identity", 17), ("zero", 17), ("ones", 33)]
     cases.extend(("random", n) for n in (1, 17, 31, 33, 257))
     checks = []
@@ -51,6 +51,7 @@ def main() -> int:
     parser.add_argument("--binary")
     parser.add_argument("--output-dir")
     parser.add_argument("--include-cuda", action="store_true")
+    parser.add_argument("--include-multi-gpu", action="store_true")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

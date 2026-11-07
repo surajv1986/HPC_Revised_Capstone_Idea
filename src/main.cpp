@@ -1,6 +1,7 @@
 #include "matmul.hpp"
 #ifdef MATMUL_HAS_CUDA
 #include "gpu.hpp"
+#include "gpu_multi.hpp"
 #endif
 
 #include <algorithm>
@@ -177,7 +178,7 @@ double tolerance(const std::string& text, const std::string& flag) {
 void help() {
     std::cout << "matmul_bench " MATMUL_VERSION "\n"
       "FP32 square matrix multiplication with complete FP64 validation.\n\n"
-      "  --variant serial|omp|cuda-basic|cuda-tiled   default serial\n"
+      "  --variant serial|omp|cuda-basic|cuda-tiled|cuda-multi   default serial\n"
       "  --n N             positive square dimension, default 256\n"
       "  --threads P       OpenMP requested threads, default 1\n"
       "  --tile 16         fixed core CUDA block/tile size\n"
@@ -225,14 +226,16 @@ Options parse(int argc, char** argv) {
     }
     matmul::checked_elements(options.n);
     matmul::parse_input_kind(options.input);
-    if (options.variant != "serial" && options.variant != "omp" && options.variant != "cuda-basic" && options.variant != "cuda-tiled")
+    if (options.variant != "serial" && options.variant != "omp" &&
+        options.variant != "cuda-basic" && options.variant != "cuda-tiled" &&
+        options.variant != "cuda-multi")
         throw std::invalid_argument("Unknown variant: " + options.variant);
     if (options.threads < 1 || options.repeats < 1) throw std::invalid_argument("Threads and repeats must be positive");
     if (options.tile != 16) throw std::invalid_argument("The frozen core profile supports --tile 16 only");
     if (options.prepare_only && !options.reference.empty()) throw std::invalid_argument("--reference does not apply to --prepare-only");
     if (options.prepare_only && options.profile_only)
         throw std::invalid_argument("--profile-only cannot be combined with --prepare-only");
-    if (options.profile_only && options.variant.rfind("cuda-", 0) != 0)
+    if (options.profile_only && options.variant != "cuda-basic" && options.variant != "cuda-tiled")
         throw std::invalid_argument("--profile-only requires cuda-basic or cuda-tiled");
     if (seen.count("--profile-scope") && !options.profile_only)
         throw std::invalid_argument("--profile-scope requires --profile-only");
@@ -429,12 +432,19 @@ int main(int argc, char** argv) {
         int runtime = 0, driver = 0;
 #ifdef MATMUL_HAS_CUDA
         std::unique_ptr<matmul::GpuRunner> gpu;
-        if (options.variant.rfind("cuda-", 0) == 0) {
+        std::unique_ptr<matmul::MultiGpuRunner> multi_gpu;
+        if (options.variant == "cuda-basic" || options.variant == "cuda-tiled") {
             gpu = std::make_unique<matmul::GpuRunner>(options.n, options.tile, inputs.a.data(), inputs.b.data());
             setup_ms += gpu->setup_ms();
             device = gpu->device_name();
             runtime = gpu->runtime_version();
             driver = gpu->driver_version();
+        } else if (options.variant == "cuda-multi") {
+            multi_gpu = std::make_unique<matmul::MultiGpuRunner>(options.n, options.tile, inputs.a.data(), inputs.b.data());
+            setup_ms += multi_gpu->setup_ms();
+            device = multi_gpu->device_name();
+            runtime = multi_gpu->runtime_version();
+            driver = multi_gpu->driver_version();
         }
 #endif
         auto run = [&]() {
@@ -442,6 +452,11 @@ int main(int argc, char** argv) {
 #ifdef MATMUL_HAS_CUDA
             if (gpu) {
                 const auto timings = gpu->run(options.variant == "cuda-basic" ? matmul::GpuVariant::Basic : matmul::GpuVariant::Tiled, c.data());
+                trial.kernel_ms = timings.kernel_ms;
+                trial.operation_ms = timings.operation_ms;
+                trial.threads_actual = 0;
+            } else if (multi_gpu) {
+                const auto timings = multi_gpu->run(c.data());
                 trial.kernel_ms = timings.kernel_ms;
                 trial.operation_ms = timings.operation_ms;
                 trial.threads_actual = 0;

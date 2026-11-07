@@ -28,12 +28,15 @@ def source_files(root: Path) -> list[Path]:
     return sorted(set(result), key=lambda path: path.relative_to(root).as_posix())
 
 
-def create_package(root: Path, output: Path) -> dict:
+def create_package(root: Path, output: Path, overwrite: bool = False) -> dict:
     root, output = root.resolve(), output.resolve()
     if not (root / "CMakeLists.txt").is_file():
         raise ValueError(f"Project root not found: {root}")
     if output.exists():
-        raise FileExistsError(f"Refusing to overwrite {output}; choose a fresh output path")
+        if overwrite:
+            output.unlink()
+        else:
+            raise FileExistsError(f"Refusing to overwrite {output}; pass --force or choose a fresh output path")
     files = source_files(root)
     if not files:
         raise ValueError("No project source files selected")
@@ -60,9 +63,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", default=str(ROOT))
     parser.add_argument("--output", default=str(ROOT / "artifacts" / "hpc_source.zip"))
+    parser.add_argument("-f", "--force", action="store_true", help="Overwrite output file if it exists")
     args = parser.parse_args()
     try:
-        print(json.dumps(create_package(Path(args.source_root), Path(args.output)), indent=2))
+        print(json.dumps(create_package(Path(args.source_root), Path(args.output), args.force), indent=2))
         return 0
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Packaging failed: {exc}\n")

@@ -58,6 +58,7 @@ def summarise(rows: list[dict[str, str]]) -> list[dict]:
             summary.append(record)
     serial = {}
     basic = {}
+    tiled = {}
     for record in summary:
         if record["variant"] == "serial":
             key = comparison_key(record)
@@ -69,6 +70,9 @@ def summarise(rows: list[dict[str, str]]) -> list[dict]:
             if key in basic:
                 raise ValueError("Ambiguous basic CUDA baseline")
             basic[key] = record["median_ms"]
+        elif record["variant"] == "cuda-tiled" and record["timing_scope"] == "gpu_kernel":
+            key = (*comparison_key(record), record["tile"])
+            tiled[key] = record["median_ms"]
     for record in summary:
         baseline_key = comparison_key(record)
         variant, scope = record["variant"], record["timing_scope"]
@@ -84,6 +88,15 @@ def summarise(rows: list[dict[str, str]]) -> list[dict]:
             basic_key = (*baseline_key, record["tile"])
             if basic_key in basic:
                 record["speedup"] = basic[basic_key] / record["median_ms"]
+                record["speedup_baseline"] = "cuda-basic_gpu_kernel"
+        elif variant == "cuda-multi" and scope == "gpu_kernel":
+            tiled_key = (*baseline_key, record["tile"])
+            if tiled_key in tiled:
+                record["speedup"] = tiled[tiled_key] / record["median_ms"]
+                record["speedup_baseline"] = "cuda-tiled_1gpu_kernel"
+                record["parallel_efficiency"] = record["speedup"] / 2.0
+            elif (*baseline_key, record["tile"]) in basic:
+                record["speedup"] = basic[(*baseline_key, record["tile"])] / record["median_ms"]
                 record["speedup_baseline"] = "cuda-basic_gpu_kernel"
     return sorted(summary, key=lambda row: (int(row["n"]), row["variant"],
                                            int(row["threads_actual"] or 0), row["timing_scope"]))

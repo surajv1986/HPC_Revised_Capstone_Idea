@@ -1,5 +1,8 @@
 #include "gpu.hpp"
+#include "gpu_multi.hpp"
 #include "matmul.hpp"
+
+#include <cuda_runtime.h>
 
 #include <algorithm>
 #include <cstddef>
@@ -58,6 +61,26 @@ void check_profile_api() {
     if (!rejected) throw std::runtime_error("Profile API accepted zero launches");
 }
 
+void check_multi_gpu() {
+    int count = matmul::available_device_count();
+    if (count < 2) {
+        std::cout << "Skipping multi-GPU test: found " << count << " CUDA devices (need >= 2)\n";
+        return;
+    }
+    for (const std::size_t n : {2u, 17u, 32u, 256u}) {
+        const auto inputs = matmul::make_inputs(n, 42, matmul::InputKind::Random);
+        const auto expected = matmul::reference_fp64(inputs);
+        matmul::MultiGpuRunner runner(inputs.n, 16, inputs.a.data(), inputs.b.data());
+        std::vector<float> c(inputs.a.size(), std::numeric_limits<float>::quiet_NaN());
+        runner.run(c.data());
+        const auto check = matmul::validate(c, expected, 1e-3, 1e-3);
+        if (!check.passed) {
+            throw std::runtime_error("Multi-GPU test failed for N=" + std::to_string(n));
+        }
+    }
+    std::cout << "Multi-GPU (2 devices) correctness checks passed.\n";
+}
+
 }  // namespace
 
 int main() {
@@ -90,6 +113,7 @@ int main() {
                           0, 0, "ones n=" + std::to_string(n));
         }
         check_profile_api();
+        check_multi_gpu();
         std::cout << "CUDA basic and tiled checks passed: manual, random, identity, "
                      "zero, ones, and partial tiles through n=257.\n";
         return 0;

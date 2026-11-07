@@ -333,20 +333,24 @@ def locate_binary(build: Path) -> Path:
     raise ValueError(f"No matmul_bench executable in {build}; run the build stage first")
 
 
-def run_validation(source: Path, binary: Path, directory: Path, cpu_only: bool) -> None:
+def run_validation(source: Path, binary: Path, directory: Path, cpu_only: bool, multi_gpu: bool = False) -> None:
     command = [sys.executable, str(source / "scripts" / "validate.py"), "--binary", str(binary),
                "--output-dir", str(directory / "checks"), "--threads", str(min(2, process_cpu_allowance()))]
     if not cpu_only:
         command += ["--include-cuda"]
+    if multi_gpu:
+        command += ["--include-multi-gpu"]
     require_success(run_logged(command, directory / "logs", "independent-validation", source, 900), directory / "logs")
 
 
 def run_campaign(source: Path, binary: Path, directory: Path, profile: str, cpu_only: bool,
-                 max_threads: int | None) -> None:
+                 max_threads: int | None, multi_gpu: bool = False) -> None:
     command = [sys.executable, str(source / "scripts" / "run_benchmarks.py"), "--binary", str(binary),
                "--config", str(source / "configs" / f"{profile}.json"), "--output-dir", str(directory / "benchmark")]
     if not cpu_only:
         command += ["--include-cuda"]
+    if multi_gpu:
+        command += ["--include-multi-gpu"]
     if max_threads is not None:
         command += ["--max-threads", str(max_threads)]
     logs = directory / "logs"
@@ -365,6 +369,7 @@ def main() -> int:
     parser.add_argument("--cuda-arch", help="Explicit numeric compute capability only if auto detection cannot determine it")
     parser.add_argument("--max-threads", type=int)
     parser.add_argument("--cpu-only", action="store_true", help="Explicitly omit GPU work; this does not complete the four-kernel project")
+    parser.add_argument("--multi-gpu", action="store_true", help="Include 2-GPU collaborative tiled benchmark")
     args = parser.parse_args()
     directory = None
     try:
@@ -393,9 +398,9 @@ def main() -> int:
             if not binary.is_file():
                 raise ValueError(f"Binary not found: {binary}")
             if args.stage in ("validate", "all"):
-                run_validation(source, binary, directory / "validation" if args.stage == "all" else directory, args.cpu_only)
+                run_validation(source, binary, directory / "validation" if args.stage == "all" else directory, args.cpu_only, args.multi_gpu)
             if args.stage in ("pilot", "all"):
-                run_campaign(source, binary, directory / "pilot" if args.stage == "all" else directory, "pilot", args.cpu_only, args.max_threads)
+                run_campaign(source, binary, directory / "pilot" if args.stage == "all" else directory, "pilot", args.cpu_only, args.max_threads, args.multi_gpu)
             if args.stage == "all":
                 profile_command = [sys.executable, str(source / "scripts" / "profile_project.py"), "--binary", str(binary),
                                    "--output-dir", str(directory / "profiles"), "--tools", "auto"]
@@ -404,7 +409,7 @@ def main() -> int:
                 # Missing optional profiler access is reported as incomplete evidence, not a failed numerical campaign.
                 require_success(run_logged(profile_command, directory / "logs", "profiles", source, 2400), directory / "logs")
             if args.stage in ("core", "all"):
-                run_campaign(source, binary, directory / "core" if args.stage == "all" else directory, "core", args.cpu_only, args.max_threads)
+                run_campaign(source, binary, directory / "core" if args.stage == "all" else directory, "core", args.cpu_only, args.max_threads, args.multi_gpu)
         write_json(directory / "stage.json", {"stage": args.stage, "status": "complete", "finished_utc": utc_now(),
                    "source_root": str(source), "build_dir": str(build), "cpu_only": args.cpu_only,
                    "limitation": "Profiler evidence must be reviewed separately; stage completion alone is not proof of a bottleneck."})
