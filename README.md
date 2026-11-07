@@ -4,6 +4,8 @@ A C++17/OpenMP/CUDA capstone implementation based on the supplied `Matrix_Multip
 
 The [7 November repository and branch review](docs/REPOSITORY_REVIEW_2026-11-07.md) records verified gaps across all fetched feature branches. The [detailed implementation plan](docs/IMPLEMENTATION_PLAN_2026-11-07.md) sets out the remaining work, owners, integration order and acceptance gates. These documents distinguish historical local GPU evidence from fresh checks and reported Kaggle results awaiting raw evidence.
 
+The [getting started Word guide](getting_started.docx) provides setup, run and test commands for the 7 November multi-GPU feature revision, including Windows CPU checks, Kaggle execution, expected outputs and known two-GPU acceptance blockers.
+
 | Version | Implementation | Current verification |
 | --- | --- | --- |
 | V0 | Serial C++, ijk dot products | Built and tested locally |
