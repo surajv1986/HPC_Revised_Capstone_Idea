@@ -342,7 +342,7 @@ def run_validation(source: Path, binary: Path, directory: Path, cpu_only: bool) 
 
 
 def run_campaign(source: Path, binary: Path, directory: Path, profile: str, cpu_only: bool,
-                 max_threads: int | None) -> None:
+                 max_threads: int | None, profile_dir: Path | None = None) -> None:
     command = [sys.executable, str(source / "scripts" / "run_benchmarks.py"), "--binary", str(binary),
                "--config", str(source / "configs" / f"{profile}.json"), "--output-dir", str(directory / "benchmark")]
     if not cpu_only:
@@ -353,6 +353,11 @@ def run_campaign(source: Path, binary: Path, directory: Path, profile: str, cpu_
     require_success(run_logged(command, logs, f"{profile}-benchmarks", source, 7200), logs)
     require_success(run_logged([sys.executable, str(source / "scripts" / "plot_results.py"), "--input",
                                str(directory / "benchmark" / "benchmark.csv")], logs, f"{profile}-plots", source, 300), logs)
+    roofline = [sys.executable, str(source / "scripts" / "roofline.py"), "--summary",
+                str(directory / "benchmark" / "plots" / "summary.csv")]
+    if profile_dir is not None and (profile_dir / "profile_summary.json").is_file():
+        roofline += ["--profile-dir", str(profile_dir)]
+    require_success(run_logged(roofline, logs, f"{profile}-roofline", source, 300), logs)
 
 
 def main() -> int:
@@ -404,7 +409,8 @@ def main() -> int:
                 # Missing optional profiler access is reported as incomplete evidence, not a failed numerical campaign.
                 require_success(run_logged(profile_command, directory / "logs", "profiles", source, 2400), directory / "logs")
             if args.stage in ("core", "all"):
-                run_campaign(source, binary, directory / "core" if args.stage == "all" else directory, "core", args.cpu_only, args.max_threads)
+                run_campaign(source, binary, directory / "core" if args.stage == "all" else directory, "core", args.cpu_only, args.max_threads,
+                             directory / "profiles" if args.stage == "all" else None)
         write_json(directory / "stage.json", {"stage": args.stage, "status": "complete", "finished_utc": utc_now(),
                    "source_root": str(source), "build_dir": str(build), "cpu_only": args.cpu_only,
                    "limitation": "Profiler evidence must be reviewed separately; stage completion alone is not proof of a bottleneck."})

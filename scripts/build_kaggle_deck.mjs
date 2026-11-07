@@ -1,5 +1,9 @@
-// Editable command runbook. Run with the bundled artifact-tool Node runtime.
+// OPTIONAL maintainer tool: regenerates artifacts/Kaggle_HPC_Run_and_Profile.pptx.
+// It depends on a private presentation runtime (HPC_ARTIFACT_RUNTIME / HPC_PRESENTATIONS_SKILL)
+// that is not part of this repository, so it is NOT needed to build, run, validate, plot or
+// reproduce any result. The committed .pptx is the deliverable; edit it directly if needed.
 import fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -7,6 +11,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const home = process.env.USERPROFILE || process.env.HOME;
 const runtimeRoot = process.env.HPC_ARTIFACT_RUNTIME || path.join(home, '.cache/codex-runtimes/codex-primary-runtime/dependencies');
 const skill = process.env.HPC_PRESENTATIONS_SKILL || path.join(home, '.codex/plugins/cache/openai-primary-runtime/presentations/26.1025.11240/skills/presentations');
+const runtimeEntry = path.join(runtimeRoot, 'node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs');
+if (!existsSync(runtimeEntry) || !existsSync(path.join(skill, 'container_tools/artifact_tool_utils.mjs'))) {
+  console.error('Presentation runtime not found. This optional script only regenerates the committed runbook deck;\n' +
+    'set HPC_ARTIFACT_RUNTIME and HPC_PRESENTATIONS_SKILL if you have it, otherwise edit the .pptx directly.');
+  process.exit(2);
+}
 process.env.RUNTIME_NODE_MODULES = path.join(runtimeRoot, 'node/node_modules');
 const { Presentation, PresentationFile, FileBlob } = await import(pathToFileURL(path.join(runtimeRoot, 'node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs')).href);
 const { finalizePresentation } = await import(pathToFileURL(path.join(skill, 'container_tools/artifact_tool_utils.mjs')).href);

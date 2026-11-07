@@ -21,6 +21,11 @@ from kaggle_run import (ROOT, discover_tool, new_directory, process_cpu_allowanc
                         run_logged, utc_now, write_json)
 
 ALL_TOOLS = ("nsys", "ncu", "sanitizer", "perf")
+# Device-memory and L2 traffic for the arithmetic-intensity/roofline analysis (scripts/roofline.py).
+NCU_TRAFFIC_METRICS = ("dram__bytes_read.sum", "dram__bytes_write.sum", "lts__t_bytes.sum", "gpu__time_duration.sum")
+# Cache events for the CPU variants; perf reports unsupported events as <not supported> without failing.
+PERF_EVENTS = ("cycles", "instructions", "cache-references", "cache-misses",
+               "L1-dcache-loads", "L1-dcache-load-misses", "LLC-loads", "LLC-load-misses", "task-clock")
 
 
 def selected_tools(value: str) -> list[str]:
@@ -224,7 +229,8 @@ def execute(args: argparse.Namespace) -> tuple[Path, bool]:
                 else:
                     command = [tool, "--profile-from-start", "off", "--clock-control", "none",
                                "--section", "SpeedOfLight", "--section", "MemoryWorkloadAnalysis",
-                               "--section", "Occupancy", "--section", "LaunchStats", "--export", str(prefix)]
+                               "--section", "Occupancy", "--section", "LaunchStats",
+                               "--metrics", ",".join(NCU_TRAFFIC_METRICS), "--export", str(prefix)]
                     artifact = prefix.with_suffix(".ncu-rep")
                 command += application(binary, app_output, variant, args.n, args.seed, scope)
                 print(f"Collecting {name}: {variant}, scope={scope}", flush=True)
@@ -237,7 +243,10 @@ def execute(args: argparse.Namespace) -> tuple[Path, bool]:
                         stats = [tool, "stats", "--report", "cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum,cuda_api_sum",
                                  "--format", "csv", str(artifact)]
                     else:
-                        stats = [tool, "--import", str(artifact), "--page", "raw", "--csv"]
+                        # The details page is long-form (Kernel Name, Metric Name, Metric Unit, Metric Value);
+                        # base units keep byte counts in bytes for scripts/roofline.py.
+                        stats = [tool, "--import", str(artifact), "--page", "details", "--csv",
+                                 "--print-units", "base"]
                     record["report_export"] = run_logged(stats, target, "report-values", timeout=args.timeout)
                     accept_export(record, target)
                 save(record)
@@ -275,7 +284,7 @@ def execute(args: argparse.Namespace) -> tuple[Path, bool]:
                                       reference=reference["path"])
                     if variant == "omp":
                         app[app.index("--threads") + 1] = str(min(4, process_cpu_allowance()))
-                    command = [tool, "stat", "-x,", "-e", "cycles,instructions,cache-references,cache-misses,task-clock", "--", *app]
+                    command = [tool, "stat", "-x,", "-e", ",".join(PERF_EVENTS), "--", *app]
                     record = run_logged(command, target, "perf-stat", timeout=args.timeout)
                     record.update(tool=name, variant=variant,
                                   scope="Whole process: startup, generation, FP32 compute and validation. FP64 reference is precomputed outside this process; counters are not claimed as compute-region-only.")
