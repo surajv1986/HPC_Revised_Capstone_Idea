@@ -1,0 +1,14 @@
+{
+  "acceptance_evidence.zip": {
+    "sha256": "00f8260da868e0da24ad0247f88752515fca22773a44687d33636ecb1070d615",
+    "bytes": 1968545
+  },
+  "acceptance_captures.zip": {
+    "sha256": "ffe40b4dd3a0479ffd693b54095c1dd2638cf2a90fdc182ae0cec1f11d5b1017",
+    "bytes": 142319
+  },
+  "acceptance_summary.json": {
+    "sha256": "a0bf586e4831a1ef3ddd2778ba68b3f0191082f52967a25d9ae842b801384758",
+    "bytes": 11746
+  }
+}

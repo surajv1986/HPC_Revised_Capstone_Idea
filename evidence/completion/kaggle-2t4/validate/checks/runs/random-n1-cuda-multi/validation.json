@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "all_finite": true,
+  "failed_elements_across_calls": 0,
+  "max_abs_error": 8.2138740253867581e-11,
+  "relative_frobenius_error": 5.5194459421861702e-10,
+  "atol": 0.001,
+  "rtol": 0.001,
+  "reference_dtype": "float64",
+  "reference_source": "/kaggle/working/acceptance_evidence/validate/checks/references/random-n1/reference.f64",
+  "checked_calls": 1,
+  "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+  "resident_checked_outputs": 1,
+  "operation_checked_outputs": 1,
+  "resident_validation_passed": true,
+  "operation_validation_passed": true,
+  "resident_max_abs_error": 8.2138740253867581e-11,
+  "operation_max_abs_error": 8.2138740253867581e-11,
+  "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+}

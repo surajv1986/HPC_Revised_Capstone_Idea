@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "finished_utc": "2026-11-13T06:47:47.468033+00:00",
+  "source_root": "/kaggle/working/hpc_acceptance_source",
+  "build_dir": "/kaggle/working/build_acceptance",
+  "binary": "/kaggle/working/build_acceptance/matmul_bench",
+  "binary_sha256": "9e68e914d350c0a796bb2cb5e0ea6c3eb1203d5bcda46f78fb0b5617de1ef836",
+  "cpu_only": false,
+  "cuda_architecture": "75",
+  "multi_gpu": true,
+  "cuda_smoke": "passed",
+  "ctest": "passed",
+  "note": "Independent Python validation is the next separate required stage."
+}

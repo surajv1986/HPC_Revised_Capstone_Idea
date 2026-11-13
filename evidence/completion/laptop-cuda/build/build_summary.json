@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "finished_utc": "2026-11-13T06:48:54.189741+00:00",
+  "source_root": "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/linux-package",
+  "build_dir": "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/linux-build",
+  "binary": "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/linux-build/matmul_bench",
+  "binary_sha256": "d4c62a44a95770fc457cd960f163b5497ca8db585a196060c27f99ba84a02a98",
+  "cpu_only": false,
+  "cuda_architecture": "86",
+  "multi_gpu": false,
+  "cuda_smoke": "passed",
+  "ctest": "passed",
+  "note": "Independent Python validation is the next separate required stage."
+}
