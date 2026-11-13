@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "campaign": "/kaggle/working/hpc_run_20261107T065746Z-d7995b/core/benchmark/benchmark.csv",
+  "configuration_count": 28,
+  "measured_trial_count": null,
+  "input_sha256": "00d94df111e97b5e0318bef69713bf284d43539101c2c725cbb4bf6a161d0bca",
+  "status": "historical_summary_unverified",
+  "report_sha256": "80f26349dd2fcaab6d491d4ad7d43c9553e4008706d8cb7313d62cc3f019593f",
+  "source_path": "docs/figures_2gpu/summary.csv",
+  "summary_scope_row_count": 40
+}

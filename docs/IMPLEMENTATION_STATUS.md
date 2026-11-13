@@ -1,6 +1,12 @@
 # Implementation and verification status
 
-Date: **29 October 2026**.
+## Completion branch
+
+Use `codex/capstone-completion` for the revised CPU, CUDA and two-device workflow. Generate a new package from the checkout and record the revision and manifest from that package. The verification record for this branch is in [completion evidence](../evidence/completion/README.md).
+
+The CUDA benchmark checks the resident result and the transfer-inclusive result separately. Two-device runs record active row partitions, device event durations and the host interval covering coordinated dispatch and completion. The notebook runbooks verify their source, stream benchmark progress, and retain earlier campaigns. The analysis tools generate reports from accepted raw trials and preserve unavailable counters and unsupported tools in the record.
+
+## Historical verification on 29 October 2026
 
 ## Code implemented
 

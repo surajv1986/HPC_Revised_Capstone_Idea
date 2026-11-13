@@ -1,38 +1,23 @@
 # Kaggle build, validation, benchmarks and profiling
 
-Use the delivered `notebooks/Kaggle_HPC_Runbook.ipynb` for the complete sequence. This guide also provides the individual commands. Run all four variants in the same GPU session. The code uses one CUDA device, including when Kaggle allocates two GPUs.
+Use the single-device notebook for the four baseline variants or the two-device notebook to include collaborative tiled CUDA. Run each comparison in one session.
 
-## 1. Notebook and source setup
+## 1. Select and verify the source
 
-1. Import `Kaggle_HPC_Runbook.ipynb` into a private Kaggle Notebook.
-2. Select **Settings > Accelerator > an available GPU**. Prefer a T4-class or newer GPU if available, because current Nsight Compute does not support Pascal/P100. GPU selection consumes your account quota.
-3. Upload the delivered `hpc_source.zip` as a **private** Kaggle Dataset and attach it as notebook Input. The source repository is private, so an unauthenticated `git clone` command will fail. No GitHub token is required for the ZIP route.
-4. Run the notebook extraction cell. It finds exactly one `hpc_source.zip` under `/kaggle/input`, validates archive paths and extracts into a fresh `/kaggle/working/HPC_Revised_Capstone_Idea`. `/kaggle/input` is read-only. Set the notebook's source path explicitly if you attached multiple archives.
-5. If missing Python packages need installation, enable notebook Internet and run `%pip install -r /kaggle/working/HPC_Revised_Capstone_Idea/requirements.txt`. Avoid upgrading the system CUDA or GPU driver.
+1. On your computer, check out `codex/capstone-completion`, run `git rev-parse HEAD` and create a package with `python scripts/package_source.py`. The command writes `artifacts/hpc_source.zip` and a SHA256 sidecar.
+2. Import the matching notebook from `notebooks/`. Select a GPU accelerator and attach the package as a private input. Kaggle may expose the expanded project files.
+3. Run the notebook source cell. If it lists several candidates, set `SOURCE_INPUT` to the exact ZIP or the folder containing `source_manifest.json`. The cell verifies the files and creates fresh source and campaign directories under `/kaggle/working`.
+4. Check the printed commit against your checkout and `packaged_files_dirty` against the expected source state. The campaign contains the manifest, `source_identity.json` and a portable source snapshot in `reproduction/`. Re-running setup creates a separate campaign.
+5. Use the Python dependency check in the notebook. To install missing packages, run `%pip install -r requirements.txt` from the verified source directory.
 
-The supplied notebook sets a fresh run directory. For manual cells, initialize it once:
-
-```python
-from datetime import datetime, timezone
-from pathlib import Path
-import os
-
-PROJECT = Path('/kaggle/working/HPC_Revised_Capstone_Idea')
-RUN_ROOT = Path('/kaggle/working') / ('hpc-run-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
-RUN_ROOT.mkdir(exist_ok=False)
-os.environ['HPC_RUN_DIR'] = str(RUN_ROOT)
-os.chdir(PROJECT)
-print(PROJECT, RUN_ROOT)
-```
-
-Use Python `os.chdir` or `%cd` for a persistent notebook directory. `!cd` affects only its temporary shell. Put `%%bash` on the first line of each Bash cell. The following cells use `set -euo pipefail` so a failed command stops that cell.
+The notebook executes the stages below. Use the Bash blocks if running stages manually in the same kernel. Put `%%bash` on the first line. Keep the same `HPC_RUN_DIR` and use fresh stage directories. For a two-device run add `--multi-gpu` to doctor, build, validate, pilot, core and the profile command.
 
 ## 2. Environment check
 
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py doctor \
   --output-dir "$HPC_RUN_DIR/preflight"
 ```
@@ -46,7 +31,7 @@ The build helper uses the detected GPU architecture rather than the laptop's arc
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py build \
   --output-dir "$HPC_RUN_DIR/build"
 python -m unittest discover -s tests -p 'test_*.py' -v
@@ -70,7 +55,7 @@ ctest --test-dir build-kaggle --output-on-failure
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py validate \
   --output-dir "$HPC_RUN_DIR/validation"
 python scripts/kaggle_run.py pilot \
@@ -84,7 +69,7 @@ The independent NumPy FP64 checks cover manual, identity, zero, ones and random 
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/profile_project.py \
   --binary build-kaggle/matmul_bench \
   --output-dir "$HPC_RUN_DIR/profiles" --tools all
@@ -188,12 +173,12 @@ For `ERR_NVGPUCTRPERM`, save the error, record the restriction and collect avail
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py core \
   --output-dir "$HPC_RUN_DIR/core"
 ```
 
-The core uses N=256,512,1024,2048, configured threads 1,2,4,8 within the process allocation, tile 16, seed 42, one warm-up and five trials. Fewer available CPU threads reduce the maximum 28 configurations. The helper regenerates plots from the validated raw CSV at `core/benchmark/benchmark.csv`.
+The validated campaign writes live progress to the cell and stage logs. The completed count in `core/benchmark/metadata.json` advances after all trials in each configuration. The core uses N=256,512,1024,2048, configured threads 1,2,4,8 within the process allocation, tile 16, seed 42, one warm-up and five trials. With four CPUs, the four-variant route runs 24 configurations and 120 measured trials. Adding dual-device CUDA gives 28 configurations and 140 trials. The helper regenerates plots from the validated raw CSV at `core/benchmark/benchmark.csv`.
 
 Ratios must match inputs, precision, host/session and timing scope. CPU speedup is serial/OMP compute. GPU offload speedup is serial compute/transfer-inclusive operation. Tiling speedup is basic/tiled resident kernel. Median and IQR accompany runtime. Do not subtract separately sampled kernel and operation times and call the difference directly measured transfer time.
 

@@ -7,6 +7,7 @@ import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,16 +17,30 @@ TOP_FILES = ("CMakeLists.txt", "README.md", "requirements.txt", ".gitignore")
 
 
 def source_files(root: Path) -> list[Path]:
-    result = [root / name for name in TOP_FILES if (root / name).is_file()]
+    result = [root / name for name in TOP_FILES if (root / name).is_file() and not (root / name).is_symlink()]
     for name in SOURCE_DIRECTORIES:
         directory = root / name
-        if not directory.is_dir():
+        if not directory.is_dir() or directory.is_symlink():
             continue
         for path in directory.rglob("*"):
             if (path.is_file() and not path.is_symlink() and path.suffix.lower() in SOURCE_SUFFIXES and
                     "__pycache__" not in path.parts and not any(part.startswith(".") for part in path.relative_to(directory).parts)):
                 result.append(path)
     return sorted(set(result), key=lambda path: path.relative_to(root).as_posix())
+
+
+def checkout_identity(root: Path, files: list[Path]) -> dict:
+    """Attribute the package to its own checkout, never to a containing repository."""
+    if not (root / ".git").exists():
+        return {}
+    try:
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+        names = [path.relative_to(root).as_posix() for path in files]
+        changed = subprocess.check_output(["git", "status", "--porcelain", "--", *names],
+                                          cwd=root, text=True)
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    return {"source_commit": revision, "packaged_files_dirty": bool(changed.strip())}
 
 
 def create_package(root: Path, output: Path, overwrite: bool = False) -> dict:
@@ -43,6 +58,7 @@ def create_package(root: Path, output: Path, overwrite: bool = False) -> dict:
     output.parent.mkdir(parents=True, exist_ok=True)
     contents = {path.relative_to(root).as_posix(): path.read_bytes() for path in files}
     manifest = {"schema_version": 1, "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                **checkout_identity(root, files),
                 "purpose": "Private Kaggle input dataset; source and runbook only",
                 "files": {name: hashlib.sha256(data).hexdigest() for name, data in contents.items()},
                 "excluded": [".git", ".tools", "build*", "results", "artifacts", "secrets/environment files", "slide decks"]}

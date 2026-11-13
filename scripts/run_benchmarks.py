@@ -48,6 +48,8 @@ def load_config(path: Path) -> dict:
 
 
 def execute(args: argparse.Namespace) -> Path:
+    if args.include_multi_gpu and not args.include_cuda:
+        raise ValueError("--include-multi-gpu requires --include-cuda")
     binary = find_binary(args.binary)
     config_path = Path(args.config).resolve()
     config = load_config(config_path)
@@ -65,7 +67,9 @@ def execute(args: argparse.Namespace) -> Path:
     metadata.update({"schema_version": 1, "started_utc": utc_now(), "status": "running",
                      "binary": str(binary), "source_config": str(config_path),
                      "cuda_requested": args.include_cuda,
-                     "excluded_variants": [] if args.include_cuda else ["cuda-basic", "cuda-tiled"],
+                     "multi_gpu_requested": args.include_multi_gpu,
+                     "excluded_variants": ([] if args.include_cuda else ["cuda-basic", "cuda-tiled"])
+                     + ([] if args.include_multi_gpu else ["cuda-multi"]),
                      "requested_threads": config["threads"], "allowed_threads": threads,
                      "dropped_threads": [p for p in config["threads"] if p not in threads],
                      "thread_cap": limit, "completed_configurations": 0,

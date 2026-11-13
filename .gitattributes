@@ -1,0 +1,4 @@
+# Imported summaries and evidence manifests contain checksums of these files.
+*.csv text eol=lf
+docs/report_template_rishabh_*.md text eol=lf
+evidence/completion/** -text

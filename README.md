@@ -2,9 +2,12 @@
 
 A C++17/OpenMP/CUDA capstone implementation based on the supplied `Matrix_Multiplication_HPC_Project.pptx`. It computes square row-major FP32 `C = A x B` and saves correctness, benchmark and profiler evidence.
 
-The [7 November repository and branch review](docs/REPOSITORY_REVIEW_2026-11-07.md) records verified gaps across all fetched feature branches. The [detailed implementation plan](docs/IMPLEMENTATION_PLAN_2026-11-07.md) sets out the remaining work, owners, integration order and acceptance gates. These documents distinguish historical local GPU evidence from fresh checks and reported Kaggle results awaiting raw evidence.
+The completion branch includes the four baseline implementations and a two-device tiled implementation. Start with the Windows CPU pilot, or import the matching Kaggle notebook and attach a freshly generated source package. The notebooks accept a ZIP or a dataset folder and show live progress during long CPU configurations.
 
-The [getting started Word guide](getting_started.docx) provides setup, run and test commands for the 7 November multi-GPU feature revision, including Windows CPU checks, Kaggle execution, expected outputs and known two-GPU acceptance blockers.
+- [Getting started in Word](getting_started.docx)
+- [Single-device notebook](notebooks/Kaggle_HPC_Runbook.ipynb) and [two-device notebook](notebooks/Kaggle_HPC_Runbook_2GPU.ipynb)
+- [Verification status](docs/IMPLEMENTATION_STATUS.md) and [Kaggle commands](docs/KAGGLE_RUNBOOK.md)
+- [Original review](docs/REPOSITORY_REVIEW_2026-11-07.md) and [implementation plan](docs/IMPLEMENTATION_PLAN_2026-11-07.md)
 
 | Version | Implementation | Current verification |
 | --- | --- | --- |
@@ -92,7 +95,7 @@ The plotting script creates `summary.csv` plus available runtime, CPU scaling, G
 - GPU operation timing includes H2D copies, a separate kernel launch, D2H copy and completion.
 - Setup and reference preparation have separate metadata timings. Validation and file output stay outside compute timing.
 
-Each GPU benchmark trial executes two kernels, one for each timing scope. Subtracting their times is not a direct transfer measurement. CPU speedup uses serial compute/OMP compute; GPU offload speedup uses serial compute/GPU transfer-inclusive operation; tiling speedup uses basic kernel/tiled kernel. GFLOPS uses `2*N^3/(median_seconds*1e9)` with an explicit timing scope. CPU and GPU offload comparisons need the same host/session.
+Each GPU benchmark trial executes a resident multiplication and a separate transfer-inclusive multiplication. Each result is validated outside its timer. For two GPUs, the resident host makespan includes dispatch and completion across the active devices. Each device also has its own event duration. Subtracting their times is not a direct transfer measurement. CPU speedup uses serial compute/OMP compute; GPU offload speedup uses serial compute/GPU transfer-inclusive operation; tiling speedup uses basic kernel/tiled kernel. GFLOPS uses `2*N^3/(median_seconds*1e9)` with an explicit timing scope. CPU and GPU offload comparisons need the same host/session.
 
 For focused profiling, `--profile-only --profile-scope kernel|operation` captures only the selected region using `cudaProfilerStart`/`cudaProfilerStop`. Setup/reference generation, warm-up and validation stay outside capture. Kernel scope uses resident inputs; operation scope includes H2D, one kernel, D2H and completion per repeat. Profiling writes **no benchmark timing rows**. See `scripts/profile_project.py` for commands and evidence classification.
 

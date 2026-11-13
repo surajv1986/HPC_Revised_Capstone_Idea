@@ -1,15 +1,14 @@
 #pragma once
 
+#include "gpu.hpp"
+
 #include <cstddef>
 #include <memory>
 #include <string>
 
 namespace matmul {
 
-struct MultiGpuTimings {
-    double kernel_ms = 0.0;
-    double operation_ms = 0.0;
-};
+using MultiGpuTimings = GpuTimings;
 
 // Orchestrates tiled matrix multiplication collaboratively across 2 GPUs.
 // Device 0 computes the upper half rows [0 .. M0-1];
@@ -23,12 +22,16 @@ public:
     MultiGpuRunner(const MultiGpuRunner&) = delete;
     MultiGpuRunner& operator=(const MultiGpuRunner&) = delete;
 
-    MultiGpuTimings run(float* c);
+    MultiGpuTimings run(float* c, float* resident_output = nullptr);
     void run_resident(float* c);
+    void profile(int operations, float* c, GpuProfileScope scope = GpuProfileScope::Kernel);
     double setup_ms() const;
     std::string device_name() const;
     int runtime_version() const;
     int driver_version() const;
+    int active_device_count() const;
+    std::vector<GpuDeviceInfo> devices() const;
+    std::string device_set_id() const;
 
 private:
     struct Impl;
@@ -36,6 +39,14 @@ private:
 };
 
 int available_device_count();
+
+#ifdef MATMUL_ENABLE_TEST_HOOKS
+namespace testing {
+void fail_multi_gpu_after(int successful_calls);
+void fail_multi_gpu_operation_once();
+int multi_gpu_live_resources();
+}
+#endif
 
 }  // namespace matmul
 

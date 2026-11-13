@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import csv
+import hashlib
 import math
 import os
 from pathlib import Path
@@ -19,6 +20,7 @@ SUMMARY_FIELDS = (
     "atol", "rtol", "timing_scope", "trial_count", "median_ms", "q1_ms", "q3_ms", "iqr_ms",
     "gflops", "speedup", "speedup_baseline", "parallel_efficiency",
     "max_abs_error", "relative_frobenius_error",
+    "active_device_count", "device_set_id",
 )
 
 
@@ -28,30 +30,50 @@ def comparison_key(record: dict) -> tuple:
 
 def summarise(rows: list[dict[str, str]]) -> list[dict]:
     groups = defaultdict(list)
-    config_fields = ("variant", "n", "threads_requested", "threads_actual", "tile", "seed", "input_hash", "atol", "rtol")
+    config_fields = ("variant", "n", "threads_requested", "threads_actual", "tile", "seed", "input_hash", "atol", "rtol",
+                     "active_device_count", "device_set_id")
     observed_threads = defaultdict(set)
+    observed_devices = defaultdict(set)
     for row in rows:
-        key = tuple(row[field] for field in config_fields)
-        requested_key = tuple(row[field] for field in config_fields if field != "threads_actual")
+        key = tuple(row.get(field, "") for field in config_fields)
+        requested_key = tuple(row.get(field, "") for field in config_fields if field != "threads_actual")
         observed_threads[requested_key].add(row["threads_actual"])
+        device_key = tuple(row.get(field, "") for field in config_fields if field not in
+                           ("threads_actual", "active_device_count", "device_set_id"))
+        observed_devices[device_key].add((row.get("active_device_count", ""), row.get("device_set_id", "")))
         groups[key].append(row)
     if any(len(values) > 1 for values in observed_threads.values()):
         raise ValueError("Observed thread count changes within a configuration")
+    if any(len(values) > 1 for values in observed_devices.values()):
+        raise ValueError("Active device allocation changes within a configuration")
     summary = []
     for key, trials in groups.items():
         trial_ids = [int(row["trial"]) for row in trials]
         if sorted(trial_ids) != list(range(1, len(trials) + 1)):
             raise ValueError("Each configuration needs one contiguous, unique trial sequence starting at 1")
         config = dict(zip(config_fields, key))
-        scopes = (("cpu_compute", "cpu_ms"),) if config["variant"] in ("serial", "omp") else (
-            ("gpu_kernel", "kernel_ms"), ("gpu_transfer_inclusive", "operation_ms"))
+        multi = config["variant"] == "cuda-multi"
+        scopes = [("cpu_compute", "cpu_ms")] if config["variant"] in ("serial", "omp") else [
+            ("gpu_max_device_interval" if multi else "gpu_kernel", "kernel_ms"),
+            ("gpu_transfer_inclusive", "operation_ms")]
+        for scope, field in (("gpu_resident_makespan", "resident_makespan_ms"),
+                             ("gpu_device0_interval", "device0_kernel_ms"),
+                             ("gpu_device1_interval", "device1_kernel_ms")):
+            present = [row.get(field, "") not in (None, "") for row in trials]
+            if any(present) and not all(present):
+                raise ValueError(f"{field} changes availability within a configuration")
+            if all(present):
+                scopes.append((scope, field))
         for scope, field in scopes:
             values = np.asarray([float(row[field]) for row in trials], dtype=np.float64)
+            if not np.isfinite(values).all() or (values <= 0).any():
+                raise ValueError(f"{field} must contain finite positive timings")
             q1, median, q3 = (float(value) for value in np.quantile(values, [0.25, 0.5, 0.75]))
             n = int(config["n"])
             record = {**config, "timing_scope": scope, "trial_count": len(values), "median_ms": median,
                       "q1_ms": q1, "q3_ms": q3, "iqr_ms": q3 - q1,
-                      "gflops": 2 * n ** 3 / (median * 1e6), "speedup": "",
+                      "gflops": "" if scope in ("gpu_max_device_interval", "gpu_device0_interval", "gpu_device1_interval")
+                      else 2 * n ** 3 / (median * 1e6), "speedup": "",
                       "speedup_baseline": "", "parallel_efficiency": "",
                       "max_abs_error": max(float(row["max_abs_error"]) for row in trials),
                       "relative_frobenius_error": max(float(row["relative_frobenius_error"]) for row in trials)}
@@ -66,12 +88,14 @@ def summarise(rows: list[dict[str, str]]) -> list[dict]:
                 raise ValueError("Ambiguous serial baseline for matched input")
             serial[key] = record["median_ms"]
         elif record["variant"] == "cuda-basic" and record["timing_scope"] == "gpu_kernel":
-            key = (*comparison_key(record), record["tile"])
+            key = (*comparison_key(record), record["tile"], record["device_set_id"])
             if key in basic:
                 raise ValueError("Ambiguous basic CUDA baseline")
             basic[key] = record["median_ms"]
-        elif record["variant"] == "cuda-tiled" and record["timing_scope"] == "gpu_kernel":
-            key = (*comparison_key(record), record["tile"])
+        elif record["variant"] == "cuda-tiled" and record["timing_scope"] == "gpu_resident_makespan":
+            key = (*comparison_key(record), record["tile"], record["device_set_id"])
+            if key in tiled:
+                raise ValueError("Ambiguous tiled resident makespan baseline")
             tiled[key] = record["median_ms"]
     for record in summary:
         baseline_key = comparison_key(record)
@@ -85,26 +109,28 @@ def summarise(rows: list[dict[str, str]]) -> list[dict]:
             record["speedup"] = serial[baseline_key] / record["median_ms"]
             record["speedup_baseline"] = "serial_cpu_compute / gpu_transfer_inclusive"
         elif variant == "cuda-tiled" and scope == "gpu_kernel":
-            basic_key = (*baseline_key, record["tile"])
+            basic_key = (*baseline_key, record["tile"], record["device_set_id"])
             if basic_key in basic:
                 record["speedup"] = basic[basic_key] / record["median_ms"]
                 record["speedup_baseline"] = "cuda-basic_gpu_kernel"
-        elif variant == "cuda-multi" and scope == "gpu_kernel":
-            tiled_key = (*baseline_key, record["tile"])
-            if tiled_key in tiled:
-                record["speedup"] = tiled[tiled_key] / record["median_ms"]
-                record["speedup_baseline"] = "cuda-tiled_1gpu_kernel"
-                record["parallel_efficiency"] = record["speedup"] / 2.0
-            elif (*baseline_key, record["tile"]) in basic:
-                record["speedup"] = basic[(*baseline_key, record["tile"])] / record["median_ms"]
-                record["speedup_baseline"] = "cuda-basic_gpu_kernel"
+        elif variant == "cuda-multi" and scope == "gpu_resident_makespan":
+            # Match one active GPU in this same campaign and multi-device set.
+            # A max event interval never enters collaborative throughput/scaling.
+            active = int(record["active_device_count"] or 0)
+            device_ids = set(record["device_set_id"].split("+")) - {""}
+            candidates = [value for key, value in tiled.items() if key[:-1] == (*baseline_key, record["tile"])
+                          and key[-1] and key[-1] in device_ids]
+            if len(candidates) == 1 and active == len(device_ids) and active > 0:
+                record["speedup"] = candidates[0] / record["median_ms"]
+                record["speedup_baseline"] = "cuda-tiled_1gpu_resident_makespan"
+                record["parallel_efficiency"] = record["speedup"] / active
     return sorted(summary, key=lambda row: (int(row["n"]), row["variant"],
                                            int(row["threads_actual"] or 0), row["timing_scope"]))
 
 
 def write_summary(path: Path, summary: list[dict]) -> None:
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=SUMMARY_FIELDS)
+        writer = csv.DictWriter(stream, fieldnames=SUMMARY_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(summary)
 
@@ -114,7 +140,8 @@ def label(record: dict) -> str:
 
 
 def series_key(record: dict) -> tuple:
-    return (label(record), record["seed"], record["atol"], record["rtol"], record["timing_scope"])
+    return (label(record), record["seed"], record["atol"], record["rtol"], record["timing_scope"],
+            record.get("active_device_count", ""), record.get("device_set_id", ""))
 
 
 def make_plots(summary: list[dict], output: Path) -> list[str]:
@@ -189,7 +216,10 @@ def make_plots(summary: list[dict], output: Path) -> list[str]:
             values.sort(key=lambda r: int(r["n"]))
             errors = np.array([[r["median_ms"] - r["q1_ms"] for r in values],
                                [r["q3_ms"] - r["median_ms"] for r in values]])
-            scope = "kernel" if key[4] == "gpu_kernel" else "H2D + kernel + D2H"
+            scope = {"gpu_kernel": "resident event interval", "gpu_max_device_interval": "max device interval (not makespan)",
+                     "gpu_resident_makespan": "resident host makespan", "gpu_device0_interval": "device 0 event interval",
+                     "gpu_device1_interval": "device 1 event interval",
+                     "gpu_transfer_inclusive": "H2D + kernel + D2H"}[key[4]]
             ax.errorbar([int(r["n"]) for r in values], [r["median_ms"] for r in values],
                         yerr=errors, marker="o", capsize=3, label=f"{key[0]} {scope}")
         ax.set(xlabel="Square matrix dimension N", ylabel="Median time (ms), bars show IQR",
@@ -218,10 +248,32 @@ def make_plots(summary: list[dict], output: Path) -> list[str]:
         ax.legend(fontsize=8)
         save(fig, "gpu_tiling_speedup.png")
 
+    multi_scaling = [r for r in summary if r["variant"] == "cuda-multi" and
+                     r["timing_scope"] == "gpu_resident_makespan" and r["speedup"] != ""]
+    if multi_scaling:
+        fig, ax = plt.subplots(figsize=(8, 4.5))
+        grouped = defaultdict(list)
+        for record in multi_scaling:
+            grouped[series_key(record)].append(record)
+        for key, values in grouped.items():
+            values.sort(key=lambda r: int(r["n"]))
+            ax.plot([int(r["n"]) for r in values], [r["speedup"] for r in values], marker="o",
+                    label=f"{key[5]} active devices, seed {key[1]}")
+        ax.axhline(1, color="grey", linestyle="--")
+        ax.set(xlabel="Square matrix dimension N", ylabel="Single tiled / multi resident host makespan",
+               title="Matched same-campaign multi-device scaling")
+        ax.legend(fontsize=8)
+        save(fig, "gpu_multi_scaling.png")
+
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
     grouped = defaultdict(list)
+    error_configs = set()
     for record in summary:
-        if record["timing_scope"] != "gpu_transfer_inclusive":
+        if record["timing_scope"] in ("cpu_compute", "gpu_kernel", "gpu_resident_makespan"):
+            key = tuple(record.get(field, "") for field in ("variant", "n", "threads_actual", "device_set_id", "seed", "input_hash", "atol", "rtol"))
+            if key in error_configs:
+                continue
+            error_configs.add(key)
             grouped[series_key(record)].append(record)
     for key, values in grouped.items():
         values.sort(key=lambda r: int(r["n"]))
@@ -257,10 +309,15 @@ def main() -> int:
         write_summary(output / "summary.csv", summary)
         files = make_plots(summary, output)
         write_json(output / "plot_manifest.json", {
+            "schema_version": 2,
             "input": str(source), "statistics": "median, Q1 and Q3 using NumPy linear quantiles",
             "speedup": "ratio of matched configuration medians; input hash, seed, N, tolerances must agree",
             "gflops": "2*N^3 / (median_ms*1e6); timing_scope identifies included work",
             "source_configuration_count": len({(r["variant"], r["n"], r["threads_requested"]) for r in rows}),
+            "measured_trial_count": len(rows), "summary_scope_row_count": len(summary),
+            "input_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "file_sha256": {name: hashlib.sha256((output / name).read_bytes()).hexdigest() for name in ("summary.csv", *files)},
+            "timing_note": "Device event intervals are not host makespans; max/per-device intervals have no aggregate GFLOPS or scaling ratio.",
             "files": ["summary.csv", *files]})
         print(f"Wrote summary.csv and {len(files)} plots to {output}")
         return 0

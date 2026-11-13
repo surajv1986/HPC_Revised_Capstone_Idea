@@ -11,5 +11,21 @@
     "gpu_timing_breakdown.png",
     "gpu_tiling_speedup.png",
     "numerical_error.png"
-  ]
+  ],
+  "schema_version": 2,
+  "historical_status": "reported_summary_unverified",
+  "raw_evidence_available": false,
+  "measured_trial_count": null,
+  "summary_scope_row_count": 32,
+  "note": "Reported historical summaries only. Original raw campaigns and validation/profiler records are not available in this checkout. Multi-device kernel_ms is the max device event interval, not coordinated makespan; no aggregate GFLOPS/scaling is assigned to that scope.",
+  "regeneration": "python scripts/report_results.py --reported-summary docs/figures_1gpu/summary.csv --plot-manifest docs/figures_1gpu/plot_manifest.json --output docs/report_template_rishabh_1GPU.md; figures rebuilt from numeric_summary + make_plots with corrected scope labels",
+  "input_summary_sha256": "3f43123b7c409c154a11c6c3cb3a9aae15df9a9610a9fc63fe75abeb8545b7bc",
+  "file_sha256": {
+    "summary.csv": "3f43123b7c409c154a11c6c3cb3a9aae15df9a9610a9fc63fe75abeb8545b7bc",
+    "runtime_by_size.png": "7846eed380673b594c24ca59432e0998751e14e64cee04e6e325701ff9d2af63",
+    "cpu_scaling.png": "91e7c11452a3b980331aac6d0f0f9975401ca3ab58c6324e46fed73c4145ba44",
+    "gpu_timing_breakdown.png": "a1328a18e7a4e76390d5bcf945656764ddd0a62fa2aa877e68b77e94704325f1",
+    "gpu_tiling_speedup.png": "179befaeb79576af24880c02cc015850a71d929c361b7e93bf92190939b975a6",
+    "numerical_error.png": "e362cd596fa75c52889b8e57794577c7a7eabf07c43ebe86e0e7b7e9aedb607b"
+  }
 }
