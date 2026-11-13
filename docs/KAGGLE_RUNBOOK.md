@@ -203,6 +203,46 @@ python scripts/plot_results.py --input "$HPC_RUN_DIR/core-2gpu/benchmark/benchma
 
 The script writes `summary.csv` and the PNGs to `plots/` beside the input CSV. If the file is missing, run `!find "$HPC_RUN_DIR" -type f -name benchmark.csv -print` in a fresh notebook code cell. A CSV under `pilot-2gpu` contains pilot trials. If only pilot results appear, check the core cell’s output and its benchmark log before starting another run.
 
+### Recover a retained run after notebook variables expire
+
+If Bash reports `HPC_SOURCE_DIR: unbound variable`, it stopped before plotting. Recover the run directory from the benchmark's `Results:` line. For a direct run to `bench-2`, paste its absolute directory into the Python cell below.
+
+```python
+from pathlib import Path
+import json, os
+
+B = Path("/kaggle/working/hpc-run-YOUR-RUN-ID/bench-2")
+for name in ("benchmark.csv", "metadata.json"):
+    if not (B / name).is_file():
+        raise FileNotFoundError(f"Restore the saved campaign first: {B / name}")
+metadata = json.loads((B / "metadata.json").read_text())
+PROJECT = Path(metadata["source_config"]).parent.parent
+# If the recorded source is missing or old, select a verified completion source:
+# PROJECT = Path("/kaggle/working/hpc-completion-analysis")
+tools = ("plot_results.py", "report_results.py", "roofline.py")
+if not all((PROJECT / "scripts" / tool).is_file() for tool in tools):
+    raise RuntimeError("Select the verified codex/capstone-completion source folder")
+os.environ.update(HPC_SOURCE_DIR=str(PROJECT), HPC_RUN_DIR=str(B.parent),
+                  HPC_BENCH_DIR=str(B))
+os.chdir(PROJECT)
+print("Retained results:", B, "\nAnalysis source:", PROJECT)
+```
+
+The recorded `source_config` identifies the original source location; it does not restore that folder. Older feature packages may contain `plot_results.py` but lack `report_results.py` and `roofline.py`. Attach a current `codex/capstone-completion` source ZIP and verify/copy its source as in section 1, then set `PROJECT` to that printed source directory in the recovery cell. Keep `B` pointed at the retained results. This supplies all three analysis tools without rebuilding or rerunning the benchmark.
+
+```bash
+%%bash
+set -euo pipefail
+cd "$HPC_SOURCE_DIR"
+python scripts/plot_results.py --input "$HPC_BENCH_DIR/benchmark.csv"
+python scripts/report_results.py --input "$HPC_BENCH_DIR/benchmark.csv" \
+  --metadata "$HPC_BENCH_DIR/metadata.json" --output "$HPC_BENCH_DIR/report.md"
+python scripts/roofline.py --summary "$HPC_BENCH_DIR/plots/summary.csv" \
+  --metadata "$HPC_BENCH_DIR/metadata.json" --output-dir "$HPC_BENCH_DIR/roofline"
+```
+
+If the run files disappeared with the session, restore the downloaded campaign ZIP or saved notebook outputs first; resetting variables cannot recreate them. Keep the original measurement metadata unchanged. The roofline command above uses modeled traffic; add `--profile-dir` only for an available matching profiler record. New analysis tools cannot supply missing timing scopes or validation evidence for an older run.
+
 ## 7. Evidence download
 
 ```python
