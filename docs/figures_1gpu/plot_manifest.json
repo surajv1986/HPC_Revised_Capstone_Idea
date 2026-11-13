@@ -1,0 +1,15 @@
+{
+  "input": "/kaggle/working/hpc_run_20261107T051422Z-26f8f6/core/benchmark/benchmark.csv",
+  "statistics": "median, Q1 and Q3 using NumPy linear quantiles",
+  "speedup": "ratio of matched configuration medians; input hash, seed, N, tolerances must agree",
+  "gflops": "2*N^3 / (median_ms*1e6); timing_scope identifies included work",
+  "source_configuration_count": 24,
+  "files": [
+    "summary.csv",
+    "runtime_by_size.png",
+    "cpu_scaling.png",
+    "gpu_timing_breakdown.png",
+    "gpu_tiling_speedup.png",
+    "numerical_error.png"
+  ]
+}

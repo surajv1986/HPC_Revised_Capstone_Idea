@@ -18,7 +18,7 @@ import uuid
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-VARIANTS = ("serial", "omp", "cuda-basic", "cuda-tiled")
+VARIANTS = ("serial", "omp", "cuda-basic", "cuda-tiled", "cuda-multi")
 CSV_FIELDS = (
     "variant", "n", "threads_requested", "threads_actual", "tile", "seed",
     "input_hash", "trial", "cpu_ms", "kernel_ms", "operation_ms", "setup_ms",

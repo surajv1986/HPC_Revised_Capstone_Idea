@@ -55,7 +55,7 @@ if(MATMUL_ENABLE_CUDA)
   endif()
   enable_language(CUDA)
   find_package(CUDAToolkit REQUIRED)
-  add_library(matmul_gpu src/gpu.cu)
+  add_library(matmul_gpu src/gpu.cu src/gpu_multi.cu)
   target_include_directories(matmul_gpu PUBLIC include)
   set_target_properties(matmul_gpu PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   target_compile_options(matmul_gpu PRIVATE
