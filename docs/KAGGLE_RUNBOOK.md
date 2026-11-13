@@ -182,6 +182,27 @@ The validated campaign writes live progress to the cell and stage logs. The comp
 
 Ratios must match inputs, precision, host/session and timing scope. CPU speedup is serial/OMP compute. GPU offload speedup is serial compute/transfer-inclusive operation. Tiling speedup is basic/tiled resident kernel. Median and IQR accompany runtime. Do not subtract separately sampled kernel and operation times and call the difference directly measured transfer time.
 
+### Plot a completed core run
+
+Use the `--output-dir` from the command that ran the benchmark. The following paths are relative to `HPC_RUN_DIR`.
+
+| Benchmark command and output directory | Input for plotting |
+| --- | --- |
+| `kaggle_run.py core --multi-gpu` with `core-2gpu` | `core-2gpu/benchmark/benchmark.csv` |
+| `kaggle_run.py core` with `core` (including the supplied notebook) | `core/benchmark/benchmark.csv` |
+| `run_benchmarks.py` with `bench-2` | `bench-2/benchmark.csv` |
+
+The `kaggle_run.py core` stage already makes the plots. To regenerate them after the guide’s `core-2gpu` command, run this Kaggle code cell.
+
+```bash
+%%bash
+set -euo pipefail
+cd "${HPC_SOURCE_DIR:-${HPC_SOURCE_ROOT:-$PWD}}"
+python scripts/plot_results.py --input "$HPC_RUN_DIR/core-2gpu/benchmark/benchmark.csv"
+```
+
+The script writes `summary.csv` and the PNGs to `plots/` beside the input CSV. If the file is missing, run `!find "$HPC_RUN_DIR" -type f -name benchmark.csv -print` in a fresh notebook code cell. A CSV under `pilot-2gpu` contains pilot trials. If only pilot results appear, check the core cell’s output and its benchmark log before starting another run.
+
 ## 7. Evidence download
 
 ```python
