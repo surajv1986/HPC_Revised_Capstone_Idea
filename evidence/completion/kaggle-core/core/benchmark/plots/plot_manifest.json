@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "input": "/kaggle/working/core_evidence/core/benchmark/benchmark.csv",
+  "statistics": "median, Q1 and Q3 using NumPy linear quantiles",
+  "speedup": "ratio of matched configuration medians; input hash, seed, N, tolerances must agree",
+  "gflops": "2*N^3 / (median_ms*1e6); timing_scope identifies included work",
+  "source_configuration_count": 28,
+  "measured_trial_count": 140,
+  "summary_scope_row_count": 68,
+  "input_sha256": "7b886d2cfa0f0f0ddfd63b3c1e8fb8c7d439e0b49fa737c58d93de753a1eef3b",
+  "file_sha256": {
+    "summary.csv": "c140d76fab4667bc964d7e0704173b51b442b47cfa4c89f352e37564e4dbe344",
+    "runtime_by_size.png": "495e0a2f96a7a7411ed44b32fa7e5336811cdcc268c3f9add62ce853ee57ca46",
+    "cpu_scaling.png": "dba7c70338688dd6a797b4c1bc7319ccae8e4cbc7db911e06290776aaf605fd0",
+    "gpu_timing_breakdown.png": "3982387234bcd451a4e307a74699a3dbfe0850b340dc4696e4ab4ab8848b3c2a",
+    "gpu_tiling_speedup.png": "5fbf8ffe9d79881be5de0de1c89195757df64f9142490e14e30e87cc2bdbe304",
+    "gpu_multi_scaling.png": "82ffc9932edcde311a8fa08c1df1fb6aa658949d2377bc1fb5745ce2c61f7338",
+    "numerical_error.png": "5b06797ea9a44d5ef127049358b7fe2808d9ff1d7b17932734b38c0e631c1f07"
+  },
+  "timing_note": "Device event intervals are not host makespans; max/per-device intervals have no aggregate GFLOPS or scaling ratio.",
+  "files": [
+    "summary.csv",
+    "runtime_by_size.png",
+    "cpu_scaling.png",
+    "gpu_timing_breakdown.png",
+    "gpu_tiling_speedup.png",
+    "gpu_multi_scaling.png",
+    "numerical_error.png"
+  ]
+}

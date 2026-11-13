@@ -14,6 +14,14 @@ All 21 applicable Compute Sanitizer checks completed on Kaggle. Nsight Systems a
 
 The private acceptance notebook retains the full job output. The download record provides SHA256 hashes for the complete evidence ZIP, capture ZIP and acceptance summary. The tracked files here are selected original records from those downloads. [Private Kaggle acceptance run](https://www.kaggle.com/code/surajviyer/hpc-private-2t4-acceptance-20261113-v1) Â· [Download checksums](kaggle-2t4/acceptance_downloads.json)
 
+## Five-repeat Kaggle core benchmark
+
+This separate two-T4 session built the same source package and passed 45 independent checks. It ran serial, OpenMP with 1, 2 and 4 threads, and all three CUDA variants at N=256, 512, 1024 and 2048. Each configuration used one warm-up and five measured trials. The 140 raw rows cover 28 configurations. Numerical records for each configuration are available alongside the raw data. [Generated core report](kaggle-core/report/core_report.md) · [Raw trials](kaggle-core/core/benchmark/benchmark.csv) · [Configuration checks](kaggle-core/per_configuration_validation.json)
+
+At N=2048, the one-device tiled resident host makespan was 18.888 ms and the two-device makespan was 22.340 ms (median ratio 0.85×). Transfer-inclusive medians were 30.838 and 29.753 ms respectively (ratio 1.04×). These comparisons use baselines from this session. The CSV includes quartiles, IQR and the applicable timing scope for each figure. [Summary statistics](kaggle-core/core/benchmark/plots/summary.csv)
+
+The roofline output labels modeled traffic separately from measured counters. See the profiler summary for this session’s outcomes. [Roofline manifest](kaggle-core/report/roofline/roofline_manifest.json) · [Private Kaggle core notebook](https://www.kaggle.com/code/surajviyer/hpc-private-two-t4-frozen-core-20261113)
+
 Run the following commands from the repository root to rebuild the pilot summary and report from the committed records. Choose a writable output directory.
 
 ```bash

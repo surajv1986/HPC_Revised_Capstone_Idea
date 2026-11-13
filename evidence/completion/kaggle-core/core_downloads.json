@@ -1,0 +1,14 @@
+{
+  "core_evidence.zip": {
+    "sha256": "f69f17fa8575e75cd276ba40b8f926b2a1f60cf1cc35a99a73793f6551187371",
+    "bytes": 2073606
+  },
+  "core_captures.zip": {
+    "sha256": "53eff02119ccb1500cb89a6d1ebe867c6a8df91af001529f0361c6ada0d895bd",
+    "bytes": 142278
+  },
+  "core_summary.json": {
+    "sha256": "c081116d98810007b870afb515670bc1952c05ad2798dbd6a861bf4486595a87",
+    "bytes": 13547
+  }
+}

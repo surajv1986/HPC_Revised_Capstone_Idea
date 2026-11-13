@@ -1,0 +1,1094 @@
+[
+  {
+    "configuration": "n1024-cuda-basic-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:007a81dca163f414",
+      "shape": [
+        1024,
+        1024
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739437e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739435e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n1024-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 8.416080497397616e-05,
+      "operation_max_abs_error": 8.416080497397616e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n1024-cuda-multi-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:007a81dca163f414",
+      "shape": [
+        1024,
+        1024
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739437e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739435e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n1024-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 8.416080497397616e-05,
+      "operation_max_abs_error": 8.416080497397616e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n1024-cuda-tiled-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:007a81dca163f414",
+      "shape": [
+        1024,
+        1024
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739437e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739435e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n1024-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 8.416080497397616e-05,
+      "operation_max_abs_error": 8.416080497397616e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n1024-omp-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:007a81dca163f414",
+      "shape": [
+        1024,
+        1024
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739437e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739435e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n1024-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n1024-omp-p2",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:007a81dca163f414",
+      "shape": [
+        1024,
+        1024
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739437e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739435e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n1024-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n1024-omp-p4",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:007a81dca163f414",
+      "shape": [
+        1024,
+        1024
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739437e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739435e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n1024-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n1024-serial-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:007a81dca163f414",
+      "shape": [
+        1024,
+        1024
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739437e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 8.416080497397616e-05,
+      "relative_frobenius_error": 5.736960735739435e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n1024-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n2048-cuda-basic-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:50d4970e4850f7fe",
+      "shape": [
+        2048,
+        2048
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.105364362525792e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.10536436252579e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n2048-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 0.0001647624402778547,
+      "operation_max_abs_error": 0.0001647624402778547,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n2048-cuda-multi-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:50d4970e4850f7fe",
+      "shape": [
+        2048,
+        2048
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.105364362525792e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.10536436252579e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n2048-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 0.0001647624402778547,
+      "operation_max_abs_error": 0.0001647624402778547,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n2048-cuda-tiled-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:50d4970e4850f7fe",
+      "shape": [
+        2048,
+        2048
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.105364362525792e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.10536436252579e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n2048-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 0.0001647624402778547,
+      "operation_max_abs_error": 0.0001647624402778547,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n2048-omp-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:50d4970e4850f7fe",
+      "shape": [
+        2048,
+        2048
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.105364362525792e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.10536436252579e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n2048-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n2048-omp-p2",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:50d4970e4850f7fe",
+      "shape": [
+        2048,
+        2048
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.105364362525792e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.10536436252579e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n2048-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n2048-omp-p4",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:50d4970e4850f7fe",
+      "shape": [
+        2048,
+        2048
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.105364362525792e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.10536436252579e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n2048-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n2048-serial-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:50d4970e4850f7fe",
+      "shape": [
+        2048,
+        2048
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.105364362525792e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 0.0001647624402778547,
+      "relative_frobenius_error": 8.10536436252579e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n2048-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n256-cuda-basic-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:58d58475ad99a37e",
+      "shape": [
+        256,
+        256
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.887998401566724e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.8879984015667234e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n256-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 1.3011244888616602e-05,
+      "operation_max_abs_error": 1.3011244888616602e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n256-cuda-multi-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:58d58475ad99a37e",
+      "shape": [
+        256,
+        256
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.887998401566724e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.8879984015667234e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n256-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 1.3011244888616602e-05,
+      "operation_max_abs_error": 1.3011244888616602e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n256-cuda-tiled-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:58d58475ad99a37e",
+      "shape": [
+        256,
+        256
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.887998401566724e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.8879984015667234e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n256-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 1.3011244888616602e-05,
+      "operation_max_abs_error": 1.3011244888616602e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n256-omp-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:58d58475ad99a37e",
+      "shape": [
+        256,
+        256
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.887998401566724e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.8879984015667234e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n256-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n256-omp-p2",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:58d58475ad99a37e",
+      "shape": [
+        256,
+        256
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.887998401566724e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.8879984015667234e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n256-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n256-omp-p4",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:58d58475ad99a37e",
+      "shape": [
+        256,
+        256
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.887998401566724e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.8879984015667234e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n256-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n256-serial-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:58d58475ad99a37e",
+      "shape": [
+        256,
+        256
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.887998401566724e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 1.3011244888616602e-05,
+      "relative_frobenius_error": 2.8879984015667234e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n256-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n512-cuda-basic-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+      "shape": [
+        512,
+        512
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.0798688089641227e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.079868808964121e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n512-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 3.352968651881838e-05,
+      "operation_max_abs_error": 3.352968651881838e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n512-cuda-multi-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+      "shape": [
+        512,
+        512
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.0798688089641227e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.079868808964121e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n512-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 3.352968651881838e-05,
+      "operation_max_abs_error": 3.352968651881838e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n512-cuda-tiled-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+      "shape": [
+        512,
+        512
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.0798688089641227e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.079868808964121e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n512-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 6,
+      "operation_checked_outputs": 6,
+      "resident_validation_passed": true,
+      "operation_validation_passed": true,
+      "resident_max_abs_error": 3.352968651881838e-05,
+      "operation_max_abs_error": 3.352968651881838e-05,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n512-omp-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+      "shape": [
+        512,
+        512
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.0798688089641227e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.079868808964121e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n512-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n512-omp-p2",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+      "shape": [
+        512,
+        512
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.0798688089641227e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.079868808964121e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n512-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n512-omp-p4",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+      "shape": [
+        512,
+        512
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.0798688089641227e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.079868808964121e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n512-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  },
+  {
+    "configuration": "n512-serial-p1",
+    "independent": {
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+      "shape": [
+        512,
+        512
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.0798688089641227e-07
+    },
+    "resident_and_operation": {
+      "schema_version": 2,
+      "passed": true,
+      "all_finite": true,
+      "failed_elements_across_calls": 0,
+      "max_abs_error": 3.352968651881838e-05,
+      "relative_frobenius_error": 4.079868808964121e-07,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "reference_dtype": "float64",
+      "reference_source": "/kaggle/working/core_evidence/core/benchmark/references/n512-seed42-random/reference.f64",
+      "checked_calls": 6,
+      "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+      "resident_checked_outputs": 0,
+      "operation_checked_outputs": 0,
+      "resident_validation_passed": null,
+      "operation_validation_passed": null,
+      "resident_max_abs_error": null,
+      "operation_max_abs_error": null,
+      "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign": "2026-11-13T06:53:02.363569+00:00",
+  "configuration_count": 28,
+  "measured_trial_count": 140,
+  "input_sha256": "7b886d2cfa0f0f0ddfd63b3c1e8fb8c7d439e0b49fa737c58d93de753a1eef3b",
+  "metadata_sha256": "4ba3e1e5709917d10e8d82bc75df4c612590911c5ccc0669c0aa9af7dc98bcf5",
+  "status": "validated_raw_rows",
+  "report_sha256": "4727a4390ac350862d3006c60328f898b48c84dd8ecd1d15e0bb5ffb10e0ea33",
+  "source_path": "/kaggle/working/core_evidence/core/benchmark/benchmark.csv",
+  "summary_scope_row_count": 68
+}
