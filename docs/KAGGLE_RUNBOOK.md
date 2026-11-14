@@ -4,13 +4,23 @@ Use the single-device notebook for the four baseline variants or the two-device 
 
 ## 1. Select and verify the source
 
-1. On your computer, check out `codex/capstone-completion`, run `git rev-parse HEAD` and create a package with `python scripts/package_source.py`. The command writes `artifacts/hpc_source.zip` and a SHA256 sidecar.
+1. On your computer, check out `codex/capstone-completion`, run `git rev-parse HEAD` and create a package with `python scripts/package_source.py`. The command writes `artifacts/hpc_source.zip` and a SHA256 sidecar. To replace an older package, use `python scripts/package_source.py --force`.
 2. Import the matching notebook from `notebooks/`. Select a GPU accelerator and attach the package as a private input. Kaggle may expose the expanded project files.
 3. Run the notebook source cell. If it lists several candidates, set `SOURCE_INPUT` to the exact ZIP or the folder containing `source_manifest.json`. The cell verifies the files and creates fresh source and campaign directories under `/kaggle/working`.
 4. Check the printed commit against your checkout and `packaged_files_dirty` against the expected source state. The campaign contains the manifest, `source_identity.json` and a portable source snapshot in `reproduction/`. Re-running setup creates a separate campaign.
 5. Use the Python dependency check in the notebook. To install missing packages, run `%pip install -r requirements.txt` from the verified source directory.
 
 The notebook executes the stages below. Use the Bash blocks if running stages manually in the same kernel. Put `%%bash` on the first line. Keep the same `HPC_RUN_DIR` and use fresh stage directories. For a two-device run add `--multi-gpu` to doctor, build, validate, pilot, core and the profile command.
+
+### Rerun a notebook stage
+
+Both notebooks automatically choose a fresh output folder when a stage cell runs again. Validation uses `validation`, then `validation-2`, `validation-3`, and so on. Preflight, build, pilot, profiling and core follow the same rule. Existing folders and failed attempts remain in the campaign.
+
+The notebook saves the latest attempted paths in `stage_paths.json` before launching each command. Summary, plot and archive cells use those paths, including a failed latest attempt. For example, use `stage_directory("validation") / "checks/validation_summary.json"` and `stage_directory("core") / "benchmark"` in Python cells. `HPC_CORE_DIR` and `HPC_PROFILES_DIR` expose the current core and profiling directories to Bash. Re-executing the helper/preflight cell restores them from the index. Source setup starts a new campaign and clears the previous campaign's stage exports.
+
+To apply this fix in an already running notebook, copy the updated helper/preflight cell and the subsequent stage, plot and archive cells from the matching local notebook. Execute the helper/preflight cell, then rerun the required stage with the current `RUN_ROOT` and `SOURCE_ROOT`. For a new session, import the updated notebook and upload a new source package as above.
+
+Each archive execution creates a fresh ZIP, such as `hpc-run-ID.zip` and `hpc-run-ID-2.zip`, containing all retained attempts and the path index. It reports the latest wrapper and result statuses, plus the Python test outcome for the build. It includes the compiled binary when its hash matches the latest completed build. Download the newly printed ZIP after rerunning stages.
 
 ## 2. Environment check
 
