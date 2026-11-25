@@ -1,0 +1,20 @@
+{
+  "sizes": [
+    256,
+    512,
+    1024
+  ],
+  "tiles": [
+    8,
+    16,
+    32
+  ],
+  "seed": 42,
+  "input": "random",
+  "warmup": 1,
+  "repeats": 5,
+  "atol": 0.001,
+  "rtol": 0.001,
+  "order_seed": 42,
+  "preflight_n": 33
+}

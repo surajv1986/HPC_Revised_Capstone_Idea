@@ -48,7 +48,7 @@ When selecting an HPC capstone project, academic evaluation criteria strictly re
 | Version | Variant Name | Hardware | Execution Model & Optimization Strategy |
 |---|---|---|---|
 | **V0** | `serial` | 1 CPU Core | Pure C++17 naive triple-loop dot product ($i$-$j$-$k$). Matrix $B$ is traversed down columns (stride-$N$), causing severe CPU cache misses. Serves as reference CPU speedup baseline. |
-| **V1** | `omp` | Multi-core CPU | OpenMP `#pragma omp parallel for schedule(static)` distributing contiguous chunks of rows across physical/logical CPU threads. Threads share read-only inputs $A$ and $B$, write disjoint rows of $C$, eliminating false sharing. |
+| **V1** | `omp` | Multi-core CPU | OpenMP `#pragma omp parallel for schedule(static)` distributes contiguous groups of rows across workers. Workers share read-only inputs $A$ and $B$ and write disjoint rows of $C$. Two workers can still write different entries in the same cache line if a row-group boundary falls within that line. |
 | **V2** | `cuda-basic` | GPU | Naive GPU parallelization. 2D grid of 2D thread blocks ($16 \times 16$). Each CUDA thread computes exactly one element $C[row, col]$ by reading rows of $A$ and columns of $B$ repeatedly from high-latency Global Memory ($O(N)$ DRAM reads per element). |
 | **V3** | `cuda-tiled` | GPU | Shared-Memory Block Tiling ($16 \times 16$). Threads in each block collaboratively load square sub-matrices into on-chip `__shared__` memory, synchronize via `__syncthreads()`, compute partial dot products, and repeat. Reduces Global Memory traffic by a factor equal to the tile dimension $T=16$. Handles arbitrary and partial boundary tiles cleanly. |
 
@@ -159,7 +159,7 @@ Implements CPU multiplication, validation, and portable RNG:
   ```
 - **`multiply_openmp` (V1):** Multi-threaded work-sharing:
   `#pragma omp parallel for schedule(static)` over the outer row index $i$. Records actual active thread count.
-- **`reference_fp64`:** High-precision double-precision reference matrix calculation using transposed/independent $i$-$k$-$j$ order.
+- **`reference_fp64`** computes the reference product directly from the row-major inputs, using $i$-$k$-$j$ loop order and double-precision accumulation. The Python validation workflow also checks the results with NumPy in FP64.
 - **`validate`:** Element-by-element absolute/relative threshold checking and relative Frobenius norm computation.
 
 #### [`include/gpu.hpp`](file:///Users/rishabh/GitProjects/HPC_Revised_Capstone_Idea/include/gpu.hpp)

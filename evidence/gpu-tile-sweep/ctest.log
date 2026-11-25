@@ -1,0 +1,65 @@
+Internal ctest changing into directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+Test project /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+      Start  1: gpu_worker_failure_handling
+ 1/25 Test  #1: gpu_worker_failure_handling .............   Passed    0.10 sec
+      Start  2: scope_resident_reject
+ 2/25 Test  #2: scope_resident_reject ...................   Passed    0.09 sec
+      Start  3: scope_resident_artifacts
+ 3/25 Test  #3: scope_resident_artifacts ................   Passed    0.05 sec
+      Start  4: scope_operation_reject
+ 4/25 Test  #4: scope_operation_reject ..................   Passed    0.08 sec
+      Start  5: scope_operation_artifacts
+ 5/25 Test  #5: scope_operation_artifacts ...............   Passed    0.05 sec
+      Start  6: scope_runtime_reject
+ 6/25 Test  #6: scope_runtime_reject ....................   Passed    0.06 sec
+      Start  7: scope_runtime_artifacts
+ 7/25 Test  #7: scope_runtime_artifacts .................   Passed    0.04 sec
+      Start  8: scope_multi_profile
+ 8/25 Test  #8: scope_multi_profile .....................   Passed    0.08 sec
+      Start  9: scope_multi_artifacts
+ 9/25 Test  #9: scope_multi_artifacts ...................   Passed    0.05 sec
+      Start 10: scope_inactive_profile
+10/25 Test #10: scope_inactive_profile ..................   Passed    0.08 sec
+      Start 11: scope_inactive_artifacts
+11/25 Test #11: scope_inactive_artifacts ................   Passed    0.06 sec
+      Start 12: cpu_correctness
+12/25 Test #12: cpu_correctness .........................   Passed    0.10 sec
+      Start 13: cli_manual_serial
+13/25 Test #13: cli_manual_serial .......................   Passed    0.22 sec
+      Start 14: cli_manual_openmp
+14/25 Test #14: cli_manual_openmp .......................   Passed    0.16 sec
+      Start 15: cli_reject_invalid_size
+15/25 Test #15: cli_reject_invalid_size .................   Passed    0.09 sec
+      Start 16: cli_reject_profile_cpu
+16/25 Test #16: cli_reject_profile_cpu ..................   Passed    0.09 sec
+      Start 17: cli_reject_profile_prepare
+17/25 Test #17: cli_reject_profile_prepare ..............   Passed    0.06 sec
+      Start 18: cli_reject_profile_scope_without_mode
+18/25 Test #18: cli_reject_profile_scope_without_mode ...   Passed    0.07 sec
+      Start 19: cli_reject_invalid_profile_scope
+19/25 Test #19: cli_reject_invalid_profile_scope ........   Passed    0.13 sec
+      Start 20: cuda_correctness
+20/25 Test #20: cuda_correctness ........................   Passed    1.54 sec
+      Start 21: cuda_multi_correctness
+21/25 Test #21: cuda_multi_correctness ..................***Skipped   1.06 sec
+      Start 22: cli_profile_kernel
+22/25 Test #22: cli_profile_kernel ......................   Passed    2.01 sec
+      Start 23: cli_profile_operation
+23/25 Test #23: cli_profile_operation ...................   Passed    1.59 sec
+      Start 24: cli_profile_kernel_artifacts
+24/25 Test #24: cli_profile_kernel_artifacts ............   Passed    0.12 sec
+      Start 25: cli_profile_operation_artifacts
+25/25 Test #25: cli_profile_operation_artifacts .........   Passed    0.08 sec
+
+100% tests passed, 0 tests failed out of 25
+
+Label Time Summary:
+cuda                =   6.40 sec*proc (6 tests)
+host-test-double    =   0.64 sec*proc (10 tests)
+multi               =   1.06 sec*proc (1 test)
+profile             =   3.80 sec*proc (4 tests)
+
+Total Test time (real) =   8.33 sec
+
+The following tests did not run:
+	 21 - cuda_multi_correctness (Skipped)

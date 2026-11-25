@@ -192,7 +192,7 @@ void help() {
       "  --variant serial|omp|cuda-basic|cuda-tiled|cuda-multi   default serial\n"
       "  --n N             positive square dimension, default 256\n"
       "  --threads P       OpenMP requested threads, default 1\n"
-      "  --tile 16         fixed core CUDA block/tile size\n"
+      "  --tile T          cuda-tiled: 8|16|32; frozen core and other variants: 16\n"
       "  --seed S          uint32 seed, default 42\n"
       "  --input random|identity|zero|ones|manual    default random\n"
       "  --warmup W        untimed calls outside capture, default 1\n"
@@ -242,7 +242,12 @@ Options parse(int argc, char** argv) {
         options.variant != "cuda-multi")
         throw std::invalid_argument("Unknown variant: " + options.variant);
     if (options.threads < 1 || options.repeats < 1) throw std::invalid_argument("Threads and repeats must be positive");
-    if (options.tile != 16) throw std::invalid_argument("The frozen core profile supports --tile 16 only");
+    if (options.variant == "cuda-tiled") {
+        if (options.tile != 8 && options.tile != 16 && options.tile != 32)
+            throw std::invalid_argument("cuda-tiled supports --tile 8, 16 or 32; the frozen core uses 16");
+    } else if (options.tile != 16) {
+        throw std::invalid_argument("Only cuda-tiled permits an optional tile; other variants require --tile 16");
+    }
     if (options.prepare_only && !options.reference.empty()) throw std::invalid_argument("--reference does not apply to --prepare-only");
     if (options.prepare_only && options.profile_only)
         throw std::invalid_argument("--profile-only cannot be combined with --prepare-only");

@@ -7,6 +7,8 @@ The completion branch includes the four baseline implementations and a two-devic
 - [Getting started in Word](getting_started.docx)
 - [Single-device notebook](notebooks/Kaggle_HPC_Runbook.ipynb) and [two-device notebook](notebooks/Kaggle_HPC_Runbook_2GPU.ipynb)
 - [Verification status](docs/IMPLEMENTATION_STATUS.md) and [Kaggle commands](docs/KAGGLE_RUNBOOK.md)
+- [CPU locality and CUDA tile-size follow-up](docs/LOCALITY_AND_TILE_STUDY.md) covers loop order, cache blocking, per-thread timing, cache misses, memory latency and storage costs.
+- [Final report](docs/Final_Capstone_Report.docx), [seven-minute presentation](docs/Final_Capstone_Presentation.pptx), and [presenter script](docs/Capstone_Presentation_Script.docx)
 - [Original review](docs/REPOSITORY_REVIEW_2026-11-07.md) and [implementation plan](docs/IMPLEMENTATION_PLAN_2026-11-07.md)
 
 | Version | Implementation | Current verification |
@@ -15,10 +17,11 @@ The completion branch includes the four baseline implementations and a two-devic
 | V1 | OpenMP, static row ownership | Built and tested locally |
 | V2 | Basic CUDA, one output per thread | Compiled and tested on a real GPU through WSL2 |
 | V3 | CUDA shared-memory tiles, 16x16 | Compiled and tested on a real GPU, including partial tiles |
+| V4 | Two-GPU tiled CUDA with disjoint output rows | Validated on two Tesla T4s in the [frozen core campaign](evidence/completion/README.md) |
 
 On 29 October 2026, all four versions compiled and ran on the laptop's RTX 3050 Ti (4096 MiB), using Ubuntu 24.04 under WSL2, GCC 13.3 and a project-local CUDA 12.8.93 toolchain. All 13 CTests, 20 Python tests and 36 independent NumPy checks passed. The complete core grid passed 28 configurations and 140 measured trials, generating all five plots. Real Nsight Systems captures succeeded for both CUDA variants, including verification of exported kernel/copy events. Hardware-counter access and Compute Sanitizer instrumentation were restricted in this local environment; they remain explicit verification gaps. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
-The native Windows CPU build also works with GCC 15.1/OpenMP. A native Windows CUDA toolchain is separate from the tested WSL route. Live Kaggle execution must still verify its own compiler, GPU and profiler permissions.
+The native Windows CPU build also works with GCC 15.1/OpenMP. The separate Kaggle verification passed 45 numerical checks on two Tesla T4s. The full core run produced 28 configurations and 140 trials. New sessions start with preflight to identify the assigned hardware and profiling permissions.
 
 ## Kaggle execution
 
@@ -109,4 +112,4 @@ For focused profiling, `--profile-only --profile-scope kernel|operation` capture
 
 Use **week 1** for a working CPU pilot and real GPU execution, **week 2** for full correctness and code/configuration freeze, **week 3** for final measurements/profiling, and **week 4** for independent reproduction and report/demo. Keep the final few days for fixes. Dates assume 26 October 2026 kickoff and must be reconciled with the official deadline.
 
-Read [the comprehensive project overview](docs/PROJECT_OVERVIEW_AND_PROGRESSION.md), [the detailed team plan](docs/TEAM_PLAN.md), [gaps and fixes](docs/GAPS_AND_FIXES.md), [GPU and profiling instructions](docs/GPU_AND_PROFILING.md), and [report template](docs/REPORT_TEMPLATE.md). The remaining submission work includes a live Kaggle campaign, any required restricted profiling/sanitizer evidence, the official rubric/deadline and the team's report/demo. Kubernetes, distributed execution and model training remain outside the proposed scope.
+The [project overview](docs/PROJECT_OVERVIEW_AND_PROGRESSION.md), [team plan](docs/TEAM_PLAN.md), [early gap review](docs/GAPS_AND_FIXES.md), and [report template](docs/REPORT_TEMPLATE.md) describe earlier stages. Use the final report and retained campaign records above for the submission.

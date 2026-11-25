@@ -2,3 +2,7 @@
 *.csv text eol=lf
 docs/report_template_rishabh_*.md text eol=lf
 evidence/completion/** -text
+evidence/cpu-locality/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+evidence/gpu-tile-sweep/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Preserve verbatim tool logs, including whitespace emitted by CMake and CTest.
+evidence/gpu-tile-sweep/**/*.log -whitespace

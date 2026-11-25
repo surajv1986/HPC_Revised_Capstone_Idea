@@ -1,0 +1,2 @@
+variant,n,threads_requested,threads_actual,tile,seed,input_hash,trial,cpu_ms,kernel_ms,operation_ms,setup_ms,validation_passed,max_abs_error,relative_frobenius_error,atol,rtol,resident_makespan_ms,device0_kernel_ms,device1_kernel_ms,active_device_count,device_set_id
+cuda-tiled,33,,,8,42,fnv1a64:25c279aaa0c9b3aa,1,,0.014655999839305878,0.108996,1461.3647989999999,true,1.359581844440072e-06,1.1312712551877723e-07,0.001,0.001,0.046934999999999998,0.014655999839305878,,1,GPU-8ffafac5-430d-f915-6aa4-4ab53ac9b055

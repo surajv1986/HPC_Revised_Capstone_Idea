@@ -36,6 +36,6 @@ Compute Sanitizer 12.8 attempted the small partial-tile checks but could not ini
 
 These limits do not remove the need for successful sanitizer checks or any profiler counters explicitly required by the course. Run the supplied checks on Kaggle if its selected GPU/runtime permits them, or on another permitted host. Preserve failed/unsupported logs and keep measurements from different hosts separate.
 
-## What remains for the capstone submission
+## Subsequent verification
 
-The implementation is executable and locally verified. Completion of the capstone still requires a live Kaggle run if Kaggle is the selected submission environment, review of actual profiler evidence, any mandatory sanitizer/counter evidence, the official rubric/deadline confirmation and the team's report/demo. The delivered PowerPoint and notebook provide the commands and acceptance evidence; they do not contain invented Kaggle results.
+The November two-T4 core run completed 28 configurations, 140 measured trials and 45 independent correctness checks. A separate acceptance run passed 21 applicable sanitizer checks. Nsight Systems captured both GPUs at N=256, and Nsight Compute recorded a counter permission restriction. See the [campaign records](../evidence/completion/README.md), [final report](Final_Capstone_Report.docx) and [November locality and tile study](LOCALITY_AND_TILE_STUDY.md) for the evidence used in the capstone.

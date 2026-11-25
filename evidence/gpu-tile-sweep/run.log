@@ -1,0 +1,13 @@
+Preparing N=256 independent NumPy FP64 reference
+Measuring cuda-tiled N=256, tile=16, repeats=5
+Measuring cuda-tiled N=256, tile=8, repeats=5
+Measuring cuda-tiled N=256, tile=32, repeats=5
+Preparing N=512 independent NumPy FP64 reference
+Measuring cuda-tiled N=512, tile=32, repeats=5
+Measuring cuda-tiled N=512, tile=16, repeats=5
+Measuring cuda-tiled N=512, tile=8, repeats=5
+Preparing N=1024 independent NumPy FP64 reference
+Measuring cuda-tiled N=1024, tile=16, repeats=5
+Measuring cuda-tiled N=1024, tile=32, repeats=5
+Measuring cuda-tiled N=1024, tile=8, repeats=5
+Tile study complete: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/results

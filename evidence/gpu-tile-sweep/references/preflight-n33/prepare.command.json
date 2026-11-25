@@ -1,0 +1,12 @@
+[
+  "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench",
+  "--prepare-only",
+  "--n",
+  "33",
+  "--seed",
+  "42",
+  "--input",
+  "random",
+  "--output-dir",
+  "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/results/references/preflight-n33"
+]

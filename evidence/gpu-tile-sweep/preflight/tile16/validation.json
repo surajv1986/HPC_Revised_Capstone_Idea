@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "all_finite": true,
+  "failed_elements_across_calls": 0,
+  "max_abs_error": 1.359581844440072e-06,
+  "relative_frobenius_error": 1.1312712551877723e-07,
+  "atol": 0.001,
+  "rtol": 0.001,
+  "reference_dtype": "float64",
+  "reference_source": "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/results/references/preflight-n33/reference.f64",
+  "checked_calls": 2,
+  "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+  "resident_checked_outputs": 2,
+  "operation_checked_outputs": 2,
+  "resident_validation_passed": true,
+  "operation_validation_passed": true,
+  "resident_max_abs_error": 1.359581844440072e-06,
+  "operation_max_abs_error": 1.359581844440072e-06,
+  "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+}

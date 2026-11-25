@@ -1,0 +1,98 @@
+{
+  "preflight/tile16/C.f32": {
+    "bytes": 4356,
+    "sha256": "1177c5546da83c877ee28eb79c0f2a367e1a2072d5fae1004adfb63429773ccb"
+  },
+  "preflight/tile32/C.f32": {
+    "bytes": 4356,
+    "sha256": "1177c5546da83c877ee28eb79c0f2a367e1a2072d5fae1004adfb63429773ccb"
+  },
+  "preflight/tile8/C.f32": {
+    "bytes": 4356,
+    "sha256": "1177c5546da83c877ee28eb79c0f2a367e1a2072d5fae1004adfb63429773ccb"
+  },
+  "references/n1024/A.f32": {
+    "bytes": 4194304,
+    "sha256": "839f49cf22a078f1364935693521228b3d2e414946128961b10a233f2f90226a"
+  },
+  "references/n1024/B.f32": {
+    "bytes": 4194304,
+    "sha256": "4b428a3ece9ac3ca89c851d3e25ff6d793395063303fa13e396de3dfb0c2de98"
+  },
+  "references/n1024/reference.f64": {
+    "bytes": 8388608,
+    "sha256": "6a8122221defc2bb6c56c6e68bc77062b879b6320e07473f227412193674d067"
+  },
+  "references/n256/A.f32": {
+    "bytes": 262144,
+    "sha256": "33ce9abbf09406cd91d565b9c0b1c23721b204877c90826f5600e366beb0999c"
+  },
+  "references/n256/B.f32": {
+    "bytes": 262144,
+    "sha256": "d012b7ab41a62b5bdd35cd734b5d9db3da5c0a0b4a76a8383e127c97fe53dd31"
+  },
+  "references/n256/reference.f64": {
+    "bytes": 524288,
+    "sha256": "7d17805db8af81b68ad07e844b5e1312d15dad46e09ed7a3d6f3c8573ae3155e"
+  },
+  "references/n512/A.f32": {
+    "bytes": 1048576,
+    "sha256": "f621c9b545205281e9d7dea925df4ac5b15b5cb86f03e8dc48f7b86934d21336"
+  },
+  "references/n512/B.f32": {
+    "bytes": 1048576,
+    "sha256": "df8f95f341c6f828e91d15768a6f5216da193c0a781191459d08484639e12c7e"
+  },
+  "references/n512/reference.f64": {
+    "bytes": 2097152,
+    "sha256": "992081e00d1b671941fb578f587a7f01f756e8b8cd90fdb6b2983c86aed2bd36"
+  },
+  "references/preflight-n33/A.f32": {
+    "bytes": 4356,
+    "sha256": "03b7bfc9b03be3e47c1b76160287c3af229604cb16ce7fe9e2d85bcbedbb1ce8"
+  },
+  "references/preflight-n33/B.f32": {
+    "bytes": 4356,
+    "sha256": "4294011dd2670a06f1e5779554a0de371a3adc48019620196cff7cb35565540a"
+  },
+  "references/preflight-n33/reference.f64": {
+    "bytes": 8712,
+    "sha256": "1fd238027c38e53f263687ade66ba98c1d607a0b13966f0fea271408f605c49e"
+  },
+  "runs/n1024-tile16/C.f32": {
+    "bytes": 4194304,
+    "sha256": "e9437bb898e3d927856b76157071a5943347794d7e66557f6d2c429bb49777af"
+  },
+  "runs/n1024-tile32/C.f32": {
+    "bytes": 4194304,
+    "sha256": "e9437bb898e3d927856b76157071a5943347794d7e66557f6d2c429bb49777af"
+  },
+  "runs/n1024-tile8/C.f32": {
+    "bytes": 4194304,
+    "sha256": "e9437bb898e3d927856b76157071a5943347794d7e66557f6d2c429bb49777af"
+  },
+  "runs/n256-tile16/C.f32": {
+    "bytes": 262144,
+    "sha256": "0aed0c7f234cb324e17374499c652aebab44be02ed2f21e0f5dbf742286348d9"
+  },
+  "runs/n256-tile32/C.f32": {
+    "bytes": 262144,
+    "sha256": "0aed0c7f234cb324e17374499c652aebab44be02ed2f21e0f5dbf742286348d9"
+  },
+  "runs/n256-tile8/C.f32": {
+    "bytes": 262144,
+    "sha256": "0aed0c7f234cb324e17374499c652aebab44be02ed2f21e0f5dbf742286348d9"
+  },
+  "runs/n512-tile16/C.f32": {
+    "bytes": 1048576,
+    "sha256": "8afd11efee46c34c768f76c559d6f0c6b1786a3d4968e1ec2f4509d68df19c61"
+  },
+  "runs/n512-tile32/C.f32": {
+    "bytes": 1048576,
+    "sha256": "8afd11efee46c34c768f76c559d6f0c6b1786a3d4968e1ec2f4509d68df19c61"
+  },
+  "runs/n512-tile8/C.f32": {
+    "bytes": 1048576,
+    "sha256": "8afd11efee46c34c768f76c559d6f0c6b1786a3d4968e1ec2f4509d68df19c61"
+  }
+}

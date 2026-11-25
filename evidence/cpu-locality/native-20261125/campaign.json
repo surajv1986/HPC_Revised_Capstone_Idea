@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-25T04:03:04.958154+00:00",
+  "binary": "C:\\IITB_PGDiploma\\IITB_Sem3\\High_Performance_Computing\\HPC_Revised_Capstone_Idea\\build-cpu-locality-20261125\\cpu_locality_bench.exe",
+  "binary_sha256": "30b7015ef59b0f489aa4a9d893c5c617b56ce954d69fd4daaeade0aea7f5c723",
+  "source": {
+    "commit": "4b1ea419af13979a856ce617877c6b9f549f1889",
+    "working_tree_dirty": true,
+    "files": {
+      "CMakeLists.txt": "4f5540910fd63fda538eeb2c79c2454484a6d8b9123ce637e1202097a6871712",
+      "include/cpu_locality.hpp": "176c058ea3dc95e09c203d326b9b28229847745426f7c3dfb9a82d8c3fce62d1",
+      "include/matmul.hpp": "a67f2d641bc046a0964aba9eef7f57f63bb75c4b9b0305b8153210b44f2541d1",
+      "scripts/run_cpu_locality.py": "ce1892ddf15d146f0efb6755163412effff36e8cbc61f5c62e922c52d36905b3",
+      "src/cpu_locality.cpp": "a1186a3a14216e6788d5e550be8aa2ee7460a25903916a0a13cf629632f11ad2",
+      "src/cpu_locality_main.cpp": "7aa5b15bff343e40c517d9f32cf2f6d75fd6c72b2e4575b8e8cdf42efbf3d0fb",
+      "src/matmul.cpp": "a3fee66d47e28e1de39c9e92dde62a1edb05685b3f680295e8e2addccf48a0e5",
+      "tests/test_cpu_locality.cpp": "dd7d05ce323a81bd7bfac4a479ccfa3c5b4d2a1dfb7305e9e34663ec469feb53",
+      "tests/test_cpu_locality_cli.cpp": "5c0e9af098059bcc86c8d2f97116e1e32f9fd864be0b154f5c69b6799cbdfadb",
+      "tests/test_cpu_locality_runner.py": "cfd3cbe936c067c4a30092cd15f647552e5fcab76e65c0fb9039e3f29cda9312"
+    },
+    "identity_note": "Recorded file hashes identify this standalone study even while documentation work is uncommitted."
+  },
+  "completed_configurations": 180,
+  "config": {
+    "sizes": [
+      256,
+      512,
+      1024
+    ],
+    "blocks": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "threads": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "repeats": 5,
+    "warmup": 1,
+    "seed": 42,
+    "sweeps": 2,
+    "order": "forward first, reversed configuration order second; no simultaneous measurement jobs",
+    "affinity": {
+      "requested_logical_processors": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "previous_mask_hex": "0xfffff",
+      "applied_mask_hex": "0x555",
+      "policy": "Process affinity inherited by child benchmarks; no fixed thread-ID-to-CPU mapping"
+    },
+    "precision": "FP32 input/output; FP64 validation; no fast-math or reassociation requested"
+  },
+  "finished_utc": "2026-11-25T04:06:16.436081+00:00",
+  "measured_trial_count": 900,
+  "worker_record_count": 2520,
+  "independent_checks": 180
+}

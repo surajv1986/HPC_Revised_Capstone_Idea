@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "shape": [512,512],
+  "dtype": "float32",
+  "order": "C",
+  "byte_order": "little",
+  "seed": 42,
+  "input": "random",
+  "input_hash": "fnv1a64:4ecd7bef2d0c76a2",
+  "files": {"C": "C.f32"}
+}
