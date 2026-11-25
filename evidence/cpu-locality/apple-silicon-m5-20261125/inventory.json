@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-11-25T09:02:29.768735+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "numpy": "2.0.2",
+  "logical_cpu_count": 10,
+  "thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "OMP_DYNAMIC": null,
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null,
+    "GOMP_CPU_AFFINITY": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "counter_tools_detected": {
+    "perf": null,
+    "vtune": null,
+    "pcm": null,
+    "likwid-perfctr": null,
+    "wpr": null,
+    "xperf": null
+  },
+  "counter_evidence": {
+    "status": "not_collected",
+    "note": "No hardware-counter sample is inferred from runtime or cache capacity. Tool presence does not imply permission."
+  },
+  "topology": {
+    "status": "observed",
+    "model": "Apple M5",
+    "api": "macOS sysctl",
+    "caches": [
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "64K",
+        "line_size_bytes": "64"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "6144K",
+        "line_size_bytes": "64"
+      }
+    ],
+    "permitted_logical_processors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "measurement_affinity": {
+    "requested_logical_processors": null,
+    "policy": "OS scheduling; affinity unchanged"
+  }
+}
