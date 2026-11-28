@@ -28,6 +28,8 @@ Levels 1-4 are verified against L0, and the notebook re-checks the result agains
 
 ## Data
 
+The prepared data (`data/*.csv`, `data/summary.json`, about 8.5 MB) is committed, so a fresh clone runs without downloading anything. Only the raw Cricsheet zips in `data/raw/` are git-ignored; add them and run `make data` to rebuild.
+
 Ball-by-ball data from [Cricsheet](https://cricsheet.org) (ODC-BY). `prepare_data.py` uses only the Python standard library and picks its input automatically:
 
 - **All T20 leagues (preferred).** Put Cricsheet's men's JSON zips in `data/raw/cricsheet/`: `ipl`, `bbl`, `psl`, `cpl`, `sat` (SA20), `ilt` (ILT20), `mlc`, `ntb` (T20 Blast), `bpl`, `lpl`, `ssm` (Super Smash) and `t20s`, each as `<code>_male_json.zip` from <https://cricsheet.org/downloads/>. They total about 37 MB. Players are keyed by Cricsheet's registry id, so the same person is merged across leagues. T20Is are limited to games between ICC full members unless you pass `--all-t20i`.
@@ -64,9 +66,9 @@ make cuda      CUDA_ARCH=-arch=sm_75     # builds ./auction_engine_cuda (L0-L4)
 ./auction_engine_cuda --only 4 --no-verify --repeats 5               # L4 only, e.g. under nsys
 ```
 
-`CUDA_ARCH` defaults to `-arch=native`. Call the binaries directly (not `make run-cuda`) on a copied folder, because a fresh copy can make `data/matchups.csv` look older than `prepare_data.py`, and `make` would then try to rebuild the data.
+`CUDA_ARCH` defaults to `-arch=native`. The easiest route on any Linux/WSL2 machine is to open `auction_dashboard.ipynb` and run all cells: section 0 does the checks, build, GPU test and runs.
 
-On Kaggle: upload this folder (with `data/*.csv`, without `data/raw/`) as a dataset, start a notebook with GPU T4, then:
+On Kaggle: upload this folder (without `data/raw/`) as a dataset, start a notebook with GPU T4, then:
 
 ```python
 !cp -r /kaggle/input/<your-dataset>/ipl_auction_matchups /kaggle/working/ && cd /kaggle/working/ipl_auction_matchups && nvidia-smi -L

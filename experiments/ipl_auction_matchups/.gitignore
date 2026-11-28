@@ -1,7 +1,7 @@
 auction_engine
 results/
 perf/
-data/
+data/raw/
 .ipynb_checkpoints/
 auction_engine_cuda
 test_gemm_cuda

@@ -79,7 +79,10 @@ all: $(TARGET)
 
 data: $(DATA)
 
-$(DATA): prepare_data.py $(wildcard data/raw/cricsheet/*_json.zip)
+# The prepared CSVs are committed. Rebuild them only when new Cricsheet zips are
+# dropped into data/raw/cricsheet/ (not when prepare_data.py merely has a newer
+# timestamp after a git checkout, which would otherwise fall back to IPL-only data).
+$(DATA): $(wildcard data/raw/cricsheet/*_json.zip)
 	$(PYTHON) prepare_data.py
 
 $(TARGET): $(SRC) $(HDRS)

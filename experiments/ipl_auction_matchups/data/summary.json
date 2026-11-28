@@ -1,0 +1,67 @@
+{
+  "source": "Cricsheet JSON (cricsheet.org, ODC-BY)",
+  "leagues": {
+    "IPL": {
+      "matches": 1243,
+      "balls_faced": 285686
+    },
+    "T20 Blast": {
+      "matches": 1570,
+      "balls_faced": 351150
+    },
+    "T20I": {
+      "matches": 1143,
+      "balls_faced": 252831
+    },
+    "BBL": {
+      "matches": 662,
+      "balls_faced": 148732
+    },
+    "BPL": {
+      "matches": 469,
+      "balls_faced": 107681
+    },
+    "CPL": {
+      "matches": 445,
+      "balls_faced": 99270
+    },
+    "PSL": {
+      "matches": 357,
+      "balls_faced": 81123
+    },
+    "Super Smash": {
+      "matches": 270,
+      "balls_faced": 59333
+    },
+    "LPL": {
+      "matches": 143,
+      "balls_faced": 31748
+    },
+    "ILT20": {
+      "matches": 134,
+      "balls_faced": 30254
+    },
+    "SA20": {
+      "matches": 130,
+      "balls_faced": 28071
+    },
+    "MLC": {
+      "matches": 109,
+      "balls_faced": 24536
+    }
+  },
+  "matches": 6675,
+  "balls_faced": 1500415,
+  "batters": 2854,
+  "bowlers": 2157,
+  "matchup_cells": 353067,
+  "seasons": [
+    2005,
+    2026
+  ],
+  "phases": [
+    "powerplay",
+    "middle",
+    "death"
+  ]
+}
