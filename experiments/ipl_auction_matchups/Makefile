@@ -73,7 +73,7 @@ RUN_ENV := $(if $(THREADS),OMP_NUM_THREADS=$(THREADS),)
 
 POOL_ARG := $(if $(POOL),--pool $(POOL),)
 
-.PHONY: all data run sweep bench profile notebook config clean distclean cuda test-cuda run-cuda sweep-cuda
+.PHONY: all data run sweep bench war-room profile notebook config clean distclean cuda test-cuda run-cuda sweep-cuda
 
 all: $(TARGET)
 
@@ -95,6 +95,13 @@ sweep: $(TARGET) $(DATA)
 	$(RUN_ENV) ./$(TARGET) --sweep --out $(OUT_DIR) --repeats $(REPEATS) $(POOL_ARG)
 
 bench: run sweep
+
+# Auction war-room page: top-20 look-alikes for every lens (separate folder, so the
+# benchmark timings in $(OUT_DIR)/lens_sweep.csv are kept), then one self-contained HTML.
+war-room: $(TARGET) $(DATA)
+	mkdir -p $(OUT_DIR)/war_room
+	$(RUN_ENV) ./$(TARGET) --sweep --topk 20 --repeats 1 --out $(OUT_DIR)/war_room $(POOL_ARG)
+	$(PYTHON) scripts/build_war_room.py --looks $(OUT_DIR)/war_room/lookalikes_by_lens.csv
 
 # --- CUDA level L4 ------------------------------------------------------------
 # The host code is compiled by the normal C++ compiler (OpenMP + SIMD flags kept),

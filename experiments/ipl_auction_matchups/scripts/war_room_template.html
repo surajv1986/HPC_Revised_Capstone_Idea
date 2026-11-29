@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPL 2027 auction war room</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--line:#e2e2df;
+  --text:#191919;--text-2:#666666;--text-3:#8a8a8a;
+  --accent:#257de0;--accent-ink:#1b64be;
+  --good:#0a7d1c;--good-bg:#e5f4e7;--crit:#c8322f;--crit-bg:#fbe9e8;
+  --seq-0:#eef5fd;--seq-1:#cce3fd;--seq-2:#9dc8f7;--seq-3:#6aabf1;--seq-4:#338ced;--seq-5:#1b64be;--seq-6:#0e3d7e;
+  --seq-text-dark:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#121212;--surface:#191919;--surface-2:#222222;--line:#2f2f2f;
+    --text:#efefef;--text-2:#9c9c9c;--text-3:#777777;
+    --accent:#338ced;--accent-ink:#84b9f3;
+    --good:#3ccf55;--good-bg:#173a1d;--crit:#eb6263;--crit-bg:#3d1c1c;
+    --seq-0:#1d2633;--seq-1:#0e3d7e;--seq-2:#1757ac;--seq-3:#2370cd;--seq-4:#338ced;--seq-5:#6aabf1;--seq-6:#b6d5f8;
+    --seq-text-dark:#0e1a2b;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:18px 24px 10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+h1{font-size:20px;margin:0;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--text-2);font-size:13px}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:16px;padding:0 24px 32px}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card+.card{margin-top:12px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin:0 0 10px;font-weight:600}
+h2 .step{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;margin-right:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+input[type=text]{min-width:260px;flex:1}
+input[type=range]{accent-color:var(--accent)}
+button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);padding:6px 11px}
+button:hover{border-color:var(--text-3)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.bad{background:var(--crit-bg);border-color:transparent;color:var(--crit)}
+button.ok{background:var(--good-bg);border-color:transparent;color:var(--good)}
+button.mini{padding:2px 8px;font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface);font-size:13px;cursor:pointer;user-select:none}
+.chip[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.chip small{color:var(--text-2)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.tag.ind{background:color-mix(in srgb,#f47230 16%,var(--surface));color:var(--text)}
+.tag.ovs{background:color-mix(in srgb,#00b894 16%,var(--surface));color:var(--text)}
+.tag.gone{background:var(--crit-bg);color:var(--crit)}
+.tag.ours{background:var(--good-bg);color:var(--good)}
+.target{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px;padding:12px;border-radius:8px;background:var(--surface-2)}
+.target .name{font-size:18px;font-weight:650}
+.kv{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--text-2);font-size:13px;margin-top:4px}
+.kv b{color:var(--text);font-weight:600}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 16px}
+.filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text-2)}
+.filters label span{display:block}
+.board h3{font-size:13px;margin:12px 0 6px;display:flex;justify-content:space-between}
+.board ul{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}
+.board li{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.board li .x{border:0;background:transparent;color:var(--text-3);padding:0 4px}
+.empty{color:var(--text-3);font-size:13px;padding:6px 0}
+.log{font-size:12px;color:var(--text-2);max-height:160px;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{font-weight:600;color:var(--text-2);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px}
+th.lens{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;text-align:left;padding:6px 2px;vertical-align:bottom;font-weight:500}
+td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.top td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+td.cell{padding:2px 1px;width:30px}
+.hc{width:28px;height:24px;border-radius:4px;display:grid;place-items:center;font-size:11px;font-variant-numeric:tabular-nums;margin:auto}
+.hc.none{background:transparent;color:var(--text-3)}
+.hc.na{background:repeating-linear-gradient(45deg,var(--surface-2) 0 3px,transparent 3px 6px);color:var(--text-3)}
+.score{display:flex;align-items:center;gap:8px;min-width:130px}
+.bar{height:8px;border-radius:0 4px 4px 0;background:var(--accent);min-width:2px}
+.num{font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:10px}
+.ramp{display:inline-flex;border-radius:4px;overflow:hidden}
+.ramp span{width:22px;height:12px}
+.why{margin-top:10px;font-size:13px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 6px 6px 0}
+#tip{position:fixed;pointer-events:none;background:var(--text);color:var(--surface);padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .08s;z-index:10;max-width:280px}
+.foot{color:var(--text-2);font-size:12px;margin-top:10px}
+.foot li{margin:2px 0}
+.muted{color:var(--text-3)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>IPL 2027 auction war room</h1>
+    <div class="sub">Lost a target to a rival? Find who plays like them, agreed across several lenses, and still unsold.</div>
+  </div>
+  <div class="sub" id="metaLine"></div>
+</header>
+
+<div class="wrap">
+  <aside>
+    <div class="card board">
+      <h2>Auction board</h2>
+      <div class="sub">Every player you mark drops out of all later shortlists. Saved in this browser.</div>
+      <h3><span>Bought by us</span><span class="num" id="nOurs">0</span></h3>
+      <ul id="ours"></ul>
+      <h3><span>Gone to rivals</span><span class="num" id="nGone">0</span></h3>
+      <ul id="gone"></ul>
+      <div class="row" style="margin-top:12px">
+        <button class="mini" id="exportBtn">Export</button>
+        <button class="mini" id="importBtn">Import</button>
+        <button class="mini" id="resetBtn">Reset</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+      </div>
+    </div>
+    <div class="card">
+      <h2>Lot log</h2>
+      <div class="log" id="log"><div class="empty">No lots yet.</div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card">
+      <h2><span class="step">1</span>Target player</h2>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Role">
+          <button id="roleBat" aria-pressed="true">Batter</button>
+          <button id="roleBowl" aria-pressed="false">Bowler</button>
+        </div>
+        <input type="text" id="search" list="names" placeholder="Type a name, e.g. Abhishek Sharma, JC Buttler" autocomplete="off">
+        <datalist id="names"></datalist>
+      </div>
+      <div id="targetBox"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">2</span>Lenses that must agree</h2>
+      <div class="row" id="lensChips"></div>
+      <div class="sub" style="margin-top:8px">Each lens is a separate GEMM run (S = X·Xᵀ). Times on the chips are the measured full refresh per lens.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">3</span>Filters</h2>
+      <div class="filters">
+        <label>Origin
+          <select id="fOrigin">
+            <option value="any">Any</option>
+            <option value="ind">India pathway only</option>
+            <option value="ovs">Overseas only</option>
+          </select>
+        </label>
+        <label>IPL experience
+          <select id="fIpl">
+            <option value="0">Any (include non-IPL leagues)</option>
+            <option value="1">Has played IPL</option>
+            <option value="300">300+ IPL balls</option>
+            <option value="1000">1,000+ IPL balls</option>
+          </select>
+        </label>
+        <label><span>Min. lenses agreeing: <b id="agreeVal">1</b></span>
+          <input type="range" id="fAgree" min="1" max="4" value="1">
+        </label>
+        <label><span>Played in <b id="seasonVal"></b> or later</span>
+          <input type="range" id="fSeason" min="2020" max="2026" value="2025">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">4</span>Replacement shortlist</h2>
+      <div id="shortlist"><div class="empty">Pick a target above.</div></div>
+      <div class="legend" id="legend"></div>
+      <ul class="foot">
+        <li><b>Consensus</b> = sum of cosine similarity over the selected lenses ÷ number of lenses where the target is profiled. A candidate outside a lens's top-<span class="k"></span> scores 0 there, so players who keep turning up rank higher than a one-lens wonder.</li>
+        <li><b>India pathway</b> is inferred: the player's whole record is IPL and/or T20Is only. Domestic Indian cricket is not in Cricsheet, so treat it as a hint, not a fact.</li>
+        <li>Fingerprints are matchup outcomes against specific opponents. No league-strength adjustment, batting position, fielding or price. A shortlist for the analyst, not a valuation.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script id="war-room-data" type="application/json">__WAR_ROOM_DATA__</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('war-room-data').textContent);
+const LENS_LABEL = {
+  all_leagues_5y:'All leagues, 5 yrs', all_leagues_all_time:'All leagues, all time', recent_form:'Recent form (half-life 2)',
+  last3_seasons:'Last 3 seasons', ipl_only:'IPL only', powerplay_5y:'Powerplay, 5 yrs', middle_overs_5y:'Middle overs, 5 yrs',
+  death_overs_5y:'Death overs, 5 yrs'
+};
+const DEFAULT_LENSES = ['all_leagues_5y','last3_seasons','recent_form','ipl_only'];
+const STORE = 'ipl-war-room-v1';
+const $ = id => document.getElementById(id);
+const fmtInt = n => n.toLocaleString('en-IN');
+
+// ---- index the packed lists: role -> lens -> Map(player -> {balls, list:[[match, cos]]})
+const IDX = {};
+for (const role of ['batter','bowler']) {
+  IDX[role] = {};
+  for (const [lens, flat] of Object.entries(D.roles[role].L)) {
+    const m = new Map();
+    for (const rec of flat) {
+      const list = [];
+      for (let i = 2; i < rec.length; i += 2) list.push([rec[i], rec[i+1] / 10000]);
+      m.set(rec[0], {balls: rec[1], list});
+    }
+    IDX[role][lens] = m;
+  }
+}
+const P = role => D.roles[role].p;          // [name,lastTeam,iplTeam,leagues,lastSeason,balls,iplBalls]
+const isIndia = p => p[3].split(';').every(l => l === 'IPL' || l === 'T20I');
+const profiledSomewhere = role => {
+  const s = new Set();
+  for (const m of Object.values(IDX[role])) for (const k of m.keys()) s.add(k);
+  return [...s].sort((a,b) => P(role)[b][5] - P(role)[a][5]);
+};
+const PROFILED = {batter: profiledSomewhere('batter'), bowler: profiledSomewhere('bowler')};
+const NAME_TO = {batter:new Map(), bowler:new Map()};
+for (const role of ['batter','bowler']) P(role).forEach((p,i) => NAME_TO[role].set(p[0].toLowerCase(), i));
+
+// ---- state
+let S = {role:'batter', target:null, lenses:[...DEFAULT_LENSES], ours:[], gone:[], log:[],
+         fOrigin:'any', fIpl:'0', fAgree:1, fSeason:D.meta.max_season - 1};
+try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved) S = {...S, ...saved}; } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
+const key = (role, i) => role + ':' + i;
+const keyName = k => { const [r, i] = k.split(':'); return P(r)[+i][0]; };
+const status = (role, i) => S.ours.includes(key(role,i)) ? 'ours' : S.gone.includes(key(role,i)) ? 'gone' : null;
+
+// ---- header
+const dev = (D.meta.sweep_device || '').split(' (')[0];
+$('metaLine').textContent = `${D.lenses.length} lenses · top-${D.meta.topk} per player · ` +
+  (dev ? `lens refresh measured on ${dev}` : '') + ` · built ${D.meta.built_utc} UTC`;
+document.querySelectorAll('.k').forEach(e => e.textContent = D.meta.topk);
+
+// ---- role + search
+function setRole(role) {
+  S.role = role; S.target = null;
+  $('roleBat').setAttribute('aria-pressed', role === 'batter');
+  $('roleBowl').setAttribute('aria-pressed', role === 'bowler');
+  $('names').innerHTML = PROFILED[role].map(i => `<option value="${esc(P(role)[i][0])}">`).join('');
+  $('search').value = '';
+  render();
+}
+$('roleBat').onclick = () => setRole('batter');
+$('roleBowl').onclick = () => setRole('bowler');
+$('search').addEventListener('input', e => {
+  const i = NAME_TO[S.role].get(e.target.value.trim().toLowerCase());
+  if (i !== undefined) { S.target = i; save(); render(); }
+});
+
+// ---- lens chips
+function renderChips() {
+  $('lensChips').innerHTML = D.lenses.map(l => {
+    const on = S.lenses.includes(l.name);
+    const t = l.refresh_ms != null ? `<small>${l.refresh_ms < 1000 ? l.refresh_ms.toFixed(0) + ' ms' : (l.refresh_ms/1000).toFixed(1) + ' s'}</small>` : '';
+    return `<span class="chip" role="button" tabindex="0" aria-pressed="${on}" data-lens="${l.name}" title="${esc(l.desc || '')}">${esc(LENS_LABEL[l.name] || l.name)} ${t}</span>`;
+  }).join('');
+  $('lensChips').querySelectorAll('.chip').forEach(c => {
+    const toggle = () => {
+      const n = c.dataset.lens;
+      S.lenses = S.lenses.includes(n) ? S.lenses.filter(x => x !== n) : [...S.lenses, n];
+      if (!S.lenses.length) S.lenses = [n];
+      save(); render();
+    };
+    c.onclick = toggle;
+    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  });
+}
+
+// ---- filters
+for (const id of ['fOrigin','fIpl','fAgree','fSeason']) {
+  $(id).addEventListener('input', e => { S[id] = id === 'fAgree' || id === 'fSeason' ? +e.target.value : e.target.value; save(); render(); });
+}
+$('fSeason').min = D.meta.max_season - 6; $('fSeason').max = D.meta.max_season;
+
+// ---- board actions
+function mark(role, i, kind) {
+  const k = key(role, i);
+  S.ours = S.ours.filter(x => x !== k); S.gone = S.gone.filter(x => x !== k);
+  if (kind) S[kind].push(k);
+  if (kind) S.log.unshift({t: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), k, kind,
+                           target: S.target != null && i !== S.target ? keyName(key(S.role, S.target)) : null});
+  S.log = S.log.slice(0, 60);
+  save(); render();
+}
+window.__mark = (role, i, kind) => mark(role, +i, kind || null);
+$('resetBtn').onclick = () => { if (confirmReset()) { S.ours = []; S.gone = []; S.log = []; save(); render(); } };
+function confirmReset() { const b = $('resetBtn'); if (b.dataset.arm) { delete b.dataset.arm; b.textContent = 'Reset'; return true; }
+  b.dataset.arm = 1; b.textContent = 'Click again to clear'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Reset'; }, 2500); return false; }
+$('exportBtn').onclick = () => {
+  const out = {ours: S.ours.map(k => [k.split(':')[0], keyName(k)]), gone: S.gone.map(k => [k.split(':')[0], keyName(k)]),
+    log: S.log.map(e => ({...e, k: e.k.split(':')[0] + ':' + keyName(e.k)}))};
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type:'application/json'}));
+  a.download = 'war_room_board.json'; a.click();
+};
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    const back = arr => (arr || []).map(([r, n]) => { const i = NAME_TO[r] && NAME_TO[r].get(String(n).toLowerCase()); return i === undefined ? null : key(r, i); }).filter(Boolean);
+    S.ours = back(j.ours); S.gone = back(j.gone);
+    S.log = (j.log || []).map(e => { const [r, ...n] = String(e.k).split(':'); const i = NAME_TO[r] && NAME_TO[r].get(n.join(':').toLowerCase());
+      return i === undefined ? null : {...e, k: key(r, i)}; }).filter(Boolean);
+    save(); render();
+  } catch (err) { alertInline('Could not read that file.'); }
+};
+function alertInline(msg) { $('log').insertAdjacentHTML('afterbegin', `<div style="color:var(--crit)">${esc(msg)}</div>`); }
+
+// ---- shortlist computation
+function shortlist() {
+  const role = S.role, t = S.target;
+  const lensesHere = S.lenses.filter(l => IDX[role][l] && IDX[role][l].has(t));
+  const cand = new Map();     // match -> {cos per lens, rank per lens}
+  for (const l of lensesHere) {
+    IDX[role][l].get(t).list.forEach(([m, c], r) => {
+      if (!cand.has(m)) cand.set(m, {}); cand.get(m)[l] = [r + 1, c];
+    });
+  }
+  const minIpl = +S.fIpl;
+  const rows = [];
+  for (const [m, per] of cand) {
+    if (m === t || status(role, m)) continue;
+    const p = P(role)[m];
+    if (S.fOrigin === 'ind' && !isIndia(p)) continue;
+    if (S.fOrigin === 'ovs' && isIndia(p)) continue;
+    if (minIpl > 0 && p[6] < minIpl) continue;
+    if (p[4] < S.fSeason) continue;
+    const agree = Object.keys(per).length;
+    if (agree < Math.min(S.fAgree, lensesHere.length)) continue;
+    const sum = Object.values(per).reduce((a, [, c]) => a + c, 0);
+    rows.push({m, p, per, agree, score: sum / lensesHere.length});
+  }
+  rows.sort((a, b) => b.score - a.score || b.agree - a.agree);
+  return {lensesHere, rows, removed: [...cand.keys()].filter(m => status(role, m))};
+}
+
+// ---- render
+const SEQ = ['--seq-1','--seq-2','--seq-3','--seq-4','--seq-5','--seq-6'];
+function cosColor(c, lo, hi) {
+  const f = hi > lo ? Math.min(1, Math.max(0, (c - lo) / (hi - lo))) : 1;
+  const s = Math.min(SEQ.length - 1, Math.floor(f * SEQ.length));
+  return {bg: `var(${SEQ[s]})`, fg: s >= 3 ? 'var(--seq-text-dark)' : 'var(--text)'};
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function originTag(p) { return isIndia(p) ? '<span class="tag ind">India pathway</span>' : '<span class="tag ovs">Overseas</span>'; }
+
+function renderTarget() {
+  const box = $('targetBox');
+  if (S.target == null) { box.innerHTML = ''; return; }
+  const p = P(S.role)[S.target];
+  if ($('search').value !== p[0]) $('search').value = p[0];
+  const st = status(S.role, S.target);
+  const lensBalls = S.lenses.map(l => IDX[S.role][l] && IDX[S.role][l].get(S.target)).filter(Boolean);
+  box.innerHTML = `<div class="target">
+    <div>
+      <div class="name">${esc(p[0])} ${originTag(p)} ${st ? `<span class="tag ${st}">${st === 'ours' ? 'Bought by us' : 'Gone to rival'}</span>` : ''}</div>
+      <div class="kv"><span>Last team <b>${esc(p[1] || '–')}</b></span><span>IPL team <b>${esc(p[2] || 'none')}</b></span>
+        <span>Last season <b>${p[4]}</b></span><span>${S.role === 'batter' ? 'Balls faced' : 'Balls bowled'} <b>${fmtInt(p[5])}</b> (IPL ${fmtInt(p[6])})</span></div>
+      <div class="kv"><span>Leagues: ${p[3].split(';').map(l => `<span class="tag">${esc(l)}</span>`).join(' ')}</span></div>
+      <div class="kv"><span>Profiled in <b>${lensBalls.length}</b> of ${S.lenses.length} selected lenses</span></div>
+    </div>
+    <div class="row" style="align-content:start;justify-content:flex-end">
+      ${st ? `<button onclick="__mark('${S.role}',${S.target})">Undo</button>` : `<button class="bad" onclick="__mark('${S.role}',${S.target},'gone')">Sold to rival</button>
+      <button class="ok" onclick="__mark('${S.role}',${S.target},'ours')">We bought</button>`}
+    </div></div>`;
+}
+
+function renderShortlist() {
+  const el = $('shortlist');
+  if (S.target == null) { el.innerHTML = '<div class="empty">Pick a target above.</div>'; $('legend').innerHTML = ''; return; }
+  const {lensesHere, rows, removed} = shortlist();
+  $('fAgree').max = Math.max(1, lensesHere.length);
+  if (S.fAgree > lensesHere.length) { $('agreeVal').textContent = lensesHere.length; } else $('agreeVal').textContent = S.fAgree;
+  if (!lensesHere.length) { el.innerHTML = '<div class="empty">This player has too few balls in every selected lens. Add a wider lens such as "All leagues, all time".</div>'; return; }
+  const allC = rows.flatMap(r => Object.values(r.per).map(v => v[1]));
+  const lo = allC.length ? Math.min(...allC) : 0, hi = allC.length ? Math.max(...allC) : 1;
+  const maxScore = rows.length ? rows[0].score : 1;
+  const shown = rows.slice(0, 25);
+  const head = `<tr><th>#</th><th>Candidate</th><th>Teams</th><th>Consensus</th><th title="lenses where the candidate is in the target's top-${D.meta.topk}">Agree</th>
+    ${S.lenses.map(l => `<th class="lens" title="${esc(LENS_LABEL[l] || l)}">${esc(LENS_LABEL[l] || l)}</th>`).join('')}<th></th></tr>`;
+  const body = shown.map((r, i) => {
+    const cells = S.lenses.map(l => {
+      if (!lensesHere.includes(l)) return `<td class="cell"><div class="hc na" data-tip="Target not profiled in ${esc(LENS_LABEL[l] || l)}">·</div></td>`;
+      const v = r.per[l];
+      if (!v) return `<td class="cell"><div class="hc none" data-tip="${esc(LENS_LABEL[l] || l)}: not in top-${D.meta.topk}">–</div></td>`;
+      const c = cosColor(v[1], lo, hi);
+      return `<td class="cell"><div class="hc" style="background:${c.bg};color:${c.fg}" data-tip="${esc(LENS_LABEL[l] || l)}: rank ${v[0]}, cosine ${v[1].toFixed(3)}">${v[0]}</div></td>`;
+    }).join('');
+    return `<tr class="${i === 0 ? 'top' : ''}"><td class="num muted">${i + 1}</td>
+      <td><b>${esc(r.p[0])}</b> ${originTag(r.p)}<div class="muted" style="font-size:12px">IPL balls ${fmtInt(r.p[6])} · last ${r.p[4]}</div></td>
+      <td style="font-size:12px">${esc(r.p[1] || '–')}${r.p[2] && r.p[2] !== r.p[1] ? `<div class="muted">IPL: ${esc(r.p[2])}</div>` : ''}</td>
+      <td><div class="score"><div class="bar" style="width:${Math.max(2, 80 * r.score / maxScore)}px"></div><span class="num">${r.score.toFixed(3)}</span></div></td>
+      <td class="num">${r.agree}/${lensesHere.length}</td>${cells}
+      <td style="white-space:nowrap"><button class="mini ok" onclick="__mark('${S.role}',${r.m},'ours')">Bought</button>
+        <button class="mini bad" onclick="__mark('${S.role}',${r.m},'gone')">Gone</button></td></tr>`;
+  }).join('');
+  const t = P(S.role)[S.target][0];
+  let why = '';
+  if (rows.length) {
+    const r = rows[0], inL = Object.entries(r.per).sort((a, b) => a[1][0] - b[1][0]);
+    why = `<div class="why"><b>Pick: ${esc(r.p[0])}.</b> In the top-${D.meta.topk} of ${esc(t)}'s look-alikes in ${r.agree} of ${lensesHere.length} lenses` +
+      ` (best: rank ${inL[0][1][0]} in ${esc(LENS_LABEL[inL[0][0]] || inL[0][0])}, cosine ${inL[0][1][1].toFixed(3)}).` +
+      (rows[1] ? ` Fallback if outbid: <b>${esc(rows[1].p[0])}</b>${rows[2] ? `, then <b>${esc(rows[2].p[0])}</b>` : ''}.` : '') + `</div>`;
+  }
+  const gone = removed.length ? `<div class="sub" style="margin-top:6px">${removed.length} look-alike(s) already off the board: ${removed.map(m => esc(P(S.role)[m][0])).join(', ')}.</div>` : '';
+  el.innerHTML = rows.length
+    ? `${why}${gone}<div style="overflow:auto;margin-top:10px"><table>${head}${body}</table></div>${rows.length > 25 ? `<div class="sub">Showing 25 of ${rows.length}.</div>` : ''}`
+    : `${gone}<div class="empty">No candidate passes these filters. Loosen the agreement or IPL filters, or add lenses.</div>`;
+  $('legend').innerHTML = `Cell = rank in that lens (1 = closest); shade = cosine
+    <span class="ramp">${SEQ.map(s => `<span style="background:var(${s})"></span>`).join('')}</span>
+    <span class="num">${lo.toFixed(2)} → ${hi.toFixed(2)}</span> · <b>–</b>&nbsp;not in top-${D.meta.topk} ·
+    <span class="hc na" style="display:inline-block;width:22px;height:14px;margin:0"></span> target not profiled in that lens`;
+}
+
+function renderBoard() {
+  const li = (k, kind) => `<li><span>${esc(keyName(k))} <span class="muted" style="font-size:11px">${k.startsWith('batter') ? 'bat' : 'bowl'}</span></span>
+    <span><button class="x mini" title="Show look-alikes" onclick="__focus('${k}')">↗</button><button class="x mini" title="Remove" onclick="__mark('${k.split(':')[0]}',${k.split(':')[1]})">×</button></span></li>`;
+  $('ours').innerHTML = S.ours.length ? S.ours.map(k => li(k, 'ours')).join('') : '<div class="empty">Nobody yet.</div>';
+  $('gone').innerHTML = S.gone.length ? S.gone.map(k => li(k, 'gone')).join('') : '<div class="empty">Nobody yet.</div>';
+  $('nOurs').textContent = S.ours.length; $('nGone').textContent = S.gone.length;
+  $('log').innerHTML = S.log.length ? S.log.map(e => `<div>${esc(e.t)} · ${esc(keyName(e.k))} ${e.kind === 'ours' ? '→ <b style="color:var(--good)">us</b>' : '→ <b style="color:var(--crit)">rival</b>'}${e.target ? ` <span class="muted">(replacing ${esc(e.target)})</span>` : ''}</div>`).join('') : '<div class="empty">No lots yet.</div>';
+}
+window.__focus = k => { const [r, i] = k.split(':'); if (S.role !== r) setRole(r); S.target = +i; save(); render(); window.scrollTo({top:0, behavior:'smooth'}); };
+
+function render() {
+  $('fOrigin').value = S.fOrigin; $('fIpl').value = S.fIpl; $('fAgree').value = S.fAgree; $('fSeason').value = S.fSeason;
+  $('seasonVal').textContent = S.fSeason;
+  renderChips(); renderTarget(); renderShortlist(); renderBoard();
+}
+
+// ---- tooltip
+const tip = $('tip');
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.opacity = 0; return; } tip.textContent = t.dataset.tip; tip.style.opacity = 1; });
+document.addEventListener('mousemove', e => { tip.style.left = Math.min(innerWidth - 290, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+
+// ---- start
+const r0 = S.role, t0 = S.target; setRole(r0);
+S.target = t0 != null && P(r0)[t0] ? t0 : (NAME_TO[r0].get(r0 === 'batter' ? 'abhishek sharma' : 'jj bumrah') ?? null);
+render();
+})();
+</script>
+</body>
+</html>
