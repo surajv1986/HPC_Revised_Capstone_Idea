@@ -73,7 +73,7 @@ RUN_ENV := $(if $(THREADS),OMP_NUM_THREADS=$(THREADS),)
 
 POOL_ARG := $(if $(POOL),--pool $(POOL),)
 
-.PHONY: all data run sweep bench war-room profile notebook config clean distclean cuda test-cuda run-cuda sweep-cuda
+.PHONY: all data run sweep bench war-room study nsys profile notebook config clean distclean cuda test-cuda run-cuda sweep-cuda
 
 all: $(TARGET)
 
@@ -103,6 +103,11 @@ war-room: $(TARGET) $(DATA)
 	$(RUN_ENV) ./$(TARGET) --sweep --topk 20 --repeats 1 --out $(OUT_DIR)/war_room $(POOL_ARG)
 	$(PYTHON) scripts/build_war_room.py --looks $(OUT_DIR)/war_room/lookalikes_by_lens.csv
 
+# Report study: machine peaks, L3 thread scaling, L2/L3 tile sweep, roofline points.
+study: $(TARGET) $(DATA)
+	mkdir -p $(OUT_DIR)/study
+	$(RUN_ENV) ./$(TARGET) --study $(if $(LENS),--lens $(LENS),) --out $(OUT_DIR)/study --repeats $(REPEATS)
+
 # --- CUDA level L4 ------------------------------------------------------------
 # The host code is compiled by the normal C++ compiler (OpenMP + SIMD flags kept),
 # the kernel by nvcc, and nvcc links the two with the CUDA runtime.
@@ -128,6 +133,12 @@ $(CUDA_TEST): $(CUDA_BUILD)/test_gemm_cuda.o $(CUDA_BUILD)/gemm_cuda.o
 
 test-cuda: $(CUDA_TEST)
 	./$(CUDA_TEST)
+
+# Nsight Systems timelines of L4 and L5 (copies vs kernel on one time axis).
+nsys: $(CUDA_TARGET) $(DATA)
+	mkdir -p $(OUT_DIR)/nsys
+	nsys profile --force-overwrite true -o $(OUT_DIR)/nsys/L4 --stats=true ./$(CUDA_TARGET) --only 4 --no-verify --repeats 3 --out $(OUT_DIR)/nsys/run_L4
+	nsys profile --force-overwrite true -o $(OUT_DIR)/nsys/L5 --stats=true ./$(CUDA_TARGET) --only 5 --no-verify --repeats 3 --out $(OUT_DIR)/nsys/run_L5
 
 run-cuda: $(CUDA_TARGET) $(DATA)
 	$(RUN_ENV) ./$(CUDA_TARGET) $(if $(LENS),--lens $(LENS),) --out $(OUT_DIR) --repeats $(REPEATS) $(POOL_ARG)

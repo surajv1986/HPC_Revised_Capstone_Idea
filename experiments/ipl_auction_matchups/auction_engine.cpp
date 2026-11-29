@@ -568,6 +568,9 @@ struct Options {
     int sweep_level = -1;        // -1 = fastest level built in (L4 with CUDA, else L3)
     bool verify = true;
     bool sweep = false;
+    bool study = false;          // --study: machine peaks, thread scaling, tile sweep, roofline points
+    bool tile_sweep = true;      // --no-tile-sweep skips the (slow) L2 part of --study
+    std::vector<int> study_threads;  // --study-threads 1,2,4,...  (default: powers of two up to max, plus max)
     bool list_lenses = false;
     TileConfig tiles;
 };
@@ -1064,6 +1067,9 @@ void print_usage(const char* prog) {
         << "  --out DIR             output directory (default results)\n"
         << "  --lens NAME           a preset (default: the first one listed by --list-lenses)\n"
         << "  --list-lenses         print the preset lenses for the prepared data and exit\n"
+        << "  --study               report study: machine peaks, L3 thread scaling, L2/L3 tile sweep, roofline points\n"
+        << "  --study-threads LIST  thread counts for --study (default 1,2,4,... up to OMP_NUM_THREADS)\n"
+        << "  --no-tile-sweep       --study without the slow L2 tile sweep\n"
         << "  --since YEAR          override: first season in the lens\n"
         << "  --half-life H         override: recency half-life in seasons (0 = none)\n"
         << "  --phases a,b,c        override: weights for powerplay, middle, death\n"
@@ -1111,6 +1117,11 @@ Options parse_args(int argc, char** argv) {
                 throw std::invalid_argument("--phases needs at least one positive weight");
         }
         else if (a == "--sweep") o.sweep = true;
+        else if (a == "--study") o.study = true;
+        else if (a == "--no-tile-sweep") o.tile_sweep = false;
+        else if (a == "--study-threads") {
+            for (const auto& part : split_csv_line(need(i))) o.study_threads.push_back(static_cast<int>(positive(part, "--study-threads")));
+        }
         else if (a == "--pool") o.pool_file = need(i);
         else if (a == "--active-since") o.active_since = std::stoi(need(i));
         else if (a == "--min-balls") o.min_balls = std::stod(need(i));
@@ -1145,6 +1156,209 @@ Options parse_args(int argc, char** argv) {
 
 }  // namespace
 
+// ---------------------------------------------------------------------------
+// Mode 3: performance study for the report (CPU side; GPU points come from the
+// benchmark CSV). Writes to --out:
+//   machine_peaks.csv    STREAM-style triad bandwidth and an FMA-loop compute
+//                        peak, 1 thread and all threads (the roofline's roofs)
+//   thread_scaling.csv   full refresh with L3 at 1..N OpenMP threads
+//   tile_sweep.csv       L2 (1 thread) and L3 (all threads) over tile shapes
+//   roofline_points.csv  L3 on every preset lens: FLOPs, modelled bytes, GFLOPS
+// ---------------------------------------------------------------------------
+
+void set_threads(int t) {
+#ifdef _OPENMP
+    omp_set_num_threads(t);
+#else
+    (void)t;
+#endif
+}
+
+// a[i] = b[i] + s * c[i] over arrays far larger than any cache; bytes counted as
+// STREAM does (two reads + one write per element, no write-allocate).
+double stream_triad_gbs(int threads) {
+    set_threads(threads);
+    const std::size_t n = std::size_t{1} << 25;  // 32 Mi floats = 128 MiB per array
+    std::vector<float> a(n), b(n), c(n);
+    const std::ptrdiff_t ns = static_cast<std::ptrdiff_t>(n);
+#pragma omp parallel for schedule(static)
+    for (std::ptrdiff_t i = 0; i < ns; ++i) { a[i] = 0.f; b[i] = 1.f; c[i] = 2.f; }  // first touch per thread
+    double best = 1e30;
+    for (int r = 0; r < 6; ++r) {
+        const float s = 0.5f + 0.01f * r;
+        best = std::min(best, time_ms([&] {
+#pragma omp parallel for simd schedule(static)
+            for (std::ptrdiff_t i = 0; i < ns; ++i) a[i] = b[i] + s * c[i];
+        }));
+    }
+    volatile float sink = a[n / 2];
+    (void)sink;
+    return 3.0 * sizeof(float) * n / (best * 1e-3) / 1e9;
+}
+
+// Independent FMA chains held in registers: an empirical single-precision peak
+// for this compiler and -march, the compute roof of the CPU roofline.
+double fma_peak_gflops(int threads) {
+    set_threads(threads);
+    constexpr int V = 128;
+    const long iters = 4'000'000;
+    double best = 1e30;
+    float total = 0.f;
+    for (int r = 0; r < 3; ++r) {
+        float sum = 0.f;
+        best = std::min(best, time_ms([&] {
+#pragma omp parallel reduction(+ : sum)
+            {
+                alignas(64) float acc[V];
+                for (int j = 0; j < V; ++j) acc[j] = 1.0f + 1e-3f * j;
+                const float x = 0.9999999f, y = 1e-7f;
+                for (long it = 0; it < iters; ++it) {
+#pragma omp simd aligned(acc : 64)
+                    for (int j = 0; j < V; ++j) acc[j] = acc[j] * x + y;
+                }
+                for (int j = 0; j < V; ++j) sum += acc[j];
+            }
+        }));
+        total += sum;
+    }
+    volatile float sink = total;
+    (void)sink;
+    return 2.0 * V * static_cast<double>(iters) * threads / (best * 1e-3) / 1e9;
+}
+
+int run_study(const Dataset& d, const Options& opt) {
+    const int max_t = gemm::max_threads();
+    const int active_since = opt.active_since >= 0 ? opt.active_since : d.max_season - 1;
+    const auto pool = load_pool(opt.pool_file);
+    const auto& l2 = kernel_for_level(2);
+    const auto& l3 = kernel_for_level(3);
+    const int reps = std::max(1, opt.repeats);
+
+    // 1. Roofs
+    std::cout << "Machine peaks (" << max_t << " OpenMP threads available)\n";
+    std::ofstream pk(join_path(opt.out_dir, "machine_peaks.csv"));
+    pk << "metric,threads,value,unit\n";
+    for (int t : {1, max_t}) {
+        const double bw = stream_triad_gbs(t), fl = fma_peak_gflops(t);
+        pk << "stream_triad," << t << ',' << fmt(bw, 2) << ",GB/s\n" << "fma_peak," << t << ',' << fmt(fl, 2) << ",GFLOPS\n";
+        std::cout << "  " << std::setw(2) << t << " thread(s): triad " << fmt(bw, 1) << " GB/s, FMA peak "
+                  << fmt(fl, 1) << " GFLOPS\n";
+        if (max_t == 1) break;
+    }
+
+    // 2. Thread scaling of the whole refresh on one lens
+    const Lens lens = resolve_lens(d, opt);
+    std::vector<int> threads = opt.study_threads;
+    if (threads.empty()) {
+        for (int t = 1; t < max_t; t *= 2) threads.push_back(t);
+        threads.push_back(max_t);
+    }
+    MatchupModel m;
+    Profiles Pb, Pw;
+    Matrix Sb, Sw;
+    std::vector<std::vector<Neighbour>> nn_b, nn_w;
+    std::cout << "\nThread scaling, lens '" << lens.name << "', L3 tiles " << opt.tiles.bi << "/" << opt.tiles.bk
+              << "/" << opt.tiles.bj << ", median of " << reps << "\n";
+    std::ofstream ts(join_path(opt.out_dir, "thread_scaling.csv"));
+    ts << "lens,threads,aggregate_ms,smooth_ms,features_ms,transpose_ms,gemm_ms,topk_ms,refresh_ms,gemm_gflops\n";
+    double gflop = 0;
+    for (int t : threads) {
+        set_threads(t);
+        std::vector<double> ta, tsm, tf, tt, tg, tk;
+        for (int r = 0; r < reps + 1; ++r) {  // first round warms buffers and is dropped
+            const double a = time_ms([&] { aggregate(d, lens, opt.min_balls, opt.min_opp_balls, m); });
+            const double s = time_ms([&] { smooth(m); });
+            const double f = time_ms([&] {
+                build_profiles(m, Role::Batter, opt.min_balls, opt.min_opp_balls, Pb);
+                build_profiles(m, Role::Bowler, opt.min_balls, opt.min_opp_balls, Pw);
+            });
+            const double x = time_ms([&] { build_transpose(Pb); build_transpose(Pw); });
+            Sb.resize(Pb.rows.size(), Pb.rows.size());
+            Sw.resize(Pw.rows.size(), Pw.rows.size());
+            const double g = time_ms([&] { l3.fn(Pb.X, Pb.Xt, Sb, opt.tiles); l3.fn(Pw.X, Pw.Xt, Sw, opt.tiles); });
+            const auto cb = candidate_mask(Pb, d.batters, opt, active_since, pool);
+            const auto cw = candidate_mask(Pw, d.bowlers, opt, active_since, pool);
+            const double k = time_ms([&] { nn_b = top_k(Sb, cb, opt.topk); nn_w = top_k(Sw, cw, opt.topk); });
+            if (r == 0) continue;
+            ta.push_back(a); tsm.push_back(s); tf.push_back(f); tt.push_back(x); tg.push_back(g); tk.push_back(k);
+        }
+        gflop = 2.0 * (static_cast<double>(Pb.rows.size()) * Pb.rows.size() * Pb.K +
+                       static_cast<double>(Pw.rows.size()) * Pw.rows.size() * Pw.K) / 1e9;
+        const double total = median(ta) + median(tsm) + median(tf) + median(tt) + median(tg) + median(tk);
+        ts << lens.name << ',' << t << ',' << fmt(median(ta), 3) << ',' << fmt(median(tsm), 3) << ','
+           << fmt(median(tf), 3) << ',' << fmt(median(tt), 3) << ',' << fmt(median(tg), 3) << ','
+           << fmt(median(tk), 3) << ',' << fmt(total, 3) << ',' << fmt(gflop / (median(tg) * 1e-3), 2) << '\n';
+        std::cout << "  " << std::setw(3) << t << " threads: GEMM " << std::setw(9) << fmt(median(tg), 1)
+                  << " ms, features " << std::setw(7) << fmt(median(tf), 1) << " ms, refresh " << std::setw(9)
+                  << fmt(total, 1) << " ms\n";
+    }
+    set_threads(max_t);
+
+    // 3. Tile sweep on the same lens (profiles from the last scaling round)
+    std::ofstream tl(join_path(opt.out_dir, "tile_sweep.csv"));
+    tl << "lens,level,kernel,threads,bi,bk,bj,gemm_ms,gflops\n";
+    const std::size_t BI[] = {16, 32, 64}, BK[] = {32, 64, 128, 256}, BJ[] = {256, 512, 1024, 2048};
+    for (const gemm::KernelInfo* k : {&l3, &l2}) {
+        if (k->level == 2 && !opt.tile_sweep) continue;
+        const int t = k->multithreaded ? max_t : 1;
+        const int kr = k->level == 2 ? 1 : reps;
+        std::cout << "\nTile sweep " << k->name << " (" << t << " thread" << (t > 1 ? "s" : "") << ", "
+                  << (sizeof(BI) / sizeof(BI[0])) * 4 * 4 << " shapes, median of " << kr << ")\n";
+        double best = 1e30;
+        gemm::TileConfig best_t;
+        for (std::size_t bi : BI)
+            for (std::size_t bk : BK)
+                for (std::size_t bj : BJ) {
+                    const gemm::TileConfig tc{bi, bk, bj};
+                    std::vector<double> tg;
+                    for (int r = 0; r < kr; ++r)
+                        tg.push_back(time_ms([&] { k->fn(Pb.X, Pb.Xt, Sb, tc); k->fn(Pw.X, Pw.Xt, Sw, tc); }));
+                    const double ms = median(tg);
+                    tl << lens.name << ',' << k->level << ',' << k->name << ',' << t << ',' << bi << ',' << bk << ','
+                       << bj << ',' << fmt(ms, 3) << ',' << fmt(gflop / (ms * 1e-3), 2) << '\n';
+                    if (ms < best) { best = ms; best_t = tc; }
+                }
+        std::cout << "  best " << best_t.bi << "/" << best_t.bk << "/" << best_t.bj << ": " << fmt(best, 1) << " ms ("
+                  << fmt(gflop / (best * 1e-3), 1) << " GFLOPS)\n";
+    }
+
+    // 4. Roofline points: L3 on every preset lens. Bytes are modelled two ways:
+    //    compulsory (read X and X^T once, write S once) and the BI x BK x BJ
+    //    blocking model (X re-read once per column tile, X^T once per row tile).
+    std::ofstream rp(join_path(opt.out_dir, "roofline_points.csv"));
+    rp << "lens,kernel,threads,gflop,bytes_compulsory,bytes_tile_model,gemm_ms,gflops\n";
+    std::cout << "\nRoofline points, " << l3.name << " on every lens\n";
+    for (const Lens& L : preset_lenses(d)) {
+        aggregate(d, L, opt.min_balls, opt.min_opp_balls, m);
+        smooth(m);
+        build_profiles(m, Role::Batter, opt.min_balls, opt.min_opp_balls, Pb);
+        build_profiles(m, Role::Bowler, opt.min_balls, opt.min_opp_balls, Pw);
+        build_transpose(Pb);
+        build_transpose(Pw);
+        Sb.resize(Pb.rows.size(), Pb.rows.size());
+        Sw.resize(Pw.rows.size(), Pw.rows.size());
+        double fl = 0, bc = 0, bt = 0;
+        for (const Profiles* P : {&Pb, &Pw}) {
+            const double n = static_cast<double>(P->rows.size()), K = static_cast<double>(P->K);
+            fl += 2.0 * n * n * K;
+            bc += 4.0 * (2.0 * n * K + n * n);
+            bt += 4.0 * (n * K * std::ceil(n / opt.tiles.bj) + K * n * std::ceil(n / opt.tiles.bi) + n * n);
+        }
+        l3.fn(Pb.X, Pb.Xt, Sb, opt.tiles);  // warm-up
+        std::vector<double> tg;
+        for (int r = 0; r < reps; ++r)
+            tg.push_back(time_ms([&] { l3.fn(Pb.X, Pb.Xt, Sb, opt.tiles); l3.fn(Pw.X, Pw.Xt, Sw, opt.tiles); }));
+        const double ms = median(tg);
+        rp << L.name << ',' << l3.name << ',' << max_t << ',' << fmt(fl / 1e9, 4) << ',' << fmt(bc, 0) << ','
+           << fmt(bt, 0) << ',' << fmt(ms, 3) << ',' << fmt(fl / 1e9 / (ms * 1e-3), 2) << '\n';
+        std::cout << "  " << std::left << std::setw(22) << L.name << std::right << std::setw(9) << fmt(fl / 1e9, 2)
+                  << " GFLOP  " << std::setw(9) << fmt(ms, 1) << " ms  " << fmt(fl / 1e9 / (ms * 1e-3), 1) << " GFLOPS\n";
+    }
+    std::cout << "\nWritten to " << opt.out_dir << "/: machine_peaks.csv, thread_scaling.csv, tile_sweep.csv, "
+                 "roofline_points.csv\n";
+    return 0;
+}
+
 int main(int argc, char** argv) {
     try {
         const Options opt = parse_args(argc, argv);
@@ -1157,6 +1371,7 @@ int main(int argc, char** argv) {
             for (const Lens& l : preset_lenses(d)) std::cout << std::left << std::setw(22) << l.name << l.describe(d) << "\n";
             return 0;
         }
+        if (opt.study) return run_study(d, opt);
         return opt.sweep ? run_sweep(d, opt) : run_benchmark(d, opt);
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << "\n";

@@ -57,7 +57,11 @@ make run THREADS=8                      # Level 3 thread count
 ./auction_engine --since 2023 --half-life 1 --phases 0,1,1   # custom lens
 make profile                            # Linux perf stat, L0 vs L1 cache misses
 make war-room                           # top-20 look-alikes per lens -> results/war_room/war_room.html
+make study                              # peaks, L3 thread scaling, L2/L3 tile sweep, roofline -> results/study/
+make nsys                               # Nsight Systems timelines of L4 and L5 (needs make cuda + nsys)
 ```
+
+**Study (`--study`).** For the report's scaling, locality and intensity questions: a STREAM-style triad and an FMA loop give this machine's bandwidth and compute roofs (1 thread and all threads); the full refresh is timed with L3 at 1, 2, 4, ... threads (speed-up, efficiency, Karp-Flatt serial fraction); L2 (1 thread) and L3 (all threads) run over 48 tile shapes BI x BK x BJ; and L3 runs on every preset lens for the roofline. Notebook section 4 plots all of it, with the GPU levels on a second roofline built from the card's published FP32 peak, memory bandwidth and PCIe link.
 
 **Auction war room.** `make war-room` builds a self-contained page (no server, no Python) for the auction room: pick a batter or bowler, mark lots as *sold to rival* / *we bought*, and get replacements ranked by consensus across the lenses you select (sum of cosine over lenses / lenses where the target is profiled), with India-pathway/overseas, IPL-experience and season filters. Notebook section 1b runs the same flow with widgets; both read and write the same board JSON.
 
@@ -96,11 +100,15 @@ The registered player list for the auction goes to franchises in the week before
 | `lens_sweep.csv` | full refresh time per preset lens with the sweep level |
 | `pinned/L4`, `pinned/L5` | the GPU levels again with `--pinned` (notebook section 0) |
 | `war_room/` | top-20 look-alikes per lens and `war_room.html` (`make war-room`) |
+| `study/` | `machine_peaks.csv`, `thread_scaling.csv`, `tile_sweep.csv`, `roofline_points.csv` (`make study`) |
+| `nsys/` | `L4.nsys-rep`, `L5.nsys-rep` timelines (`make nsys`) |
 | `lookalikes.csv`, `lookalikes_by_lens.csv` | top-5 look-alikes for every profiled batter and bowler |
 | `matchups_top.csv` | smoothed matchup slice used for the heat map |
 | `X_*.f32`, `S_*.f32`, `matrices_*.json` | fingerprints and similarity matrices for the trust check |
 
 ## Sample runs
+
+**Reference machine.** All report numbers, CPU and GPU, come from one machine: Windows 11 + WSL2 with a Ryzen 9 7900X and an RTX 5060 Ti. Run the notebook there inside WSL2. Numbers from other machines are kept below only as development notes.
 
 ### Windows 11 + WSL2: Ryzen 9 7900X (12 cores, 16 OpenMP threads) + RTX 5060 Ti (sm_120), 28 Nov 2026
 
@@ -122,7 +130,7 @@ The L4 kernel alone runs at 4.5 TFLOPS. With the GPU the GEMM is no longer the b
 
 The output is bit-identical (same X, same look-alike lists). On a 2-vCPU Linux VM the features stage went from 119 ms to 32 ms plus 14 ms for Xᵀ. GPU numbers for L5 and the faster features stage: rerun the notebook.
 
-### Linux VM on an M4 Mac, 4 vCPUs, GCC, -mcpu=native
+### Development note: Linux VM on an M4 Mac, 4 vCPUs (not used in the report)
 
 **All 12 competitions:** 6,675 matches and 1.5 M balls. With the default lens `all_leagues_5y`, X is 1,223 x 6,444 for batters and 1,074 x 7,338 for bowlers, which is **36.2 GFLOP** per refresh:
 
