@@ -28,6 +28,8 @@
 
 #include <cuda_runtime.h>
 
+#include <algorithm>
+#include <cstring>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -120,6 +122,106 @@ sgemm_regtile(int M, int N, int K, const float* __restrict__ A, int lda, const f
     }
 }
 
+// ---------------------------------------------------------------------------
+// Level 5: S = X * X^T without X^T.
+//
+// Same 64 x 64 x 16 tiling and 4 x 4 register tile as L4, with two changes that
+// use the structure of the auction GEMM:
+//   - the right-hand panel is read from X itself (rows col0.., the same coalesced
+//     row-segment loads as the A panel) into Bs[BN][BK + 1], so the host never
+//     builds X^T and only X crosses PCIe (half the H2D bytes of L4);
+//   - S is symmetric, so the grid only covers tiles with by <= bx (about half the
+//     FLOPs). An off-diagonal tile also writes its transpose: it goes through a
+//     padded shared-memory tile so the mirrored stores stay coalesced.
+// Bank check: Bs[tx + 16n][k] has stride 17 words across tx, so 16 lanes hit 16
+// different banks (the two ty values in a warp read the same words: broadcast).
+// ---------------------------------------------------------------------------
+static_assert(BM == BN, "the symmetric kernel needs square tiles");
+
+__global__ void __launch_bounds__(THREADS)
+ssyrk_regtile(int M, int K, const float* __restrict__ A, int lda, float* __restrict__ C, int ldc, int nb) {
+    __shared__ float As[BM][BK + 1];
+    __shared__ float Bs[BN][BK + 1];
+    __shared__ float T[BM][BN + 1];
+
+    // Linear block id -> upper-triangular tile (by <= bx); nb <= a few dozen.
+    int t = blockIdx.x, by = 0;
+    while (t >= nb - by) {
+        t -= nb - by;
+        ++by;
+    }
+    const int bx = by + t;
+
+    const int tx = threadIdx.x;
+    const int ty = threadIdx.y;
+    const int tid = ty * TX + tx;
+    const int row0 = by * BM;
+    const int col0 = bx * BN;
+
+    float acc[TM][TN];
+#pragma unroll
+    for (int m = 0; m < TM; ++m)
+#pragma unroll
+        for (int n = 0; n < TN; ++n) acc[m][n] = 0.0f;
+
+    for (int k0 = 0; k0 < K; k0 += BK) {
+        // Both panels are BM x BK row segments of A: 16 consecutive threads read 64 bytes.
+#pragma unroll
+        for (int p = 0; p < (BM * BK) / THREADS; ++p) {
+            const int r = tid / BK + p * (THREADS / BK);
+            const int c = tid % BK;
+            const int gc = k0 + c;
+            const int ga = row0 + r;
+            const int gb = col0 + r;
+            As[r][c] = (ga < M && gc < K) ? A[static_cast<size_t>(ga) * lda + gc] : 0.0f;
+            Bs[r][c] = (gb < M && gc < K) ? A[static_cast<size_t>(gb) * lda + gc] : 0.0f;
+        }
+        __syncthreads();
+
+#pragma unroll
+        for (int k = 0; k < BK; ++k) {
+            float a[TM], b[TN];
+#pragma unroll
+            for (int m = 0; m < TM; ++m) a[m] = As[ty + m * TY][k];
+#pragma unroll
+            for (int n = 0; n < TN; ++n) b[n] = Bs[tx + n * TX][k];
+#pragma unroll
+            for (int m = 0; m < TM; ++m)
+#pragma unroll
+                for (int n = 0; n < TN; ++n) acc[m][n] = fmaf(a[m], b[n], acc[m][n]);
+        }
+        __syncthreads();
+    }
+
+    // Tile (by, bx) as computed.
+#pragma unroll
+    for (int m = 0; m < TM; ++m) {
+        const int r = row0 + ty + m * TY;
+        if (r >= M) continue;
+#pragma unroll
+        for (int n = 0; n < TN; ++n) {
+            const int c = col0 + tx + n * TX;
+            if (c < M) C[static_cast<size_t>(r) * ldc + c] = acc[m][n];
+        }
+    }
+    if (bx == by) return;  // block-uniform: no thread is left waiting at the barrier
+
+    // Mirror tile (bx, by): stage in shared memory, then write rows of the
+    // transpose with consecutive threads on consecutive columns.
+#pragma unroll
+    for (int m = 0; m < TM; ++m)
+#pragma unroll
+        for (int n = 0; n < TN; ++n) T[ty + m * TY][tx + n * TX] = acc[m][n];
+    __syncthreads();
+    for (int idx = tid; idx < BM * BN; idx += THREADS) {
+        const int i = idx / BM;  // tile column -> output row col0 + i
+        const int j = idx % BM;  // tile row    -> output column row0 + j
+        const int r = col0 + i;
+        const int c = row0 + j;
+        if (r < M && c < M) C[static_cast<size_t>(r) * ldc + c] = T[j][i];
+    }
+}
+
 struct DeviceBuffer {
     float* ptr = nullptr;
     size_t capacity = 0;  // floats
@@ -205,6 +307,59 @@ void gemm_l4_cuda_regtile(const Matrix& A, const Matrix& B, Matrix& C, const Til
     check(cudaEventElapsedTime(&kern, g.ev[1], g.ev[2]), "elapsed kernel");
     check(cudaEventElapsedTime(&d2h, g.ev[2], g.ev[3]), "elapsed d2h");
     g.last = GpuTiming{h2d, kern, d2h};
+}
+
+void gemm_l5_cuda_syrk(const Matrix& A, const Matrix& /*B: unused, X^T is not needed*/, Matrix& C,
+                       const TileConfig&) {
+    if (C.rows() != A.rows() || C.cols() != A.rows()) {
+        throw std::invalid_argument("L5 computes A * A^T: C must be rows(A) x rows(A)");
+    }
+    GpuContext& g = ctx();
+    g.init();
+
+    const int M = as_int(A.rows(), "M");
+    const int K = as_int(A.cols(), "K");
+    const size_t a_floats = A.rows() * A.ld();
+    const size_t c_floats = C.rows() * C.ld();
+    g.a.ensure(a_floats);
+    g.c.ensure(c_floats);
+
+    check(cudaEventRecord(g.ev[0]), "cudaEventRecord");
+    check(cudaMemcpy(g.a.ptr, A.data(), a_floats * sizeof(float), cudaMemcpyHostToDevice), "H2D A");
+    check(cudaEventRecord(g.ev[1]), "cudaEventRecord");
+
+    const int nb = (M + BM - 1) / BM;
+    if (M > 0) {
+        const dim3 block(TX, TY);
+        const dim3 grid(static_cast<unsigned>(nb) * static_cast<unsigned>(nb + 1) / 2);
+        ssyrk_regtile<<<grid, block>>>(M, K, g.a.ptr, as_int(A.ld(), "lda"), g.c.ptr, as_int(C.ld(), "ldc"), nb);
+        check(cudaGetLastError(), "kernel launch");
+    }
+    check(cudaEventRecord(g.ev[2]), "cudaEventRecord");
+
+    check(cudaMemcpy2D(C.data(), C.ld() * sizeof(float), g.c.ptr, C.ld() * sizeof(float),
+                       C.cols() * sizeof(float), C.rows(), cudaMemcpyDeviceToHost),
+          "D2H C");
+    check(cudaEventRecord(g.ev[3]), "cudaEventRecord");
+    check(cudaEventSynchronize(g.ev[3]), "cudaEventSynchronize");
+
+    float h2d = 0, kern = 0, d2h = 0;
+    check(cudaEventElapsedTime(&h2d, g.ev[0], g.ev[1]), "elapsed h2d");
+    check(cudaEventElapsedTime(&kern, g.ev[1], g.ev[2]), "elapsed kernel");
+    check(cudaEventElapsedTime(&d2h, g.ev[2], g.ev[3]), "elapsed d2h");
+    g.last = GpuTiming{h2d, kern, d2h};
+}
+
+float* pinned_float_alloc(std::size_t count) {
+    const size_t bytes = std::max<size_t>(count * sizeof(float), 64);
+    void* p = nullptr;
+    check(cudaMallocHost(&p, bytes), "cudaMallocHost (pinned host buffer)");
+    std::memset(p, 0, bytes);
+    return static_cast<float*>(p);
+}
+
+void pinned_free(float* p) noexcept {
+    if (p != nullptr) cudaFreeHost(p);
 }
 
 const GpuTiming& gpu_last_timing() { return ctx().last; }

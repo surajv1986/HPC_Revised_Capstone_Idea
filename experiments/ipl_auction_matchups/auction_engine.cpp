@@ -379,13 +379,17 @@ struct Profiles {
     std::vector<int> rows;  // player ids (in their own list) that get a profile
     std::vector<int> cols;  // compact opponent indices that span the feature space
     Matrix X;               // rows x K, K = active phases * cols * 2
-    Matrix Xt;              // K x rows (GEMM right-hand side)
+    Matrix Xt;              // K x rows (GEMM right-hand side), built by build_transpose
     std::size_t K = 0;
 };
 
-Profiles build_profiles(const MatchupModel& m, Role role, double min_rows, double min_cols) {
-    Profiles P;
+// Fills P in place. P is meant to live across lens refreshes: its matrices keep
+// their buffers (Matrix::resize), so a refresh does not allocate, zero and
+// page-fault ~30 MB per role again.
+void build_profiles(const MatchupModel& m, Role role, double min_rows, double min_cols, Profiles& P) {
     P.role = role;
+    P.rows.clear();
+    P.cols.clear();
     const bool bat = role == Role::Batter;
     // Compact indices of profile rows and opponent columns.
     std::vector<int> row_c, col_c;
@@ -405,18 +409,46 @@ Profiles build_profiles(const MatchupModel& m, Role role, double min_rows, doubl
     P.K = phases.size() * nc * 2;
     if (nr == 0 || P.K == 0) throw std::runtime_error("lens leaves no players - lower --min-balls or widen the lens");
 
-    P.X = Matrix(nr, P.K);
+    P.X.resize(nr, P.K);
     const std::ptrdiff_t nr_s = static_cast<std::ptrdiff_t>(nr);
     // Fill smoothed estimates; feature k = ((phase slot * nc) + col) * 2 + {0 runs, 1 outs}.
+    // The dense model is laid out [phase][batter][bowler].
+    if (bat) {
+        // Batter rows: the opponent (bowler) index is the fastest-varying one in the
+        // model, so walking j reads N, R, O almost contiguously.
 #pragma omp parallel for schedule(static)
-    for (std::ptrdiff_t ii = 0; ii < nr_s; ++ii) {
-        const std::size_t i = static_cast<std::size_t>(ii);
-        float* x = P.X.row(i);
-        for (std::size_t s = 0; s < phases.size(); ++s) {
-            for (std::size_t j = 0; j < nc; ++j) {
-                const auto v = bat ? m.est(phases[s], row_c[i], col_c[j]) : m.est(phases[s], col_c[j], row_c[i]);
-                x[(s * nc + j) * 2 + 0] = v.first;
-                x[(s * nc + j) * 2 + 1] = v.second;
+        for (std::ptrdiff_t ii = 0; ii < nr_s; ++ii) {
+            const std::size_t i = static_cast<std::size_t>(ii);
+            float* x = P.X.row(i);
+            for (std::size_t s = 0; s < phases.size(); ++s) {
+                for (std::size_t j = 0; j < nc; ++j) {
+                    const auto v = m.est(phases[s], row_c[i], col_c[j]);
+                    x[(s * nc + j) * 2 + 0] = v.first;
+                    x[(s * nc + j) * 2 + 1] = v.second;
+                }
+            }
+        }
+    } else {
+        // Bowler rows: walking j (batters) for a fixed bowler would jump a whole
+        // model row (W floats) per step in N, R and O. Instead each thread takes a
+        // block of 32 bowler rows and, for every batter j, reads the 32 bowlers'
+        // cells next to each other in the model, writing one column of the block.
+        // Same values as the row-wise loop, only the visiting order changes.
+        constexpr std::size_t RB = 32;
+        const std::ptrdiff_t nblk = static_cast<std::ptrdiff_t>((nr + RB - 1) / RB);
+#pragma omp parallel for schedule(static)
+        for (std::ptrdiff_t bb = 0; bb < nblk; ++bb) {
+            const std::size_t i0 = static_cast<std::size_t>(bb) * RB, i1 = std::min(nr, i0 + RB);
+            for (std::size_t s = 0; s < phases.size(); ++s) {
+                for (std::size_t j = 0; j < nc; ++j) {
+                    const std::size_t k = (s * nc + j) * 2;
+                    for (std::size_t i = i0; i < i1; ++i) {
+                        const auto v = m.est(phases[s], col_c[j], row_c[i]);
+                        float* x = P.X.row(i);
+                        x[k + 0] = v.first;
+                        x[k + 1] = v.second;
+                    }
+                }
             }
         }
     }
@@ -461,8 +493,15 @@ Profiles build_profiles(const MatchupModel& m, Role role, double min_rows, doubl
         const float inv = norm > 0 ? static_cast<float>(1.0 / std::sqrt(norm)) : 0.f;
         for (std::size_t k = 0; k < P.K; ++k) x[k] *= inv;
     }
+}
+
+// X^T for the kernels that take the right-hand side as a separate K x rows
+// matrix (L0-L4). Timed as its own stage: L5 reads X for both operands and
+// skips it.
+void build_transpose(Profiles& P) {
+    const std::size_t nr = P.X.rows();
     // Blocked transpose (32 x 32 tiles) so both sides stay cache-friendly.
-    P.Xt = Matrix(P.K, nr);
+    P.Xt.resize(P.K, nr);
     const std::ptrdiff_t tk = static_cast<std::ptrdiff_t>((P.K + 31) / 32);
 #pragma omp parallel for schedule(static)
     for (std::ptrdiff_t kb = 0; kb < tk; ++kb) {
@@ -473,7 +512,6 @@ Profiles build_profiles(const MatchupModel& m, Role role, double min_rows, doubl
                 for (std::size_t i = i0; i < i1; ++i) P.Xt.at(k, i) = P.X.at(i, k);
         }
     }
-    return P;
 }
 
 // ---------------------------------------------------------------------------
@@ -717,8 +755,12 @@ void write_matchup_slice(const std::string& path, const MatchupModel& m, const D
 }
 
 struct StageTimes {
-    double aggregate = 0, smooth = 0, features = 0, topk = 0;
+    double aggregate = 0, smooth = 0, features = 0, transpose = 0, topk = 0;
+    // Stages every level pays; X^T (transpose) is added only for levels that need it.
     double shared() const { return aggregate + smooth + features; }
+    double refresh(const gemm::KernelInfo& k, double gemm_ms) const {
+        return shared() + (k.needs_xt ? transpose : 0.0) + gemm_ms + topk;
+    }
 };
 
 struct LevelResult {
@@ -763,7 +805,7 @@ double time_gemm(const gemm::KernelInfo& k, const Matrix& A, const Matrix& B, Ma
 
 std::string device_label(const gemm::KernelInfo& k) {
 #ifdef GEMM_WITH_CUDA
-    if (k.gpu) return gemm::gpu_device_name();
+    if (k.gpu) return gemm::gpu_device_name() + (gemm::use_pinned_host() ? ", pinned host" : "");
 #endif
     return k.multithreaded ? "cpu x" + std::to_string(gemm::max_threads()) : "cpu x1";
 }
@@ -774,7 +816,7 @@ const gemm::KernelInfo& kernel_for_level(int level) {
     for (const auto& k : ks)
         if (k.level == level) return k;
     throw std::invalid_argument("GEMM level " + std::to_string(level) + " is not built into this binary" +
-                                (level == 4 ? " (build with `make cuda`)" : ""));
+                                (level >= 4 ? " (build with `make cuda`)" : ""));
 }
 
 // ---------------------------------------------------------------------------
@@ -795,18 +837,23 @@ int run_benchmark(const Dataset& d, const Options& opt) {
     Profiles Pb, Pw;
     StageTimes st;
     {
-        std::vector<double> ta, ts, tf;
+        std::vector<double> ta, ts, tf, tt;
         for (int r = 0; r < std::max(1, opt.repeats); ++r) {
             ta.push_back(time_ms([&] { aggregate(d, lens, opt.min_balls, opt.min_opp_balls, m); }));
             ts.push_back(time_ms([&] { smooth(m); }));
             tf.push_back(time_ms([&] {
-                Pb = build_profiles(m, Role::Batter, opt.min_balls, opt.min_opp_balls);
-                Pw = build_profiles(m, Role::Bowler, opt.min_balls, opt.min_opp_balls);
+                build_profiles(m, Role::Batter, opt.min_balls, opt.min_opp_balls, Pb);
+                build_profiles(m, Role::Bowler, opt.min_balls, opt.min_opp_balls, Pw);
+            }));
+            tt.push_back(time_ms([&] {
+                build_transpose(Pb);
+                build_transpose(Pw);
             }));
         }
         st.aggregate = median(ta);
         st.smooth = median(ts);
         st.features = median(tf);
+        st.transpose = median(tt);
     }
     const double flop_bat = 2.0 * Pb.rows.size() * Pb.rows.size() * Pb.K;
     const double flop_bowl = 2.0 * Pw.rows.size() * Pw.rows.size() * Pw.K;
@@ -882,7 +929,7 @@ int run_benchmark(const Dataset& d, const Options& opt) {
 
     double naive_total = std::numeric_limits<double>::quiet_NaN(), naive_gemm = naive_total;
     for (const auto& r : results)
-        if (r.kernel->level == 0) { naive_gemm = r.gemm_ms(); naive_total = st.shared() + r.gemm_ms() + st.topk; }
+        if (r.kernel->level == 0) { naive_gemm = r.gemm_ms(); naive_total = st.refresh(*r.kernel, r.gemm_ms()); }
 
     std::cout << "\n=== Lens refresh: " << lens.name << " ===\n";
     std::cout << std::left << std::setw(20) << "kernel" << std::right << std::setw(8) << "threads" << std::setw(12)
@@ -892,10 +939,10 @@ int run_benchmark(const Dataset& d, const Options& opt) {
     const std::string csv_path = join_path(opt.out_dir, "benchmark_auction.csv");
     std::ofstream csv(csv_path);
     csv << "lens,level,kernel,threads,bat_rows,bat_K,bowl_rows,bowl_K,gflop,aggregate_ms,smooth_ms,features_ms,"
-           "gemm_bat_ms,gemm_bowl_ms,gemm_ms,topk_ms,refresh_ms,gflops,speedup_gemm,speedup_refresh,max_rel_err,"
+           "transpose_ms,gemm_bat_ms,gemm_bowl_ms,gemm_ms,topk_ms,refresh_ms,gflops,speedup_gemm,speedup_refresh,max_rel_err,"
            "verified,device,gpu_h2d_ms,gpu_kernel_ms,gpu_d2h_ms,kernel_gflops\n";
     for (const auto& r : results) {
-        const double total = st.shared() + r.gemm_ms() + st.topk;
+        const double total = st.refresh(*r.kernel, r.gemm_ms());
         const double gflops = (flop_bat + flop_bowl) / (r.gemm_ms() * 1e-3) / 1e9;
         const int threads = r.kernel->multithreaded ? gemm::max_threads() : 1;
         std::cout << std::left << std::setw(20) << r.kernel->name << std::right << std::setw(8)
@@ -907,7 +954,8 @@ int run_benchmark(const Dataset& d, const Options& opt) {
         csv << lens.name << ',' << r.kernel->level << ',' << r.kernel->name << ',' << threads << ','
             << Pb.rows.size() << ',' << Pb.K << ',' << Pw.rows.size() << ',' << Pw.K << ','
             << fmt((flop_bat + flop_bowl) / 1e9, 4) << ',' << fmt(st.aggregate, 3) << ',' << fmt(st.smooth, 3) << ','
-            << fmt(st.features, 3) << ',' << fmt(r.gemm_bat_ms, 3) << ',' << fmt(r.gemm_bowl_ms, 3) << ','
+            << fmt(st.features, 3) << ',' << fmt(r.kernel->needs_xt ? st.transpose : 0.0, 3) << ','
+            << fmt(r.gemm_bat_ms, 3) << ',' << fmt(r.gemm_bowl_ms, 3) << ','
             << fmt(r.gemm_ms(), 3) << ',' << fmt(st.topk, 3) << ',' << fmt(total, 3) << ',' << fmt(gflops, 3) << ','
             << fmt(naive_gemm / r.gemm_ms(), 3) << ',' << fmt(naive_total / total, 3) << ',' << fmt_sci(r.rel_err)
             << ',' << r.verified << ',' << csv_quote(device_label(*r.kernel)) << ',';
@@ -918,7 +966,8 @@ int run_benchmark(const Dataset& d, const Options& opt) {
             csv << ",,," << fmt(gflops, 3) << '\n';
     }
     std::cout << "\nShared stages: aggregate " << fmt(st.aggregate, 1) << " ms, smooth " << fmt(st.smooth, 1)
-              << " ms, features " << fmt(st.features, 1) << " ms, top-k " << fmt(st.topk, 1) << " ms\n";
+              << " ms, features " << fmt(st.features, 1) << " ms, X^T (L0-L4 only) " << fmt(st.transpose, 1)
+              << " ms, top-k " << fmt(st.topk, 1) << " ms\n";
     std::cout << "CSV written: " << csv_path << "\n";
 
     std::ofstream la(join_path(opt.out_dir, "lookalikes.csv"));
@@ -941,8 +990,8 @@ int run_sweep(const Dataset& d, const Options& opt) {
     const auto pool = load_pool(opt.pool_file);
     const auto& l3 = kernel_for_level(opt.sweep_level);
     std::ofstream csv(join_path(opt.out_dir, "lens_sweep.csv"));
-    csv << "lens,description,bat_rows,bat_K,bowl_rows,bowl_K,gflop,aggregate_ms,smooth_ms,features_ms,gemm_ms,"
-           "topk_ms,refresh_ms,threads,kernel,device\n";
+    csv << "lens,description,bat_rows,bat_K,bowl_rows,bowl_K,gflop,aggregate_ms,smooth_ms,features_ms,transpose_ms,"
+           "gemm_ms,topk_ms,refresh_ms,threads,kernel,device\n";
     std::ofstream la(join_path(opt.out_dir, "lookalikes_by_lens.csv"));
     la << kLookalikeHeader;
     if (l3.gpu) {  // warm up the CUDA context outside the timed refreshes
@@ -954,21 +1003,27 @@ int run_sweep(const Dataset& d, const Options& opt) {
     std::cout << std::left << std::setw(18) << "lens" << std::right << std::setw(12) << "bat X" << std::setw(12)
               << "bowl X" << std::setw(9) << "GFLOP" << std::setw(12) << "GEMM ms" << std::setw(13) << "refresh ms"
               << "\n" << std::string(76, '-') << "\n";
+    // Model, profiles and similarity matrices live across lenses, as they would
+    // in the analyst's tool: switching lens reuses their buffers.
+    MatchupModel m;
+    Profiles Pb, Pw;
+    Matrix Sb, Sw;
     for (const Lens& lens : preset_lenses(d)) {
-        std::vector<double> ta, ts, tf, tg, tk;
-        MatchupModel m;
-        Profiles Pb, Pw;
-        Matrix Sb, Sw;
+        std::vector<double> ta, ts, tf, tt, tg, tk;
         std::vector<std::vector<Neighbour>> nn_b, nn_w;
         for (int r = 0; r < std::max(1, opt.repeats); ++r) {
             ta.push_back(time_ms([&] { aggregate(d, lens, opt.min_balls, opt.min_opp_balls, m); }));
             ts.push_back(time_ms([&] { smooth(m); }));
             tf.push_back(time_ms([&] {
-                Pb = build_profiles(m, Role::Batter, opt.min_balls, opt.min_opp_balls);
-                Pw = build_profiles(m, Role::Bowler, opt.min_balls, opt.min_opp_balls);
+                build_profiles(m, Role::Batter, opt.min_balls, opt.min_opp_balls, Pb);
+                build_profiles(m, Role::Bowler, opt.min_balls, opt.min_opp_balls, Pw);
             }));
-            Sb = Matrix(Pb.rows.size(), Pb.rows.size());
-            Sw = Matrix(Pw.rows.size(), Pw.rows.size());
+            tt.push_back(l3.needs_xt ? time_ms([&] {
+                build_transpose(Pb);
+                build_transpose(Pw);
+            }) : 0.0);
+            Sb.resize(Pb.rows.size(), Pb.rows.size());
+            Sw.resize(Pw.rows.size(), Pw.rows.size());
             tg.push_back(time_ms([&] {
                 l3.fn(Pb.X, Pb.Xt, Sb, opt.tiles);
                 l3.fn(Pw.X, Pw.Xt, Sw, opt.tiles);
@@ -983,14 +1038,15 @@ int run_sweep(const Dataset& d, const Options& opt) {
         const double gflop =
             2.0 * (static_cast<double>(Pb.rows.size()) * Pb.rows.size() * Pb.K +
                    static_cast<double>(Pw.rows.size()) * Pw.rows.size() * Pw.K) / 1e9;
-        const double total = median(ta) + median(ts) + median(tf) + median(tg) + median(tk);
+        const double total = median(ta) + median(ts) + median(tf) + median(tt) + median(tg) + median(tk);
         std::cout << std::left << std::setw(18) << lens.name << std::right << std::setw(12)
                   << (std::to_string(Pb.rows.size()) + "x" + std::to_string(Pb.K)) << std::setw(12)
                   << (std::to_string(Pw.rows.size()) + "x" + std::to_string(Pw.K)) << std::setw(9) << fmt(gflop, 2)
                   << std::setw(12) << fmt(median(tg), 2) << std::setw(13) << fmt(total, 2) << "\n";
         csv << lens.name << ',' << csv_quote(lens.describe(d)) << ',' << Pb.rows.size() << ',' << Pb.K
             << ',' << Pw.rows.size() << ',' << Pw.K << ',' << fmt(gflop, 4) << ',' << fmt(median(ta), 3) << ','
-            << fmt(median(ts), 3) << ',' << fmt(median(tf), 3) << ',' << fmt(median(tg), 3) << ','
+            << fmt(median(ts), 3) << ',' << fmt(median(tf), 3) << ',' << fmt(median(tt), 3) << ','
+            << fmt(median(tg), 3) << ','
             << fmt(median(tk), 3) << ',' << fmt(total, 3) << ',' << (l3.multithreaded ? gemm::max_threads() : 1)
             << ',' << l3.name << ',' << csv_quote(device_label(l3)) << '\n';
         write_lookalikes(la, lens, Pb, m, d.batters, nn_b);
@@ -1019,11 +1075,12 @@ void print_usage(const char* prog) {
         << "  --min-opp-balls N     minimum lens balls for an opponent to be a feature column (default 30)\n"
         << "  --topk K              look-alikes per player (default 5)\n"
         << "  --repeats N           timed repetitions (default 3); --naive-repeats N for Level 0 (default 1)\n"
-        << "  --warmup N            untimed warm-up runs for levels 1-4 (default 1; L4 always >= 1)\n"
-        << "  --only L              run only GEMM level L (0-3, or 4 with CUDA), e.g. under perf stat\n"
+        << "  --warmup N            untimed warm-up runs for levels 1-5 (default 1; GPU levels always >= 1)\n"
+        << "  --only L              run only GEMM level L (0-3, or 4-5 with CUDA), e.g. under perf stat\n"
         << "  --no-verify           skip the Level 0 comparison\n"
+        << "  --pinned              CUDA builds: allocate host matrices in pinned (page-locked) memory\n"
         << "  --tile-i/--tile-k/--tile-j N   Level 2/3 tile sizes (default 32/32/256)\n"
-        << "Level 3 threads follow OMP_NUM_THREADS. Level 4 is present when built with `make cuda`"
+        << "Level 3 threads follow OMP_NUM_THREADS. Levels 4-5 are present when built with `make cuda`"
         << (gemm::kHaveCuda ? " (this binary: yes).\n" : " (this binary: no).\n");
 }
 
@@ -1066,6 +1123,10 @@ Options parse_args(int argc, char** argv) {
         else if (a == "--only") o.only_level = std::stoi(need(i));
         else if (a == "--sweep-level") o.sweep_level = std::stoi(need(i));
         else if (a == "--no-verify") o.verify = false;
+        else if (a == "--pinned") {
+            if (!gemm::kHaveCuda) throw std::invalid_argument("--pinned needs a CUDA build (make cuda)");
+            gemm::use_pinned_host() = true;
+        }
         else if (a == "--tile-i") o.tiles.bi = positive(need(i), "--tile-i");
         else if (a == "--tile-k") o.tiles.bk = positive(need(i), "--tile-k");
         else if (a == "--tile-j") o.tiles.bj = positive(need(i), "--tile-j");

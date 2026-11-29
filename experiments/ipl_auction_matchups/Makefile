@@ -133,7 +133,7 @@ run-cuda: $(CUDA_TARGET) $(DATA)
 	$(RUN_ENV) ./$(CUDA_TARGET) $(if $(LENS),--lens $(LENS),) --out $(OUT_DIR) --repeats $(REPEATS) $(POOL_ARG)
 
 sweep-cuda: $(CUDA_TARGET) $(DATA)
-	$(RUN_ENV) ./$(CUDA_TARGET) --sweep --sweep-level 4 --out $(OUT_DIR) --repeats $(REPEATS) $(POOL_ARG)
+	$(RUN_ENV) ./$(CUDA_TARGET) --sweep --sweep-level 5 --out $(OUT_DIR) --repeats $(REPEATS) $(POOL_ARG)
 
 profile: $(TARGET) $(DATA)
 	./scripts/profile_perf.sh
