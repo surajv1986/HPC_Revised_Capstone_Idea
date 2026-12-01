@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-28T13:48:45.107684+00:00",
+  "binary": "/content/hpc_working/hpc-source-20261128T134829Z-e715a3eb/build-tpu-cpu/cpu_locality_bench",
+  "binary_sha256": "6cc667425f1cc8ece342cd525cb7695750d42e890d97af936eb8fd333a1e029e",
+  "source": {
+    "commit": null,
+    "working_tree_dirty": null,
+    "files": {
+      "CMakeLists.txt": "139deb11e18e51022ee71f7b24c9ca8af4634b970fa57e883e2535790964ab09",
+      "include/cpu_locality.hpp": "176c058ea3dc95e09c203d326b9b28229847745426f7c3dfb9a82d8c3fce62d1",
+      "include/matmul.hpp": "a67f2d641bc046a0964aba9eef7f57f63bb75c4b9b0305b8153210b44f2541d1",
+      "scripts/run_cpu_locality.py": "ce1892ddf15d146f0efb6755163412effff36e8cbc61f5c62e922c52d36905b3",
+      "src/cpu_locality.cpp": "a1186a3a14216e6788d5e550be8aa2ee7460a25903916a0a13cf629632f11ad2",
+      "src/cpu_locality_main.cpp": "7aa5b15bff343e40c517d9f32cf2f6d75fd6c72b2e4575b8e8cdf42efbf3d0fb",
+      "src/matmul.cpp": "a3fee66d47e28e1de39c9e92dde62a1edb05685b3f680295e8e2addccf48a0e5",
+      "tests/test_cpu_locality.cpp": "dd7d05ce323a81bd7bfac4a479ccfa3c5b4d2a1dfb7305e9e34663ec469feb53",
+      "tests/test_cpu_locality_cli.cpp": "5c0e9af098059bcc86c8d2f97116e1e32f9fd864be0b154f5c69b6799cbdfadb",
+      "tests/test_cpu_locality_runner.py": "cfd3cbe936c067c4a30092cd15f647552e5fcab76e65c0fb9039e3f29cda9312"
+    },
+    "identity_note": "Recorded file hashes identify this standalone study even while documentation work is uncommitted."
+  },
+  "completed_configurations": 140,
+  "config": {
+    "sizes": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "blocks": [
+      32,
+      64,
+      128
+    ],
+    "threads": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24
+    ],
+    "repeats": 3,
+    "warmup": 1,
+    "seed": 42,
+    "sweeps": 1,
+    "order": "forward first, reversed configuration order second; no simultaneous measurement jobs",
+    "affinity": {
+      "requested_logical_processors": null,
+      "policy": "OS scheduling; affinity unchanged"
+    },
+    "precision": "FP32 input/output; FP64 validation; no fast-math or reassociation requested"
+  },
+  "finished_utc": "2026-11-28T14:07:52.850462+00:00",
+  "measured_trial_count": 420,
+  "worker_record_count": 3360,
+  "independent_checks": 140
+}
