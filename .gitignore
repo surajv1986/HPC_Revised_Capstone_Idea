@@ -11,3 +11,4 @@ results/
 artifacts/hpc_source.zip*
 
 .DS_Store
+Claude outputs/
