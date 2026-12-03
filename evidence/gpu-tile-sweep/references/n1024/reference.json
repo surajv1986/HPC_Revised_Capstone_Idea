@@ -1,0 +1,17 @@
+{
+  "shape": [
+    1024,
+    1024
+  ],
+  "dtype": "float64",
+  "byte_order": "little",
+  "order": "C",
+  "input_hash": "fnv1a64:007a81dca163f414",
+  "seed": 42,
+  "input": "random",
+  "reference": "NumPy FP64 matmul",
+  "numpy_version": "1.26.4",
+  "reference_sha256": "6a8122221defc2bb6c56c6e68bc77062b879b6320e07473f227412193674d067",
+  "A_sha256": "839f49cf22a078f1364935693521228b3d2e414946128961b10a233f2f90226a",
+  "B_sha256": "4b428a3ece9ac3ca89c851d3e25ff6d793395063303fa13e396de3dfb0c2de98"
+}

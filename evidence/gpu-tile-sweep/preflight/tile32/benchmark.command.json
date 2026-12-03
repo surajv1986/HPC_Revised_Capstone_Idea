@@ -1,0 +1,19 @@
+[
+  "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench",
+  "--variant",
+  "cuda-tiled",
+  "--tile",
+  "32",
+  "--n",
+  "33",
+  "--seed",
+  "42",
+  "--warmup",
+  "1",
+  "--repeats",
+  "1",
+  "--reference",
+  "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/results/references/preflight-n33/reference.f64",
+  "--output-dir",
+  "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/results/preflight/tile32"
+]

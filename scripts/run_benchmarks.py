@@ -48,6 +48,8 @@ def load_config(path: Path) -> dict:
 
 
 def execute(args: argparse.Namespace) -> Path:
+    if args.include_multi_gpu and not args.include_cuda:
+        raise ValueError("--include-multi-gpu requires --include-cuda")
     binary = find_binary(args.binary)
     config_path = Path(args.config).resolve()
     config = load_config(config_path)
@@ -65,7 +67,9 @@ def execute(args: argparse.Namespace) -> Path:
     metadata.update({"schema_version": 1, "started_utc": utc_now(), "status": "running",
                      "binary": str(binary), "source_config": str(config_path),
                      "cuda_requested": args.include_cuda,
-                     "excluded_variants": [] if args.include_cuda else ["cuda-basic", "cuda-tiled"],
+                     "multi_gpu_requested": args.include_multi_gpu,
+                     "excluded_variants": ([] if args.include_cuda else ["cuda-basic", "cuda-tiled"])
+                     + ([] if args.include_multi_gpu else ["cuda-multi"]),
                      "requested_threads": config["threads"], "allowed_threads": threads,
                      "dropped_threads": [p for p in config["threads"] if p not in threads],
                      "thread_cap": limit, "completed_configurations": 0,
@@ -91,6 +95,8 @@ def execute(args: argparse.Namespace) -> Path:
             variants = [("serial", 1)] + [("omp", p) for p in threads]
             if args.include_cuda:
                 variants.extend((("cuda-basic", 1), ("cuda-tiled", 1)))
+            if getattr(args, "include_multi_gpu", False):
+                variants.append(("cuda-multi", 1))
             for variant, p in variants:
                 run_dir = output / "runs" / f"n{n}-{variant}-p{p}"
                 print(f"  {variant}, N={n}, requested threads={p}", flush=True)
@@ -137,6 +143,7 @@ def main() -> int:
     parser.add_argument("--binary", help="Built matmul_bench executable; auto-detects build/ if omitted")
     parser.add_argument("--output-dir", help="New directory; existing paths are rejected to preserve evidence")
     parser.add_argument("--include-cuda", action="store_true", help="Explicitly run both real CUDA variants")
+    parser.add_argument("--include-multi-gpu", action="store_true", help="Include 2-GPU collaborative tiled variant")
     parser.add_argument("--max-threads", type=int, help="Optional cap below the detected process CPU allowance")
     args = parser.parse_args()
     try:

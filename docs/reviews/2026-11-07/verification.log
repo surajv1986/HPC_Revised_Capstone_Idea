@@ -1,0 +1,363 @@
+Review verification records, 7 November 2026
+Host paths normalized to <REPO> and <BUNDLED_RUNTIME>. These are review checks, not final capstone measurements.
+
+===== main-ctest =====
+Observed result: passed: 9/9 CTests
+{
+  "argv": [
+    "<REPO>\\.tools\\python\\cmake\\data\\bin\\ctest.exe",
+    "--test-dir",
+    "<REPO>\\build-review-20261107-code",
+    "-C",
+    "Release",
+    "--output-on-failure"
+  ],
+  "cwd": "<REPO>",
+  "exit_code": 0,
+  "PYTHONPATH": "<REPO>\\.tools\\python"
+}
+
+stdout.txt:
+Test project <REPO>/build-review-20261107-code
+    Start 1: cpu_correctness
+1/9 Test #1: cpu_correctness .........................   Passed    0.09 sec
+    Start 2: cli_manual_serial
+2/9 Test #2: cli_manual_serial .......................   Passed    0.04 sec
+    Start 3: cli_manual_openmp
+3/9 Test #3: cli_manual_openmp .......................   Passed    0.03 sec
+    Start 4: cli_reject_invalid_size
+4/9 Test #4: cli_reject_invalid_size .................   Passed    0.03 sec
+    Start 5: cli_reject_profile_cpu
+5/9 Test #5: cli_reject_profile_cpu ..................   Passed    0.03 sec
+    Start 6: cli_reject_profile_prepare
+6/9 Test #6: cli_reject_profile_prepare ..............   Passed    0.04 sec
+    Start 7: cli_reject_profile_scope_without_mode
+7/9 Test #7: cli_reject_profile_scope_without_mode ...   Passed    0.03 sec
+    Start 8: cli_reject_invalid_profile_scope
+8/9 Test #8: cli_reject_invalid_profile_scope ........   Passed    0.04 sec
+    Start 9: cli_reject_profile_without_cuda
+9/9 Test #9: cli_reject_profile_without_cuda .........   Passed    0.03 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.37 sec
+
+
+stderr.txt:
+
+
+===== main-python-tests =====
+Observed result: passed: 20/20 tests
+{
+  "argv": [
+    "<BUNDLED_RUNTIME>\\python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "<REPO>",
+  "exit_code": 0,
+  "PYTHONPATH": "<REPO>\\.tools\\python"
+}
+
+stdout.txt:
+
+
+stderr.txt:
+test_architecture_is_detected_not_fixed (test_kaggle.KaggleTests.test_architecture_is_detected_not_fixed) ... ok
+test_cuda13_rejects_p100_but_cuda12_accepts_it (test_kaggle.KaggleTests.test_cuda13_rejects_p100_but_cuda12_accepts_it) ... ok
+test_exact_argv_and_exit_status_are_preserved (test_kaggle.KaggleTests.test_exact_argv_and_exit_status_are_preserved) ... ok
+test_failed_export_is_capture_only (test_kaggle.KaggleTests.test_failed_export_is_capture_only) ... ok
+test_gpu_visibility_selects_actual_device (test_kaggle.KaggleTests.test_gpu_visibility_selects_actual_device) ... ok
+test_ncu_requires_numeric_metrics_for_selected_kernel (test_kaggle.KaggleTests.test_ncu_requires_numeric_metrics_for_selected_kernel) ... ok
+test_nsys_requires_actual_kernel_and_copy_events (test_kaggle.KaggleTests.test_nsys_requires_actual_kernel_and_copy_events) ... ok
+test_permission_errors_never_become_success (test_kaggle.KaggleTests.test_permission_errors_never_become_success) ... ok
+test_profile_argv_scopes_and_one_launch (test_kaggle.KaggleTests.test_profile_argv_scopes_and_one_launch) ... ok
+test_profile_capture_rejects_benchmark_rows (test_kaggle.KaggleTests.test_profile_capture_rejects_benchmark_rows) ... ok
+test_report_artifact_accepts_both_ncu_extensions (test_kaggle.KaggleTests.test_report_artifact_accepts_both_ncu_extensions) ... ok
+test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect (test_kaggle.KaggleTests.test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect) ... ok
+test_source_package_excludes_build_results_and_credentials (test_kaggle.KaggleTests.test_source_package_excludes_build_results_and_credentials) ... ok
+test_changed_observed_threads_are_rejected (test_tools.EvidenceTests.test_changed_observed_threads_are_rejected) ... ok
+test_duplicate_trials_are_rejected (test_tools.EvidenceTests.test_duplicate_trials_are_rejected) ... ok
+test_failed_and_nonfinite_trials_are_rejected (test_tools.EvidenceTests.test_failed_and_nonfinite_trials_are_rejected) ... ok
+test_frozen_core_has_28_max_configurations (test_tools.EvidenceTests.test_frozen_core_has_28_max_configurations) ... ok
+test_gpu_scopes_use_different_baselines (test_tools.EvidenceTests.test_gpu_scopes_use_different_baselines) ... ok
+test_input_hash_mismatch_has_no_speedup (test_tools.EvidenceTests.test_input_hash_mismatch_has_no_speedup) ... ok
+test_median_iqr_and_observed_thread_efficiency (test_tools.EvidenceTests.test_median_iqr_and_observed_thread_efficiency) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.076s
+
+OK
+
+
+===== usecase-python-tests =====
+Observed result: passed: 32/32 tests
+{
+  "argv": [
+    "<BUNDLED_RUNTIME>\\python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "<REPO>\\build-review-20261107-code\\snapshot-usecases",
+  "exit_code": 0,
+  "PYTHONPATH": "<REPO>\\.tools\\python"
+}
+
+stdout.txt:
+
+
+stderr.txt:
+test_architecture_is_detected_not_fixed (test_kaggle.KaggleTests.test_architecture_is_detected_not_fixed) ... ok
+test_cuda13_rejects_p100_but_cuda12_accepts_it (test_kaggle.KaggleTests.test_cuda13_rejects_p100_but_cuda12_accepts_it) ... ok
+test_exact_argv_and_exit_status_are_preserved (test_kaggle.KaggleTests.test_exact_argv_and_exit_status_are_preserved) ... ok
+test_failed_export_is_capture_only (test_kaggle.KaggleTests.test_failed_export_is_capture_only) ... ok
+test_gpu_visibility_selects_actual_device (test_kaggle.KaggleTests.test_gpu_visibility_selects_actual_device) ... ok
+test_ncu_requires_numeric_metrics_for_selected_kernel (test_kaggle.KaggleTests.test_ncu_requires_numeric_metrics_for_selected_kernel) ... ok
+test_nsys_requires_actual_kernel_and_copy_events (test_kaggle.KaggleTests.test_nsys_requires_actual_kernel_and_copy_events) ... ok
+test_permission_errors_never_become_success (test_kaggle.KaggleTests.test_permission_errors_never_become_success) ... ok
+test_profile_argv_scopes_and_one_launch (test_kaggle.KaggleTests.test_profile_argv_scopes_and_one_launch) ... ok
+test_profile_capture_rejects_benchmark_rows (test_kaggle.KaggleTests.test_profile_capture_rejects_benchmark_rows) ... ok
+test_report_artifact_accepts_both_ncu_extensions (test_kaggle.KaggleTests.test_report_artifact_accepts_both_ncu_extensions) ... ok
+test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect (test_kaggle.KaggleTests.test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect) ... ok
+test_source_package_excludes_build_results_and_credentials (test_kaggle.KaggleTests.test_source_package_excludes_build_results_and_credentials) ... ok
+test_changed_observed_threads_are_rejected (test_tools.EvidenceTests.test_changed_observed_threads_are_rejected) ... ok
+test_duplicate_trials_are_rejected (test_tools.EvidenceTests.test_duplicate_trials_are_rejected) ... ok
+test_failed_and_nonfinite_trials_are_rejected (test_tools.EvidenceTests.test_failed_and_nonfinite_trials_are_rejected) ... ok
+test_frozen_core_has_28_max_configurations (test_tools.EvidenceTests.test_frozen_core_has_28_max_configurations) ... ok
+test_gpu_scopes_use_different_baselines (test_tools.EvidenceTests.test_gpu_scopes_use_different_baselines) ... ok
+test_input_hash_mismatch_has_no_speedup (test_tools.EvidenceTests.test_input_hash_mismatch_has_no_speedup) ... ok
+test_median_iqr_and_observed_thread_efficiency (test_tools.EvidenceTests.test_median_iqr_and_observed_thread_efficiency) ... ok
+test_actions_split_moves_failures_and_non_penalty_shots (test_usecase_football.FootballTests.test_actions_split_moves_failures_and_non_penalty_shots) ... ok
+test_doubling_equals_the_explicit_series (test_usecase_football.FootballTests.test_doubling_equals_the_explicit_series) ... ok
+test_grids_match_the_abstract_sizes (test_usecase_football.FootballTests.test_grids_match_the_abstract_sizes) ... ok
+test_transition_rows_are_probabilities (test_usecase_football.FootballTests.test_transition_rows_are_probabilities) ... ok
+test_xt_added_ranks_players (test_usecase_football.FootballTests.test_xt_added_ranks_players) ... ok
+test_zones_cover_the_pitch_including_edges (test_usecase_football.FootballTests.test_zones_cover_the_pitch_including_edges) ... ok
+test_centring_ignores_unrated_entries (test_usecase_movielens.UseCaseTests.test_centring_ignores_unrated_entries) ... ok
+test_item_vectors_are_unit_length_or_zero (test_usecase_movielens.UseCaseTests.test_item_vectors_are_unit_length_or_zero) ... ok
+test_overlap_and_precision (test_usecase_movielens.UseCaseTests.test_overlap_and_precision) ... ok
+test_padding_keeps_the_real_block (test_usecase_movielens.UseCaseTests.test_padding_keeps_the_real_block) ... ok
+test_subset_picks_most_rated (test_usecase_movielens.UseCaseTests.test_subset_picks_most_rated) ... ok
+test_top_k_excludes_seen_and_breaks_ties_by_index (test_usecase_movielens.UseCaseTests.test_top_k_excludes_seen_and_breaks_ties_by_index) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.596s
+
+OK
+
+
+===== usecase-package =====
+Observed result: package generated; acceptance depends on extracted suite
+{
+  "argv": [
+    "<BUNDLED_RUNTIME>\\python\\python.exe",
+    "<REPO>\\build-review-20261107-code\\snapshot-usecases\\scripts\\package_source.py",
+    "--source-root",
+    "<REPO>\\build-review-20261107-code\\snapshot-usecases",
+    "--output",
+    "<REPO>\\build-review-20261107-code\\usecase-package.zip"
+  ],
+  "cwd": "<REPO>\\build-review-20261107-code\\snapshot-usecases",
+  "exit_code": 0,
+  "PYTHONPATH": "<REPO>\\.tools\\python"
+}
+
+stdout.txt:
+{
+  "archive": "C:\\IITB_PGDiploma\\IITB_Sem3\\High_Performance_Computing\\HPC_Revised_Capstone_Idea\\build-review-20261107-code\\usecase-package.zip",
+  "sha256": "ea6cf03581c5ff3c7fe9c6944bfbc984b3524c54128ca38da12e848166384ba6",
+  "file_count": 35,
+  "size_bytes": 88409
+}
+
+
+stderr.txt:
+
+
+===== packaged-usecase-python-tests =====
+Observed result: expected defect reproduction: two missing-module import errors
+{
+  "argv": [
+    "<BUNDLED_RUNTIME>\\python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "<REPO>\\build-review-20261107-code\\snapshot-usecase-package",
+  "exit_code": 1,
+  "PYTHONPATH": "<REPO>\\.tools\\python"
+}
+
+stdout.txt:
+
+
+stderr.txt:
+test_architecture_is_detected_not_fixed (test_kaggle.KaggleTests.test_architecture_is_detected_not_fixed) ... ok
+test_cuda13_rejects_p100_but_cuda12_accepts_it (test_kaggle.KaggleTests.test_cuda13_rejects_p100_but_cuda12_accepts_it) ... ok
+test_exact_argv_and_exit_status_are_preserved (test_kaggle.KaggleTests.test_exact_argv_and_exit_status_are_preserved) ... ok
+test_failed_export_is_capture_only (test_kaggle.KaggleTests.test_failed_export_is_capture_only) ... ok
+test_gpu_visibility_selects_actual_device (test_kaggle.KaggleTests.test_gpu_visibility_selects_actual_device) ... ok
+test_ncu_requires_numeric_metrics_for_selected_kernel (test_kaggle.KaggleTests.test_ncu_requires_numeric_metrics_for_selected_kernel) ... ok
+test_nsys_requires_actual_kernel_and_copy_events (test_kaggle.KaggleTests.test_nsys_requires_actual_kernel_and_copy_events) ... ok
+test_permission_errors_never_become_success (test_kaggle.KaggleTests.test_permission_errors_never_become_success) ... ok
+test_profile_argv_scopes_and_one_launch (test_kaggle.KaggleTests.test_profile_argv_scopes_and_one_launch) ... ok
+test_profile_capture_rejects_benchmark_rows (test_kaggle.KaggleTests.test_profile_capture_rejects_benchmark_rows) ... ok
+test_report_artifact_accepts_both_ncu_extensions (test_kaggle.KaggleTests.test_report_artifact_accepts_both_ncu_extensions) ... ok
+test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect (test_kaggle.KaggleTests.test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect) ... ok
+test_source_package_excludes_build_results_and_credentials (test_kaggle.KaggleTests.test_source_package_excludes_build_results_and_credentials) ... ok
+test_changed_observed_threads_are_rejected (test_tools.EvidenceTests.test_changed_observed_threads_are_rejected) ... ok
+test_duplicate_trials_are_rejected (test_tools.EvidenceTests.test_duplicate_trials_are_rejected) ... ok
+test_failed_and_nonfinite_trials_are_rejected (test_tools.EvidenceTests.test_failed_and_nonfinite_trials_are_rejected) ... ok
+test_frozen_core_has_28_max_configurations (test_tools.EvidenceTests.test_frozen_core_has_28_max_configurations) ... ok
+test_gpu_scopes_use_different_baselines (test_tools.EvidenceTests.test_gpu_scopes_use_different_baselines) ... ok
+test_input_hash_mismatch_has_no_speedup (test_tools.EvidenceTests.test_input_hash_mismatch_has_no_speedup) ... ok
+test_median_iqr_and_observed_thread_efficiency (test_tools.EvidenceTests.test_median_iqr_and_observed_thread_efficiency) ... ok
+test_usecase_football (unittest.loader._FailedTest.test_usecase_football) ... ERROR
+test_usecase_movielens (unittest.loader._FailedTest.test_usecase_movielens) ... ERROR
+
+======================================================================
+ERROR: test_usecase_football (unittest.loader._FailedTest.test_usecase_football)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_usecase_football
+Traceback (most recent call last):
+  File "<BUNDLED_RUNTIME>\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BUNDLED_RUNTIME>\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<REPO>\build-review-20261107-code\snapshot-usecase-package\tests\test_usecase_football.py", line 11, in <module>
+    from football_xt import GRIDS, actions, transition_model, xt_added, xt_series, zone_of
+ModuleNotFoundError: No module named 'football_xt'
+
+
+======================================================================
+ERROR: test_usecase_movielens (unittest.loader._FailedTest.test_usecase_movielens)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_usecase_movielens
+Traceback (most recent call last):
+  File "<BUNDLED_RUNTIME>\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<BUNDLED_RUNTIME>\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<REPO>\build-review-20261107-code\snapshot-usecase-package\tests\test_usecase_movielens.py", line 11, in <module>
+    from movielens_similarity import (centre_users, item_vectors, overlap, pad, precision_at_k, rating_matrix,
+ModuleNotFoundError: No module named 'movielens_similarity'
+
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.078s
+
+FAILED (errors=2)
+
+
+===== abstract-python-tests =====
+Observed result: passed: 27/27 tests
+{
+  "argv": [
+    "<BUNDLED_RUNTIME>\\python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "<REPO>\\build-review-20261107-code\\snapshot-abstract",
+  "exit_code": 0,
+  "PYTHONPATH": "<REPO>\\.tools\\python"
+}
+
+stdout.txt:
+
+
+stderr.txt:
+test_copies_small_files_and_lists_exclusions (test_archive.ArchiveTests.test_copies_small_files_and_lists_exclusions) ... ok
+test_rejects_incomplete_runs_existing_labels_and_bad_labels (test_archive.ArchiveTests.test_rejects_incomplete_runs_existing_labels_and_bad_labels) ... ok
+test_architecture_is_detected_not_fixed (test_kaggle.KaggleTests.test_architecture_is_detected_not_fixed) ... ok
+test_cuda13_rejects_p100_but_cuda12_accepts_it (test_kaggle.KaggleTests.test_cuda13_rejects_p100_but_cuda12_accepts_it) ... ok
+test_exact_argv_and_exit_status_are_preserved (test_kaggle.KaggleTests.test_exact_argv_and_exit_status_are_preserved) ... ok
+test_failed_export_is_capture_only (test_kaggle.KaggleTests.test_failed_export_is_capture_only) ... ok
+test_gpu_visibility_selects_actual_device (test_kaggle.KaggleTests.test_gpu_visibility_selects_actual_device) ... ok
+test_ncu_requires_numeric_metrics_for_selected_kernel (test_kaggle.KaggleTests.test_ncu_requires_numeric_metrics_for_selected_kernel) ... ok
+test_nsys_requires_actual_kernel_and_copy_events (test_kaggle.KaggleTests.test_nsys_requires_actual_kernel_and_copy_events) ... ok
+test_permission_errors_never_become_success (test_kaggle.KaggleTests.test_permission_errors_never_become_success) ... ok
+test_profile_argv_scopes_and_one_launch (test_kaggle.KaggleTests.test_profile_argv_scopes_and_one_launch) ... ok
+test_profile_capture_rejects_benchmark_rows (test_kaggle.KaggleTests.test_profile_capture_rejects_benchmark_rows) ... ok
+test_report_artifact_accepts_both_ncu_extensions (test_kaggle.KaggleTests.test_report_artifact_accepts_both_ncu_extensions) ... ok
+test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect (test_kaggle.KaggleTests.test_sanitizer_environment_failure_is_incomplete_not_a_kernel_defect) ... ok
+test_source_package_excludes_build_results_and_credentials (test_kaggle.KaggleTests.test_source_package_excludes_build_results_and_credentials) ... ok
+test_analyse_skips_transfer_scope_and_attaches_measurements (test_roofline.RooflineTests.test_analyse_skips_transfer_scope_and_attaches_measurements) ... ok
+test_analytic_models (test_roofline.RooflineTests.test_analytic_models) ... ok
+test_load_measured_reads_profile_summary (test_roofline.RooflineTests.test_load_measured_reads_profile_summary) ... ok
+test_parse_ncu_details_with_units (test_roofline.RooflineTests.test_parse_ncu_details_with_units) ... ok
+test_roof_requires_both_peaks (test_roofline.RooflineTests.test_roof_requires_both_peaks) ... ok
+test_changed_observed_threads_are_rejected (test_tools.EvidenceTests.test_changed_observed_threads_are_rejected) ... ok
+test_duplicate_trials_are_rejected (test_tools.EvidenceTests.test_duplicate_trials_are_rejected) ... ok
+test_failed_and_nonfinite_trials_are_rejected (test_tools.EvidenceTests.test_failed_and_nonfinite_trials_are_rejected) ... ok
+test_frozen_core_has_28_max_configurations (test_tools.EvidenceTests.test_frozen_core_has_28_max_configurations) ... ok
+test_gpu_scopes_use_different_baselines (test_tools.EvidenceTests.test_gpu_scopes_use_different_baselines) ... ok
+test_input_hash_mismatch_has_no_speedup (test_tools.EvidenceTests.test_input_hash_mismatch_has_no_speedup) ... ok
+test_median_iqr_and_observed_thread_efficiency (test_tools.EvidenceTests.test_median_iqr_and_observed_thread_efficiency) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.123s
+
+OK
+
+
+===== roofline-missing-write-counter-repro =====
+Observed result: expected defect reproduction: missing write metric accepted as measured traffic
+{
+  "argv": [
+    "<BUNDLED_RUNTIME>\\python\\python.exe",
+    "-c",
+    "import json, sys\nsys.path.insert(0, 'scripts')\nfrom roofline import analyse\nrow={'variant':'cuda-tiled','n':'1024','threads_actual':'','tile':'16','timing_scope':'gpu_kernel','median_ms':'2'}\nprint(json.dumps(analyse([row],1024,{'cuda-tiled':{'dram__bytes_read.sum':100}},None,None),indent=2))\n"
+  ],
+  "cwd": "<REPO>\\build-review-20261107-code\\snapshot-abstract",
+  "exit_code": 0,
+  "PYTHONPATH": "<REPO>\\.tools\\python"
+}
+
+stdout.txt:
+[
+  {
+    "variant": "cuda-tiled",
+    "n": 1024,
+    "threads_actual": "",
+    "tile": "16",
+    "timing_scope": "gpu_kernel",
+    "median_ms": 2.0,
+    "achieved_gflops": 1073.741824,
+    "ai_compulsory": 170.66666666666666,
+    "ai_model": 3.9689922480620154,
+    "ai_model_name": "tiled_T16",
+    "measured_dram_bytes": 100.0,
+    "ai_measured_dram": 21474836.48,
+    "measured_l2_bytes": "",
+    "ai_measured_l2": "",
+    "bound_at_model_ai_gflops": ""
+  }
+]
+
+
+stderr.txt:

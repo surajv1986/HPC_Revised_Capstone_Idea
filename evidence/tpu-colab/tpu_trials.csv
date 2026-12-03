@@ -1,0 +1,101 @@
+n,variant,cores,timing_scope,trial,elapsed_ms,input_tag
+256,tpu-single-resident-fp32,1,device resident compute,1,0.2180799999678129,numpy-seed42
+256,tpu-single-resident-fp32,1,device resident compute,2,0.1934100000653416,numpy-seed42
+256,tpu-single-resident-fp32,1,device resident compute,3,0.19237000014982186,numpy-seed42
+256,tpu-single-resident-fp32,1,device resident compute,4,0.18597999996927683,numpy-seed42
+256,tpu-single-resident-fp32,1,device resident compute,5,0.18109999996340775,numpy-seed42
+256,tpu-single-resident-mxu,1,device resident compute,1,0.2127100001416693,numpy-seed42
+256,tpu-single-resident-mxu,1,device resident compute,2,0.21007999998801097,numpy-seed42
+256,tpu-single-resident-mxu,1,device resident compute,3,0.1916999999593827,numpy-seed42
+256,tpu-single-resident-mxu,1,device resident compute,4,0.1909299999169889,numpy-seed42
+256,tpu-single-resident-mxu,1,device resident compute,5,0.20132999998168088,numpy-seed42
+256,tpu-single-resident-bf16,1,device resident compute,1,0.23917099997561309,numpy-seed42
+256,tpu-single-resident-bf16,1,device resident compute,2,0.23719000000710366,numpy-seed42
+256,tpu-single-resident-bf16,1,device resident compute,3,0.22144000013213372,numpy-seed42
+256,tpu-single-resident-bf16,1,device resident compute,4,0.22321000005831593,numpy-seed42
+256,tpu-single-resident-bf16,1,device resident compute,5,0.20897000013064826,numpy-seed42
+256,tpu-single-e2e-offload,1,H2D + compute + D2H,1,0.7034699999621807,numpy-seed42
+256,tpu-single-e2e-offload,1,H2D + compute + D2H,2,0.6982200000038574,numpy-seed42
+256,tpu-single-e2e-offload,1,H2D + compute + D2H,3,0.8857800000896532,numpy-seed42
+256,tpu-single-e2e-offload,1,H2D + compute + D2H,4,0.7531500000368396,numpy-seed42
+256,tpu-single-e2e-offload,1,H2D + compute + D2H,5,89.64514000012969,numpy-seed42
+512,tpu-single-resident-fp32,1,device resident compute,1,0.21319999996194383,numpy-seed42
+512,tpu-single-resident-fp32,1,device resident compute,2,0.1879290000488254,numpy-seed42
+512,tpu-single-resident-fp32,1,device resident compute,3,0.17075100004149135,numpy-seed42
+512,tpu-single-resident-fp32,1,device resident compute,4,0.19101099996987614,numpy-seed42
+512,tpu-single-resident-fp32,1,device resident compute,5,0.1908599999751459,numpy-seed42
+512,tpu-single-resident-mxu,1,device resident compute,1,0.20987000016248203,numpy-seed42
+512,tpu-single-resident-mxu,1,device resident compute,2,0.20208000000820903,numpy-seed42
+512,tpu-single-resident-mxu,1,device resident compute,3,0.18767999995361606,numpy-seed42
+512,tpu-single-resident-mxu,1,device resident compute,4,0.17107999997278966,numpy-seed42
+512,tpu-single-resident-mxu,1,device resident compute,5,0.1696700001048157,numpy-seed42
+512,tpu-single-resident-bf16,1,device resident compute,1,0.2064600000721839,numpy-seed42
+512,tpu-single-resident-bf16,1,device resident compute,2,0.21285000002535526,numpy-seed42
+512,tpu-single-resident-bf16,1,device resident compute,3,0.20926000001963985,numpy-seed42
+512,tpu-single-resident-bf16,1,device resident compute,4,0.22586000000046624,numpy-seed42
+512,tpu-single-resident-bf16,1,device resident compute,5,0.21369099999901664,numpy-seed42
+512,tpu-single-e2e-offload,1,H2D + compute + D2H,1,1.0491299999557668,numpy-seed42
+512,tpu-single-e2e-offload,1,H2D + compute + D2H,2,3.5068700001374964,numpy-seed42
+512,tpu-single-e2e-offload,1,H2D + compute + D2H,3,1.039010000113194,numpy-seed42
+512,tpu-single-e2e-offload,1,H2D + compute + D2H,4,1.0165800001686875,numpy-seed42
+512,tpu-single-e2e-offload,1,H2D + compute + D2H,5,0.8748000000196043,numpy-seed42
+1024,tpu-single-resident-fp32,1,device resident compute,1,0.2517299999453826,numpy-seed42
+1024,tpu-single-resident-fp32,1,device resident compute,2,0.24987999995573773,numpy-seed42
+1024,tpu-single-resident-fp32,1,device resident compute,3,0.25207999988197116,numpy-seed42
+1024,tpu-single-resident-fp32,1,device resident compute,4,0.26828000000023167,numpy-seed42
+1024,tpu-single-resident-fp32,1,device resident compute,5,0.23538999994343612,numpy-seed42
+1024,tpu-single-resident-mxu,1,device resident compute,1,0.203429999828586,numpy-seed42
+1024,tpu-single-resident-mxu,1,device resident compute,2,0.19586999997045496,numpy-seed42
+1024,tpu-single-resident-mxu,1,device resident compute,3,0.19304000011288736,numpy-seed42
+1024,tpu-single-resident-mxu,1,device resident compute,4,0.19950999990214768,numpy-seed42
+1024,tpu-single-resident-mxu,1,device resident compute,5,0.18399000009594602,numpy-seed42
+1024,tpu-single-resident-bf16,1,device resident compute,1,0.19601999997576058,numpy-seed42
+1024,tpu-single-resident-bf16,1,device resident compute,2,0.19508000013956917,numpy-seed42
+1024,tpu-single-resident-bf16,1,device resident compute,3,0.1955500001713517,numpy-seed42
+1024,tpu-single-resident-bf16,1,device resident compute,4,0.19704999999703432,numpy-seed42
+1024,tpu-single-resident-bf16,1,device resident compute,5,0.18730000010691583,numpy-seed42
+1024,tpu-single-e2e-offload,1,H2D + compute + D2H,1,2.081749999888416,numpy-seed42
+1024,tpu-single-e2e-offload,1,H2D + compute + D2H,2,2.683910000087053,numpy-seed42
+1024,tpu-single-e2e-offload,1,H2D + compute + D2H,3,4.606019999982891,numpy-seed42
+1024,tpu-single-e2e-offload,1,H2D + compute + D2H,4,86.26780899999176,numpy-seed42
+1024,tpu-single-e2e-offload,1,H2D + compute + D2H,5,2.096681000011813,numpy-seed42
+2048,tpu-single-resident-fp32,1,device resident compute,1,0.8826099999623693,numpy-seed42
+2048,tpu-single-resident-fp32,1,device resident compute,2,0.8881100000053266,numpy-seed42
+2048,tpu-single-resident-fp32,1,device resident compute,3,0.8719300001303054,numpy-seed42
+2048,tpu-single-resident-fp32,1,device resident compute,4,0.8296700000300916,numpy-seed42
+2048,tpu-single-resident-fp32,1,device resident compute,5,0.820579999981419,numpy-seed42
+2048,tpu-single-resident-mxu,1,device resident compute,1,0.322820000064894,numpy-seed42
+2048,tpu-single-resident-mxu,1,device resident compute,2,0.31071100011104136,numpy-seed42
+2048,tpu-single-resident-mxu,1,device resident compute,3,0.31869999997979903,numpy-seed42
+2048,tpu-single-resident-mxu,1,device resident compute,4,0.30612000000473927,numpy-seed42
+2048,tpu-single-resident-mxu,1,device resident compute,5,0.31852899996920314,numpy-seed42
+2048,tpu-single-resident-bf16,1,device resident compute,1,0.3080300000419811,numpy-seed42
+2048,tpu-single-resident-bf16,1,device resident compute,2,0.2856400001292059,numpy-seed42
+2048,tpu-single-resident-bf16,1,device resident compute,3,0.2767799999219278,numpy-seed42
+2048,tpu-single-resident-bf16,1,device resident compute,4,0.253929999871616,numpy-seed42
+2048,tpu-single-resident-bf16,1,device resident compute,5,0.26757999989968084,numpy-seed42
+2048,tpu-single-e2e-offload,1,H2D + compute + D2H,1,7.469370999842795,numpy-seed42
+2048,tpu-single-e2e-offload,1,H2D + compute + D2H,2,8.903740000050675,numpy-seed42
+2048,tpu-single-e2e-offload,1,H2D + compute + D2H,3,7.525519999944663,numpy-seed42
+2048,tpu-single-e2e-offload,1,H2D + compute + D2H,4,7.243479999942792,numpy-seed42
+2048,tpu-single-e2e-offload,1,H2D + compute + D2H,5,7.635189999973591,numpy-seed42
+4096,tpu-single-resident-fp32,1,device resident compute,1,4.734059999918827,1a784b847b88
+4096,tpu-single-resident-fp32,1,device resident compute,2,4.743629999893528,1a784b847b88
+4096,tpu-single-resident-fp32,1,device resident compute,3,4.696480000120573,1a784b847b88
+4096,tpu-single-resident-fp32,1,device resident compute,4,4.742880000094374,1a784b847b88
+4096,tpu-single-resident-fp32,1,device resident compute,5,4.736030000003666,1a784b847b88
+4096,tpu-single-resident-mxu,1,device resident compute,1,1.0032099999079946,1a784b847b88
+4096,tpu-single-resident-mxu,1,device resident compute,2,1.0305499999958556,1a784b847b88
+4096,tpu-single-resident-mxu,1,device resident compute,3,0.986439999905997,1a784b847b88
+4096,tpu-single-resident-mxu,1,device resident compute,4,0.992770000038945,1a784b847b88
+4096,tpu-single-resident-mxu,1,device resident compute,5,0.9752099999786878,1a784b847b88
+4096,tpu-single-resident-bf16,1,device resident compute,1,0.9623099999771512,1a784b847b88
+4096,tpu-single-resident-bf16,1,device resident compute,2,0.9624499998608371,1a784b847b88
+4096,tpu-single-resident-bf16,1,device resident compute,3,0.9817300001486728,1a784b847b88
+4096,tpu-single-resident-bf16,1,device resident compute,4,0.9674299999460345,1a784b847b88
+4096,tpu-single-resident-bf16,1,device resident compute,5,0.9542000000237749,1a784b847b88
+4096,tpu-single-e2e-offload,1,H2D + compute + D2H,1,30.645360000107758,1a784b847b88
+4096,tpu-single-e2e-offload,1,H2D + compute + D2H,2,31.04976000008719,1a784b847b88
+4096,tpu-single-e2e-offload,1,H2D + compute + D2H,3,30.811139999968873,1a784b847b88
+4096,tpu-single-e2e-offload,1,H2D + compute + D2H,4,31.142350999971313,1a784b847b88
+4096,tpu-single-e2e-offload,1,H2D + compute + D2H,5,31.211839999969015,1a784b847b88

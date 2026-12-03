@@ -1,0 +1,21 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- The CUDA compiler identification is NVIDIA 12.8.93
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/.tools/cuda-linux/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/.tools/cuda-linux/include (found version "12.8.93") 
+-- Configuring done (62.9s)
+-- Generating done (3.4s)
+-- Build files have been written to: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build

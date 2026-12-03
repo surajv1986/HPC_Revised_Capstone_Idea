@@ -1,38 +1,33 @@
 # Kaggle build, validation, benchmarks and profiling
 
-Use the delivered `notebooks/Kaggle_HPC_Runbook.ipynb` for the complete sequence. This guide also provides the individual commands. Run all four variants in the same GPU session. The code uses one CUDA device, including when Kaggle allocates two GPUs.
+Use the single-device notebook for the four baseline variants or the two-device notebook to include collaborative tiled CUDA. Run each comparison in one session.
 
-## 1. Notebook and source setup
+## 1. Select and verify the source
 
-1. Import `Kaggle_HPC_Runbook.ipynb` into a private Kaggle Notebook.
-2. Select **Settings > Accelerator > an available GPU**. Prefer a T4-class or newer GPU if available, because current Nsight Compute does not support Pascal/P100. GPU selection consumes your account quota.
-3. Upload the delivered `hpc_source.zip` as a **private** Kaggle Dataset and attach it as notebook Input. The source repository is private, so an unauthenticated `git clone` command will fail. No GitHub token is required for the ZIP route.
-4. Run the notebook extraction cell. It finds exactly one `hpc_source.zip` under `/kaggle/input`, validates archive paths and extracts into a fresh `/kaggle/working/HPC_Revised_Capstone_Idea`. `/kaggle/input` is read-only. Set the notebook's source path explicitly if you attached multiple archives.
-5. If missing Python packages need installation, enable notebook Internet and run `%pip install -r /kaggle/working/HPC_Revised_Capstone_Idea/requirements.txt`. Avoid upgrading the system CUDA or GPU driver.
+1. On your computer, check out `codex/capstone-completion`, run `git rev-parse HEAD` and create a package with `python scripts/package_source.py`. The command writes `artifacts/hpc_source.zip` and a SHA256 sidecar. To replace an older package, use `python scripts/package_source.py --force`.
+2. Import the matching notebook from `notebooks/`. Select a GPU accelerator and attach the package as a private input. Kaggle may expose the expanded project files.
+3. Run the notebook source cell. If it lists several candidates, set `SOURCE_INPUT` to the exact ZIP or the folder containing `source_manifest.json`. The cell verifies the files and creates fresh source and campaign directories under `/kaggle/working`.
+4. Check the printed commit against your checkout and `packaged_files_dirty` against the expected source state. The campaign contains the manifest, `source_identity.json` and a portable source snapshot in `reproduction/`. Re-running setup creates a separate campaign.
+5. Use the Python dependency check in the notebook. To install missing packages, run `%pip install -r requirements.txt` from the verified source directory.
 
-The supplied notebook sets a fresh run directory. For manual cells, initialize it once:
+The notebook executes the stages below. Use the Bash blocks if running stages manually in the same kernel. Put `%%bash` on the first line. Keep the same `HPC_RUN_DIR` and use fresh stage directories. For a two-device run add `--multi-gpu` to doctor, build, validate, pilot, core and the profile command.
 
-```python
-from datetime import datetime, timezone
-from pathlib import Path
-import os
+### Rerun a notebook stage
 
-PROJECT = Path('/kaggle/working/HPC_Revised_Capstone_Idea')
-RUN_ROOT = Path('/kaggle/working') / ('hpc-run-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
-RUN_ROOT.mkdir(exist_ok=False)
-os.environ['HPC_RUN_DIR'] = str(RUN_ROOT)
-os.chdir(PROJECT)
-print(PROJECT, RUN_ROOT)
-```
+Both notebooks automatically choose a fresh output folder when a stage cell runs again. Validation uses `validation`, then `validation-2`, `validation-3`, and so on. Preflight, build, pilot, profiling and core follow the same rule. Existing folders and failed attempts remain in the campaign.
 
-Use Python `os.chdir` or `%cd` for a persistent notebook directory. `!cd` affects only its temporary shell. Put `%%bash` on the first line of each Bash cell. The following cells use `set -euo pipefail` so a failed command stops that cell.
+The notebook saves the latest attempted paths in `stage_paths.json` before launching each command. Summary, plot and archive cells use those paths, including a failed latest attempt. For example, use `stage_directory("validation") / "checks/validation_summary.json"` and `stage_directory("core") / "benchmark"` in Python cells. `HPC_CORE_DIR` and `HPC_PROFILES_DIR` expose the current core and profiling directories to Bash. Re-executing the helper/preflight cell restores them from the index. Source setup starts a new campaign and clears the previous campaign's stage exports.
+
+To apply this fix in an already running notebook, copy the updated helper/preflight cell and the subsequent stage, plot and archive cells from the matching local notebook. Execute the helper/preflight cell, then rerun the required stage with the current `RUN_ROOT` and `SOURCE_ROOT`. For a new session, import the updated notebook and upload a new source package as above.
+
+Each archive execution creates a fresh ZIP, such as `hpc-run-ID.zip` and `hpc-run-ID-2.zip`, containing all retained attempts and the path index. It reports the latest wrapper and result statuses, plus the Python test outcome for the build. It includes the compiled binary when its hash matches the latest completed build. Download the newly printed ZIP after rerunning stages.
 
 ## 2. Environment check
 
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py doctor \
   --output-dir "$HPC_RUN_DIR/preflight"
 ```
@@ -46,7 +41,7 @@ The build helper uses the detected GPU architecture rather than the laptop's arc
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py build \
   --output-dir "$HPC_RUN_DIR/build"
 python -m unittest discover -s tests -p 'test_*.py' -v
@@ -70,7 +65,7 @@ ctest --test-dir build-kaggle --output-on-failure
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py validate \
   --output-dir "$HPC_RUN_DIR/validation"
 python scripts/kaggle_run.py pilot \
@@ -84,7 +79,7 @@ The independent NumPy FP64 checks cover manual, identity, zero, ones and random 
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/profile_project.py \
   --binary build-kaggle/matmul_bench \
   --output-dir "$HPC_RUN_DIR/profiles" --tools all
@@ -188,14 +183,75 @@ For `ERR_NVGPUCTRPERM`, save the error, record the restriction and collect avail
 ```bash
 %%bash
 set -euo pipefail
-cd /kaggle/working/HPC_Revised_Capstone_Idea
+cd "$HPC_SOURCE_DIR"
 python scripts/kaggle_run.py core \
   --output-dir "$HPC_RUN_DIR/core"
 ```
 
-The core uses N=256,512,1024,2048, configured threads 1,2,4,8 within the process allocation, tile 16, seed 42, one warm-up and five trials. Fewer available CPU threads reduce the maximum 28 configurations. The helper regenerates plots from the validated raw CSV at `core/benchmark/benchmark.csv`.
+The validated campaign writes live progress to the cell and stage logs. The completed count in `core/benchmark/metadata.json` advances after all trials in each configuration. The core uses N=256,512,1024,2048, configured threads 1,2,4,8 within the process allocation, tile 16, seed 42, one warm-up and five trials. With four CPUs, the four-variant route runs 24 configurations and 120 measured trials. Adding dual-device CUDA gives 28 configurations and 140 trials. The helper regenerates plots from the validated raw CSV at `core/benchmark/benchmark.csv`.
 
 Ratios must match inputs, precision, host/session and timing scope. CPU speedup is serial/OMP compute. GPU offload speedup is serial compute/transfer-inclusive operation. Tiling speedup is basic/tiled resident kernel. Median and IQR accompany runtime. Do not subtract separately sampled kernel and operation times and call the difference directly measured transfer time.
+
+### Plot a completed core run
+
+Use the `--output-dir` from the command that ran the benchmark. The following paths are relative to `HPC_RUN_DIR`.
+
+| Benchmark command and output directory | Input for plotting |
+| --- | --- |
+| `kaggle_run.py core --multi-gpu` with `core-2gpu` | `core-2gpu/benchmark/benchmark.csv` |
+| `kaggle_run.py core` with `core` (including the supplied notebook) | `core/benchmark/benchmark.csv` |
+| `run_benchmarks.py` with `bench-2` | `bench-2/benchmark.csv` |
+
+The `kaggle_run.py core` stage already makes the plots. To regenerate them after the guide’s `core-2gpu` command, run this Kaggle code cell.
+
+```bash
+%%bash
+set -euo pipefail
+cd "${HPC_SOURCE_DIR:-${HPC_SOURCE_ROOT:-$PWD}}"
+python scripts/plot_results.py --input "$HPC_RUN_DIR/core-2gpu/benchmark/benchmark.csv"
+```
+
+The script writes `summary.csv` and the PNGs to `plots/` beside the input CSV. If the file is missing, run `!find "$HPC_RUN_DIR" -type f -name benchmark.csv -print` in a fresh notebook code cell. A CSV under `pilot-2gpu` contains pilot trials. If only pilot results appear, check the core cell’s output and its benchmark log before starting another run.
+
+### Recover a retained run after notebook variables expire
+
+If Bash reports `HPC_SOURCE_DIR: unbound variable`, it stopped before plotting. Recover the run directory from the benchmark's `Results:` line. For a direct run to `bench-2`, paste its absolute directory into the Python cell below.
+
+```python
+from pathlib import Path
+import json, os
+
+B = Path("/kaggle/working/hpc-run-YOUR-RUN-ID/bench-2")
+for name in ("benchmark.csv", "metadata.json"):
+    if not (B / name).is_file():
+        raise FileNotFoundError(f"Restore the saved campaign first: {B / name}")
+metadata = json.loads((B / "metadata.json").read_text())
+PROJECT = Path(metadata["source_config"]).parent.parent
+# If the recorded source is missing or old, select a verified completion source:
+# PROJECT = Path("/kaggle/working/hpc-completion-analysis")
+tools = ("plot_results.py", "report_results.py", "roofline.py")
+if not all((PROJECT / "scripts" / tool).is_file() for tool in tools):
+    raise RuntimeError("Select the verified codex/capstone-completion source folder")
+os.environ.update(HPC_SOURCE_DIR=str(PROJECT), HPC_RUN_DIR=str(B.parent),
+                  HPC_BENCH_DIR=str(B))
+os.chdir(PROJECT)
+print("Retained results:", B, "\nAnalysis source:", PROJECT)
+```
+
+The recorded `source_config` identifies the original source location; it does not restore that folder. Older feature packages may contain `plot_results.py` but lack `report_results.py` and `roofline.py`. Attach a current `codex/capstone-completion` source ZIP and verify/copy its source as in section 1, then set `PROJECT` to that printed source directory in the recovery cell. Keep `B` pointed at the retained results. This supplies all three analysis tools without rebuilding or rerunning the benchmark.
+
+```bash
+%%bash
+set -euo pipefail
+cd "$HPC_SOURCE_DIR"
+python scripts/plot_results.py --input "$HPC_BENCH_DIR/benchmark.csv"
+python scripts/report_results.py --input "$HPC_BENCH_DIR/benchmark.csv" \
+  --metadata "$HPC_BENCH_DIR/metadata.json" --output "$HPC_BENCH_DIR/report.md"
+python scripts/roofline.py --summary "$HPC_BENCH_DIR/plots/summary.csv" \
+  --metadata "$HPC_BENCH_DIR/metadata.json" --output-dir "$HPC_BENCH_DIR/roofline"
+```
+
+If the run files disappeared with the session, restore the downloaded campaign ZIP or saved notebook outputs first; resetting variables cannot recreate them. Keep the original measurement metadata unchanged. The roofline command above uses modeled traffic; add `--profile-dir` only for an available matching profiler record. New analysis tools cannot supply missing timing scopes or validation evidence for an older run.
 
 ## 7. Evidence download
 

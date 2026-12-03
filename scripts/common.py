@@ -16,14 +16,18 @@ import sys
 import uuid
 
 import numpy as np
+from package_source import source_files
 
 ROOT = Path(__file__).resolve().parents[1]
-VARIANTS = ("serial", "omp", "cuda-basic", "cuda-tiled")
-CSV_FIELDS = (
+VARIANTS = ("serial", "omp", "cuda-basic", "cuda-tiled", "cuda-multi")
+LEGACY_CSV_FIELDS = (
     "variant", "n", "threads_requested", "threads_actual", "tile", "seed",
     "input_hash", "trial", "cpu_ms", "kernel_ms", "operation_ms", "setup_ms",
     "validation_passed", "max_abs_error", "relative_frobenius_error", "atol", "rtol",
 )
+DEVICE_FIELDS = ("resident_makespan_ms", "device0_kernel_ms", "device1_kernel_ms",
+                 "active_device_count", "device_set_id")
+CSV_FIELDS = LEGACY_CSV_FIELDS + DEVICE_FIELDS
 
 
 def write_json(path: Path, value: object) -> None:
@@ -98,20 +102,9 @@ def capture(command: list[str], directory: Path, stem: str) -> subprocess.Comple
 
 def source_digest() -> dict:
     """Identify local sources even when this folder has no Git repository."""
-    files = set()
-    for name in ("CMakeLists.txt", "requirements.txt", "README.md", ".gitignore"):
-        path = ROOT / name
-        if path.is_file():
-            files.add(path)
-    for name in ("src", "include", "tests", "scripts", "configs", "cmake", "docs"):
-        directory = ROOT / name
-        if directory.is_dir():
-            files.update(path for path in directory.rglob("*") if path.is_file() and
-                         path.suffix.lower() in (".cpp", ".hpp", ".h", ".cu", ".cuh", ".py",
-                                                 ".json", ".cmake", ".md", ".ps1", ".ipynb", ".sh"))
     digest = hashlib.sha256()
     manifest = {}
-    for path in sorted(files, key=lambda item: item.relative_to(ROOT).as_posix()):
+    for path in source_files(ROOT):
         relative = path.relative_to(ROOT).as_posix()
         checksum = hashlib.sha256(path.read_bytes()).hexdigest()
         manifest[relative] = checksum
@@ -134,7 +127,7 @@ def environment_metadata(binary: Path | None = None) -> dict:
         "binary_sha256": hashlib.sha256(binary.read_bytes()).hexdigest() if binary else None,
     }
     git = shutil.which("git")
-    if git:
+    if git and (ROOT / ".git").exists():
         commit = subprocess.run([git, "-C", str(ROOT), "rev-parse", "HEAD"],
                                 capture_output=True, text=True, check=False)
         if commit.returncode == 0:
@@ -142,6 +135,13 @@ def environment_metadata(binary: Path | None = None) -> dict:
             status = subprocess.run([git, "-C", str(ROOT), "status", "--porcelain"],
                                     capture_output=True, text=True, check=False)
             result["source_dirty"] = bool(status.stdout.strip()) if status.returncode == 0 else None
+    elif (ROOT / "source_manifest.json").is_file():
+        package = json.loads((ROOT / "source_manifest.json").read_bytes())
+        result["source_commit"] = package.get("source_commit")
+        if package.get("files") == result["source_tree"]["files"]:
+            result["source_dirty"] = package.get("packaged_files_dirty")
+        else:
+            result["source_dirty"] = True
     smi = shutil.which("nvidia-smi")
     if smi:
         gpu = subprocess.run([smi, "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"],
@@ -212,7 +212,8 @@ def check_output(directory: Path, n: int, reference: dict, atol: float, rtol: fl
 def read_trials(path: Path) -> list[dict[str, str]]:
     with path.open(newline="", encoding="utf-8") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames != list(CSV_FIELDS):
+        legacy = reader.fieldnames == list(LEGACY_CSV_FIELDS)
+        if not legacy and reader.fieldnames != list(CSV_FIELDS):
             raise ValueError(f"Unexpected benchmark CSV schema: {path}")
         rows = list(reader)
     if not rows:
@@ -233,11 +234,23 @@ def read_trials(path: Path) -> list[dict[str, str]]:
                 raise ValueError(f"Invalid positive timing {field} in benchmark CSV")
         if row["variant"] == "omp" and int(row["threads_actual"]) < 1:
             raise ValueError("OpenMP trials need a positive observed thread count")
+        if not legacy and row["variant"].startswith("cuda-"):
+            active = int(row["active_device_count"])
+            expected = min(2, int(row["n"])) if row["variant"] == "cuda-multi" else 1
+            if active != expected or not row["device_set_id"]:
+                raise ValueError("GPU timing has missing or inconsistent device identity")
+            durations = [row[name] for name in ("device0_kernel_ms", "device1_kernel_ms") if row[name]]
+            if len(durations) != active:
+                raise ValueError("GPU timing needs one event duration per active device")
+            for duration in [row["resident_makespan_ms"], *durations]:
+                if not math.isfinite(float(duration)) or float(duration) <= 0:
+                    raise ValueError("Invalid GPU resident timing")
     return rows
 
 
 def write_trials(path: Path, rows: list[dict]) -> None:
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS)
+        fields = CSV_FIELDS if any("resident_makespan_ms" in row for row in rows) else LEGACY_CSV_FIELDS
+        writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)

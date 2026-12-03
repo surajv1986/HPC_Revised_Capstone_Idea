@@ -1,0 +1,32 @@
+[  4%] Building CXX object CMakeFiles/test_gpu_execution.dir/tests/test_gpu_execution.cpp.o
+[  9%] Building CXX object CMakeFiles/matmul_core.dir/src/matmul.cpp.o
+[ 18%] Building CUDA object CMakeFiles/matmul_gpu.dir/src/gpu.cu.o
+[ 18%] Building CXX object CMakeFiles/test_scope_artifacts.dir/tests/test_scope_artifacts.cpp.o
+[ 22%] Linking CXX executable test_gpu_execution
+[ 27%] Linking CXX static library libmatmul_core.a
+[ 27%] Built target test_gpu_execution
+[ 27%] Built target matmul_core
+[ 31%] Building CUDA object CMakeFiles/matmul_gpu.dir/src/gpu_multi.cu.o
+[ 36%] Building CXX object CMakeFiles/test_profile_output.dir/tests/test_profile_output.cpp.o
+[ 40%] Linking CXX executable test_scope_artifacts
+[ 40%] Built target test_scope_artifacts
+[ 45%] Building CXX object CMakeFiles/test_scope_bench.dir/src/main.cpp.o
+[ 50%] Linking CXX executable test_profile_output
+[ 50%] Built target test_profile_output
+[ 54%] Building CXX object CMakeFiles/test_matmul.dir/tests/test_matmul.cpp.o
+[ 59%] Building CXX object CMakeFiles/test_scope_bench.dir/tests/fake_gpu.cpp.o
+[ 63%] Linking CXX executable test_matmul
+[ 63%] Built target test_matmul
+[ 68%] Linking CXX executable test_scope_bench
+[ 68%] Built target test_scope_bench
+[ 72%] Linking CUDA static library libmatmul_gpu.a
+[ 72%] Built target matmul_gpu
+[ 81%] Building CXX object CMakeFiles/matmul_bench.dir/src/main.cpp.o
+[ 81%] Building CXX object CMakeFiles/test_cuda.dir/tests/test_cuda.cpp.o
+[ 86%] Building CXX object CMakeFiles/test_cuda_multi.dir/tests/test_cuda_multi.cpp.o
+[ 90%] Linking CXX executable test_cuda_multi
+[ 95%] Linking CXX executable test_cuda
+[ 95%] Built target test_cuda_multi
+[ 95%] Built target test_cuda
+[100%] Linking CXX executable matmul_bench
+[100%] Built target matmul_bench

@@ -11,14 +11,17 @@ from common import (capture, check_output, environment_metadata, find_binary, ne
 
 
 def execute(args: argparse.Namespace) -> Path:
+    if args.include_multi_gpu and not args.include_cuda:
+        raise ValueError("--include-multi-gpu requires --include-cuda")
     binary = find_binary(args.binary)
     output = new_output_dir(args.output_dir, "validation")
-    variants = ["serial", "omp"] + (["cuda-basic", "cuda-tiled"] if args.include_cuda else [])
+    variants = ["serial", "omp"] + (["cuda-basic", "cuda-tiled"] if args.include_cuda else []) + (["cuda-multi"] if getattr(args, "include_multi_gpu", False) else [])
     cases = [("manual", 2), ("identity", 17), ("zero", 17), ("ones", 33)]
     cases.extend(("random", n) for n in (1, 17, 31, 33, 257))
     checks = []
     report = {"schema_version": 1, "started_utc": utc_now(), "status": "running",
-              "cuda_requested": args.include_cuda, "environment": environment_metadata(binary), "checks": checks}
+              "cuda_requested": args.include_cuda, "multi_gpu_requested": args.include_multi_gpu,
+              "environment": environment_metadata(binary), "checks": checks}
     write_json(output / "validation_summary.json", report)
     try:
         for fixture, n in cases:
@@ -51,6 +54,7 @@ def main() -> int:
     parser.add_argument("--binary")
     parser.add_argument("--output-dir")
     parser.add_argument("--include-cuda", action="store_true")
+    parser.add_argument("--include-multi-gpu", action="store_true")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

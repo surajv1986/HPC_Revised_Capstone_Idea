@@ -1,0 +1,22 @@
+{
+  "system": "WSL2 Linux 5.15.167.4-microsoft-standard-WSL2 x86_64",
+  "compiler": "GCC 13.3.0",
+  "tool": "Valgrind Cachegrind 3.22.0",
+  "seed": 42,
+  "n": 256,
+  "scope": "One serial cpu_locality::multiply invocation including output clearing and wrapper timing. Independent FP64 validation after instrumentation.",
+  "parameters": {
+    "I1": "32768,8,64",
+    "D1": "49152,12,64",
+    "LL": "25165824,12,64"
+  },
+  "source_sha256": {
+    "src/cache_model_driver.cpp": "3c46118bf57a3abd65c4ac7a8d789ad657b5c9b1d7dc073d76fc3db411671b77",
+    "src/cpu_locality.cpp": "a1186a3a14216e6788d5e550be8aa2ee7460a25903916a0a13cf629632f11ad2",
+    "src/matmul.cpp": "a3fee66d47e28e1de39c9e92dde62a1edb05685b3f680295e8e2addccf48a0e5",
+    "include/cpu_locality.hpp": "176c058ea3dc95e09c203d326b9b28229847745426f7c3dfb9a82d8c3fce62d1",
+    "include/matmul.hpp": "a67f2d641bc046a0964aba9eef7f57f63bb75c4b9b0305b8153210b44f2541d1",
+    "scripts/model_cpu_cache.py": "a16522f11fca954dc84e27ac5d80f2b995a10d82dbf34005e27778fba4b53e32"
+  },
+  "archive_sha256": "9189fa8b2ca409d212626f703d45786bfed99bd5ffd4af5f77d32766ba05c055"
+}

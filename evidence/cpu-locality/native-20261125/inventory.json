@@ -1,0 +1,903 @@
+{
+  "recorded_utc": "2026-11-25T04:03:04.684050+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "logical_cpu_count": 20,
+  "thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "OMP_DYNAMIC": null,
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null,
+    "GOMP_CPU_AFFINITY": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "counter_tools_detected": {
+    "perf": null,
+    "vtune": null,
+    "pcm": null,
+    "likwid-perfctr": null,
+    "wpr": "C:\\Windows\\system32\\wpr.EXE",
+    "xperf": null
+  },
+  "counter_evidence": {
+    "status": "not_collected",
+    "note": "No hardware-counter sample is inferred from runtime or cache capacity. Tool presence does not imply permission."
+  },
+  "topology": {
+    "status": "observed",
+    "api": "GetLogicalProcessorInformationEx(RelationAll)",
+    "model": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "identifier": "Intel64 Family 6 Model 154 Stepping 3",
+    "physical_core_count": 14,
+    "cores": [
+      {
+        "smt": true,
+        "efficiency_class": 1,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x3",
+            "logical_processors": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "smt": true,
+        "efficiency_class": 1,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc",
+            "logical_processors": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "smt": true,
+        "efficiency_class": 1,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x30",
+            "logical_processors": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "smt": true,
+        "efficiency_class": 1,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc0",
+            "logical_processors": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "smt": true,
+        "efficiency_class": 1,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x300",
+            "logical_processors": [
+              8,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "smt": true,
+        "efficiency_class": 1,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc00",
+            "logical_processors": [
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x1000",
+            "logical_processors": [
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x2000",
+            "logical_processors": [
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x4000",
+            "logical_processors": [
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x8000",
+            "logical_processors": [
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x10000",
+            "logical_processors": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x20000",
+            "logical_processors": [
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x40000",
+            "logical_processors": [
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "smt": false,
+        "efficiency_class": 0,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x80000",
+            "logical_processors": [
+              19
+            ]
+          }
+        ]
+      }
+    ],
+    "caches": [
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 49152,
+        "line_size_bytes": 64,
+        "associativity": 12,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x3",
+            "logical_processors": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x3",
+            "logical_processors": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 1310720,
+        "line_size_bytes": 64,
+        "associativity": 10,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x3",
+            "logical_processors": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "type": "unified",
+        "capacity_bytes": 25165824,
+        "line_size_bytes": 64,
+        "associativity": 12,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xfffff",
+            "logical_processors": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 49152,
+        "line_size_bytes": 64,
+        "associativity": 12,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc",
+            "logical_processors": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc",
+            "logical_processors": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 1310720,
+        "line_size_bytes": 64,
+        "associativity": 10,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc",
+            "logical_processors": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 49152,
+        "line_size_bytes": 64,
+        "associativity": 12,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x30",
+            "logical_processors": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x30",
+            "logical_processors": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 1310720,
+        "line_size_bytes": 64,
+        "associativity": 10,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x30",
+            "logical_processors": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 49152,
+        "line_size_bytes": 64,
+        "associativity": 12,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc0",
+            "logical_processors": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc0",
+            "logical_processors": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 1310720,
+        "line_size_bytes": 64,
+        "associativity": 10,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc0",
+            "logical_processors": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 49152,
+        "line_size_bytes": 64,
+        "associativity": 12,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x300",
+            "logical_processors": [
+              8,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x300",
+            "logical_processors": [
+              8,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 1310720,
+        "line_size_bytes": 64,
+        "associativity": 10,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x300",
+            "logical_processors": [
+              8,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 49152,
+        "line_size_bytes": 64,
+        "associativity": 12,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc00",
+            "logical_processors": [
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc00",
+            "logical_processors": [
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 1310720,
+        "line_size_bytes": 64,
+        "associativity": 10,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xc00",
+            "logical_processors": [
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x1000",
+            "logical_processors": [
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x1000",
+            "logical_processors": [
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 2097152,
+        "line_size_bytes": 64,
+        "associativity": 16,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xf000",
+            "logical_processors": [
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x2000",
+            "logical_processors": [
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x2000",
+            "logical_processors": [
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x4000",
+            "logical_processors": [
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x4000",
+            "logical_processors": [
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x8000",
+            "logical_processors": [
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x8000",
+            "logical_processors": [
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x10000",
+            "logical_processors": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x10000",
+            "logical_processors": [
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "type": "unified",
+        "capacity_bytes": 2097152,
+        "line_size_bytes": 64,
+        "associativity": 16,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0xf0000",
+            "logical_processors": [
+              16,
+              17,
+              18,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x20000",
+            "logical_processors": [
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x20000",
+            "logical_processors": [
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x40000",
+            "logical_processors": [
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x40000",
+            "logical_processors": [
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "data",
+        "capacity_bytes": 32768,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x80000",
+            "logical_processors": [
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "type": "instruction",
+        "capacity_bytes": 65536,
+        "line_size_bytes": 64,
+        "associativity": 8,
+        "groups": [
+          {
+            "group": 0,
+            "mask_hex": "0x80000",
+            "logical_processors": [
+              19
+            ]
+          }
+        ]
+      }
+    ],
+    "affinity": {
+      "process_mask_hex": "0x555",
+      "system_mask_hex": "0xfffff",
+      "permitted_logical_processors": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    "documentation": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-cache_relationship",
+      "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-processor_relationship"
+    ],
+    "sharing_note": "Each cache record applies to its logical-processor mask, not an independent cache per listed logical CPU."
+  },
+  "power": {
+    "ac_line_status": 1,
+    "battery_percent": 100,
+    "battery_saver": false
+  },
+  "active_power_scheme": {
+    "returncode": 0,
+    "stdout": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "stderr": ""
+  },
+  "measurement_affinity": {
+    "requested_logical_processors": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "previous_mask_hex": "0xfffff",
+    "applied_mask_hex": "0x555",
+    "policy": "Process affinity inherited by child benchmarks; no fixed thread-ID-to-CPU mapping"
+  }
+}

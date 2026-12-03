@@ -10,3 +10,4 @@ results/
 *.sqlite
 artifacts/hpc_source.zip*
 
+.DS_Store

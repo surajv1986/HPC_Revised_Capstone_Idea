@@ -1,0 +1,6 @@
+data/
+results/
+build-cuda/
+knn_engine
+knn_engine_cuda
+test_knn_cuda

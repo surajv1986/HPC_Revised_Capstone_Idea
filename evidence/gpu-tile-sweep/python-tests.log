@@ -1,0 +1,8 @@
+test_rejects_changed_device_tile_and_incomplete_scope_validation (test_tile_sweep.TileStudyTests.test_rejects_changed_device_tile_and_incomplete_scope_validation) ... ok
+test_scope_and_input_rejection_happen_before_execution (test_tile_sweep.TileStudyTests.test_scope_and_input_rejection_happen_before_execution) ... ok
+test_summary_keeps_kernel_and_offload_separate (test_tile_sweep.TileStudyTests.test_summary_keeps_kernel_and_offload_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK

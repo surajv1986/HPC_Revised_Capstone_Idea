@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "summary": "/kaggle/working/core_evidence/core/benchmark/plots/summary.csv",
+  "metadata": "/kaggle/working/core_evidence/core/benchmark/metadata.json",
+  "peak_source": "",
+  "roof_device_id": "",
+  "peak_gflops": null,
+  "peak_bandwidth_gbs": null,
+  "ridge_flop_per_byte": null,
+  "measured_points": 0,
+  "counter_acceptance": {
+    "cuda-basic": {
+      "accepted": false,
+      "reason": "Parent capture was not completed and numerically validated",
+      "identity": {},
+      "metrics": {}
+    },
+    "cuda-tiled": {
+      "accepted": false,
+      "reason": "Parent capture was not completed and numerically validated",
+      "identity": {},
+      "metrics": {}
+    },
+    "cuda-multi": {
+      "accepted": false,
+      "reason": "Multi-device traffic requires a separate per-device FLOP/traffic contract",
+      "identity": {},
+      "metrics": {}
+    }
+  },
+  "files": [
+    "arithmetic_intensity.csv",
+    "roofline.png"
+  ],
+  "note": "CPU models exported without GPU bounds. Multi-device roofline unsupported. Analytic loads are not measured DRAM traffic."
+}

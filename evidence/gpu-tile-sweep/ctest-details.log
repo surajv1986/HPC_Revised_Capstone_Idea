@@ -1,0 +1,414 @@
+Start testing: Nov 25 04:01 UTC
+----------------------------------------------------------
+1/25 Testing: gpu_worker_failure_handling
+1/25 Test: gpu_worker_failure_handling
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_gpu_execution"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"gpu_worker_failure_handling" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Worker failure propagation, coordinated makespan and inactive partition checks passed
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"gpu_worker_failure_handling" end time: Nov 25 04:01 UTC
+"gpu_worker_failure_handling" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/25 Testing: scope_resident_reject
+2/25 Test: scope_resident_reject
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_bench" "--variant" "cuda-multi" "--n" "2" "--input" "manual" "--warmup" "1" "--repeats" "1" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/resident"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_resident_reject" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":false,"variant":"cuda-multi","mode":"benchmark","n":2,"input_hash":"fnv1a64:071611321b63e669","max_abs_error":null,"relative_frobenius_error":null,"measured_trials":1,"captured_launches":0,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/resident"}
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"scope_resident_reject" end time: Nov 25 04:01 UTC
+"scope_resident_reject" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/25 Testing: scope_resident_artifacts
+3/25 Test: scope_resident_artifacts
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_artifacts" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/resident" "resident"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_resident_artifacts" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Host-double scope rejection/capture contract passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"scope_resident_artifacts" end time: Nov 25 04:01 UTC
+"scope_resident_artifacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/25 Testing: scope_operation_reject
+4/25 Test: scope_operation_reject
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_bench" "--variant" "cuda-multi" "--n" "2" "--input" "manual" "--warmup" "1" "--repeats" "1" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/operation"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_operation_reject" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":false,"variant":"cuda-multi","mode":"benchmark","n":2,"input_hash":"fnv1a64:071611321b63e669","max_abs_error":null,"relative_frobenius_error":null,"measured_trials":1,"captured_launches":0,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/operation"}
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"scope_operation_reject" end time: Nov 25 04:01 UTC
+"scope_operation_reject" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/25 Testing: scope_operation_artifacts
+5/25 Test: scope_operation_artifacts
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_artifacts" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/operation" "operation"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_operation_artifacts" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Host-double scope rejection/capture contract passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"scope_operation_artifacts" end time: Nov 25 04:01 UTC
+"scope_operation_artifacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/25 Testing: scope_runtime_reject
+6/25 Test: scope_runtime_reject
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_bench" "--variant" "cuda-multi" "--n" "2" "--input" "manual" "--warmup" "1" "--repeats" "1" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/runtime"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_runtime_reject" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+matmul_bench: Synthetic worker failure
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"scope_runtime_reject" end time: Nov 25 04:01 UTC
+"scope_runtime_reject" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/25 Testing: scope_runtime_artifacts
+7/25 Test: scope_runtime_artifacts
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_artifacts" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/runtime" "runtime"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_runtime_artifacts" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Host-double scope rejection/capture contract passed
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"scope_runtime_artifacts" end time: Nov 25 04:01 UTC
+"scope_runtime_artifacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/25 Testing: scope_multi_profile
+8/25 Test: scope_multi_profile
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_bench" "--variant" "cuda-multi" "--n" "17" "--warmup" "1" "--repeats" "2" "--profile-only" "--profile-scope" "operation" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/multi"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_multi_profile" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":true,"variant":"cuda-multi","mode":"profile","n":17,"input_hash":"fnv1a64:d19e5b88c70a5bf0","max_abs_error":4.421530377385352e-07,"relative_frobenius_error":7.2116495073150445e-08,"measured_trials":0,"captured_launches":4,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/multi"}
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"scope_multi_profile" end time: Nov 25 04:01 UTC
+"scope_multi_profile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/25 Testing: scope_multi_artifacts
+9/25 Test: scope_multi_artifacts
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_artifacts" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/multi" "multi"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_multi_artifacts" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Host-double scope rejection/capture contract passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"scope_multi_artifacts" end time: Nov 25 04:01 UTC
+"scope_multi_artifacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/25 Testing: scope_inactive_profile
+10/25 Test: scope_inactive_profile
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_bench" "--variant" "cuda-multi" "--n" "1" "--warmup" "1" "--repeats" "2" "--profile-only" "--profile-scope" "kernel" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/inactive"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_inactive_profile" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":true,"variant":"cuda-multi","mode":"profile","n":1,"input_hash":"fnv1a64:64f96389dc8e0fa6","max_abs_error":8.2138740253867581e-11,"relative_frobenius_error":5.5194459421861702e-10,"measured_trials":0,"captured_launches":2,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/inactive"}
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"scope_inactive_profile" end time: Nov 25 04:01 UTC
+"scope_inactive_profile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/25 Testing: scope_inactive_artifacts
+11/25 Test: scope_inactive_artifacts
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_scope_artifacts" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-host-doubles/inactive" "inactive"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"scope_inactive_artifacts" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Host-double scope rejection/capture contract passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"scope_inactive_artifacts" end time: Nov 25 04:01 UTC
+"scope_inactive_artifacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/25 Testing: cpu_correctness
+12/25 Test: cpu_correctness
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_matmul"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cpu_correctness" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+CPU manual, structured, partial-tile, deterministic-input and error checks passed
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"cpu_correctness" end time: Nov 25 04:01 UTC
+"cpu_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/25 Testing: cli_manual_serial
+13/25 Test: cli_manual_serial
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--variant" "serial" "--n" "2" "--input" "manual" "--warmup" "1" "--repeats" "2" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/serial"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_manual_serial" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":true,"variant":"serial","mode":"benchmark","n":2,"input_hash":"fnv1a64:071611321b63e669","max_abs_error":0,"relative_frobenius_error":0,"measured_trials":2,"captured_launches":0,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/serial"}
+<end of output>
+Test time =   0.22 sec
+----------------------------------------------------------
+Test Passed.
+"cli_manual_serial" end time: Nov 25 04:01 UTC
+"cli_manual_serial" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/25 Testing: cli_manual_openmp
+14/25 Test: cli_manual_openmp
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--variant" "omp" "--n" "2" "--input" "manual" "--threads" "2" "--warmup" "1" "--repeats" "2" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/omp"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_manual_openmp" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":true,"variant":"omp","mode":"benchmark","n":2,"input_hash":"fnv1a64:071611321b63e669","max_abs_error":0,"relative_frobenius_error":0,"measured_trials":2,"captured_launches":0,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/omp"}
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"cli_manual_openmp" end time: Nov 25 04:01 UTC
+"cli_manual_openmp" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/25 Testing: cli_reject_invalid_size
+15/25 Test: cli_reject_invalid_size
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--variant" "serial" "--n" "0"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_reject_invalid_size" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+matmul_bench: N must be positive and N*N must fit in size_t
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"cli_reject_invalid_size" end time: Nov 25 04:01 UTC
+"cli_reject_invalid_size" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/25 Testing: cli_reject_profile_cpu
+16/25 Test: cli_reject_profile_cpu
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--variant" "serial" "--n" "2" "--profile-only"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_reject_profile_cpu" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+matmul_bench: --profile-only requires a CUDA variant
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"cli_reject_profile_cpu" end time: Nov 25 04:01 UTC
+"cli_reject_profile_cpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/25 Testing: cli_reject_profile_prepare
+17/25 Test: cli_reject_profile_prepare
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--prepare-only" "--profile-only"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_reject_profile_prepare" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+matmul_bench: --profile-only cannot be combined with --prepare-only
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"cli_reject_profile_prepare" end time: Nov 25 04:01 UTC
+"cli_reject_profile_prepare" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/25 Testing: cli_reject_profile_scope_without_mode
+18/25 Test: cli_reject_profile_scope_without_mode
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--profile-scope" "kernel"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_reject_profile_scope_without_mode" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+matmul_bench: --profile-scope requires --profile-only
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"cli_reject_profile_scope_without_mode" end time: Nov 25 04:01 UTC
+"cli_reject_profile_scope_without_mode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/25 Testing: cli_reject_invalid_profile_scope
+19/25 Test: cli_reject_invalid_profile_scope
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--variant" "cuda-basic" "--profile-only" "--profile-scope" "invalid"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_reject_invalid_profile_scope" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+matmul_bench: --profile-scope must be kernel or operation
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"cli_reject_invalid_profile_scope" end time: Nov 25 04:01 UTC
+"cli_reject_invalid_profile_scope" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/25 Testing: cuda_correctness
+20/25 Test: cuda_correctness
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_cuda"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cuda_correctness" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Validated optional CUDA tile=8 including partial tiles.
+Validated optional CUDA tile=32 including partial tiles.
+CUDA basic and tiled checks passed: manual, random, identity, zero, ones, and partial tiles through n=257.
+<end of output>
+Test time =   1.54 sec
+----------------------------------------------------------
+Test Passed.
+"cuda_correctness" end time: Nov 25 04:01 UTC
+"cuda_correctness" time elapsed: 00:00:01
+----------------------------------------------------------
+
+21/25 Testing: cuda_multi_correctness
+21/25 Test: cuda_multi_correctness
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_cuda_multi"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cuda_multi_correctness" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+SKIP: two CUDA devices required
+<end of output>
+Test time =   1.06 sec
+----------------------------------------------------------
+Test Passed.
+"cuda_multi_correctness" end time: Nov 25 04:01 UTC
+"cuda_multi_correctness" time elapsed: 00:00:01
+----------------------------------------------------------
+
+22/25 Testing: cli_profile_kernel
+22/25 Test: cli_profile_kernel
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--variant" "cuda-basic" "--n" "17" "--profile-only" "--profile-scope" "kernel" "--warmup" "1" "--repeats" "2" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/profile-kernel"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_profile_kernel" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":true,"variant":"cuda-basic","mode":"profile","n":17,"input_hash":"fnv1a64:d19e5b88c70a5bf0","max_abs_error":4.421530377385352e-07,"relative_frobenius_error":7.2116495073150445e-08,"measured_trials":0,"captured_launches":2,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/profile-kernel"}
+<end of output>
+Test time =   2.01 sec
+----------------------------------------------------------
+Test Passed.
+"cli_profile_kernel" end time: Nov 25 04:01 UTC
+"cli_profile_kernel" time elapsed: 00:00:02
+----------------------------------------------------------
+
+23/25 Testing: cli_profile_operation
+23/25 Test: cli_profile_operation
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/matmul_bench" "--variant" "cuda-tiled" "--n" "17" "--profile-only" "--profile-scope" "operation" "--warmup" "1" "--repeats" "2" "--output-dir" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/profile-operation"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_profile_operation" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+{"validation_passed":true,"variant":"cuda-tiled","mode":"profile","n":17,"input_hash":"fnv1a64:d19e5b88c70a5bf0","max_abs_error":4.421530377385352e-07,"relative_frobenius_error":7.2116495073150445e-08,"measured_trials":0,"captured_launches":2,"output_dir":"/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/profile-operation"}
+<end of output>
+Test time =   1.59 sec
+----------------------------------------------------------
+Test Passed.
+"cli_profile_operation" end time: Nov 25 04:01 UTC
+"cli_profile_operation" time elapsed: 00:00:01
+----------------------------------------------------------
+
+24/25 Testing: cli_profile_kernel_artifacts
+24/25 Test: cli_profile_kernel_artifacts
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_profile_output" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/profile-kernel" "kernel"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_profile_kernel_artifacts" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Profile output validated and contains no benchmark timing rows
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"cli_profile_kernel_artifacts" end time: Nov 25 04:01 UTC
+"cli_profile_kernel_artifacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/25 Testing: cli_profile_operation_artifacts
+25/25 Test: cli_profile_operation_artifacts
+Command: "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test_profile_output" "/mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build/test-results/profile-operation" "operation"
+Directory: /mnt/c/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/tile-study/build
+"cli_profile_operation_artifacts" start time: Nov 25 04:01 UTC
+Output:
+----------------------------------------------------------
+Profile output validated and contains no benchmark timing rows
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"cli_profile_operation_artifacts" end time: Nov 25 04:01 UTC
+"cli_profile_operation_artifacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 25 04:01 UTC
+
+cuda =   6.40 sec*proc
+
+host-test-double =   0.64 sec*proc
+
+multi =   1.06 sec*proc
+
+profile =   3.80 sec*proc
+

@@ -1,0 +1,48 @@
+Test project C:/IITB_PGDiploma/IITB_Sem3/High_Performance_Computing/HPC_Revised_Capstone_Idea/build-completion/windows-build
+      Start  1: gpu_worker_failure_handling
+ 1/20 Test  #1: gpu_worker_failure_handling .............   Passed    0.54 sec
+      Start  2: scope_resident_reject
+ 2/20 Test  #2: scope_resident_reject ...................   Passed    0.20 sec
+      Start  3: scope_resident_artifacts
+ 3/20 Test  #3: scope_resident_artifacts ................   Passed    0.48 sec
+      Start  4: scope_operation_reject
+ 4/20 Test  #4: scope_operation_reject ..................   Passed    0.05 sec
+      Start  5: scope_operation_artifacts
+ 5/20 Test  #5: scope_operation_artifacts ...............   Passed    0.05 sec
+      Start  6: scope_runtime_reject
+ 6/20 Test  #6: scope_runtime_reject ....................   Passed    0.05 sec
+      Start  7: scope_runtime_artifacts
+ 7/20 Test  #7: scope_runtime_artifacts .................   Passed    0.04 sec
+      Start  8: scope_multi_profile
+ 8/20 Test  #8: scope_multi_profile .....................   Passed    0.05 sec
+      Start  9: scope_multi_artifacts
+ 9/20 Test  #9: scope_multi_artifacts ...................   Passed    0.04 sec
+      Start 10: scope_inactive_profile
+10/20 Test #10: scope_inactive_profile ..................   Passed    0.05 sec
+      Start 11: scope_inactive_artifacts
+11/20 Test #11: scope_inactive_artifacts ................   Passed    0.05 sec
+      Start 12: cpu_correctness
+12/20 Test #12: cpu_correctness .........................   Passed    0.58 sec
+      Start 13: cli_manual_serial
+13/20 Test #13: cli_manual_serial .......................   Passed    0.49 sec
+      Start 14: cli_manual_openmp
+14/20 Test #14: cli_manual_openmp .......................   Passed    0.07 sec
+      Start 15: cli_reject_invalid_size
+15/20 Test #15: cli_reject_invalid_size .................   Passed    0.06 sec
+      Start 16: cli_reject_profile_cpu
+16/20 Test #16: cli_reject_profile_cpu ..................   Passed    0.05 sec
+      Start 17: cli_reject_profile_prepare
+17/20 Test #17: cli_reject_profile_prepare ..............   Passed    0.06 sec
+      Start 18: cli_reject_profile_scope_without_mode
+18/20 Test #18: cli_reject_profile_scope_without_mode ...   Passed    0.05 sec
+      Start 19: cli_reject_invalid_profile_scope
+19/20 Test #19: cli_reject_invalid_profile_scope ........   Passed    0.06 sec
+      Start 20: cli_reject_profile_without_cuda
+20/20 Test #20: cli_reject_profile_without_cuda .........   Passed    0.07 sec
+
+100% tests passed out of 20
+
+Label Time Summary:
+host-test-double    =   1.06 sec*proc (10 tests)
+
+Total Test time (real) =   3.13 sec

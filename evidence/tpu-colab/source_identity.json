@@ -1,0 +1,8 @@
+{
+  "input": "/content/hpc_input/hpc_source.zip",
+  "layout": "zip",
+  "manifest_sha256": "c9ff29c44037001e0f91e3f2a744597bc1e8e2b6de576e78a1c42665c231a977",
+  "snapshot_sha256": "ce7d497805b88807a1237f104df9056b8b676149d68937481958ee11dc59058c",
+  "source_commit": "4d8a630a8bb6e938317870738ea4a480b256b2e1",
+  "packaged_files_dirty": true
+}

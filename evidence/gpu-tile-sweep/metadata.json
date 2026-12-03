@@ -1,0 +1,152 @@
+{
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "python_executable": "/usr/bin/python3",
+  "numpy_version": "1.26.4",
+  "logical_cpu_count": 20,
+  "permitted_cpu_count": 20,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OMP_DYNAMIC": null,
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null,
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "source_commit": "4b1ea419af13979a856ce617877c6b9f549f1889",
+  "source_dirty": true,
+  "source_tree": {
+    "algorithm": "SHA256 of sorted path NUL file-SHA256 LF records",
+    "sha256": "7534afcced65d6ecef95ef27836a00f704cd9ad6420b2fc0b01f61c97851cf51",
+    "files": {
+      ".gitignore": "d62547a9f017d5ae11305032d58934a8ddf6467ab1b42a11ee4a95e8a154084a",
+      "CMakeLists.txt": "d9195037d76e5eae5bb04e41e3f28ecc7dd8be2ac07388b426f145de10e532bb",
+      "README.md": "78e5b63e5e41ff2d61ecf10e3f0c594b492cfeb32f4c8e3aaebaa1c0b2fa2552",
+      "configs/core.json": "2563e7cb198d625592746746e07be61ed6376d46e1af0d6a64e83c55c26c8ebf",
+      "configs/pilot.json": "38dfc1c4baa2c1e50363371526d6cb620ade5e06849dec9578db55449e601108",
+      "docs/GAPS_AND_FIXES.md": "84d6ce537208dda044586ef9323bcdc26d8901fe2498c241b04b0f808517e88e",
+      "docs/GPU_AND_PROFILING.md": "c8527f2f014b2c0019f35e0f556277d7579fe5bcd27f1b74d32cd46edb9a44c0",
+      "docs/IMPLEMENTATION_PLAN_2026-11-07.md": "ac87a4b1ef5ccd98144e5e70b929c465c75f746f37628efe0d39d3402b594a49",
+      "docs/IMPLEMENTATION_STATUS.md": "abdc7a2eb00c73581c4b3ea40f26d2f5af46405ca189dd359b278df269c7ab45",
+      "docs/KAGGLE_RUNBOOK.md": "b33d169245bc212d3b1a3f8ea877769eaf929e5652a28ee49a12b26a1496403b",
+      "docs/PROJECT_OVERVIEW_AND_PROGRESSION.md": "c0444a631b90ec046860740ffef69437969996a5e8dddb942d313612198af7ee",
+      "docs/REPORT_TEMPLATE.md": "84204c4dda7beed1355a73ccd6c43bcd76504661d7ea5506f9ae4195db34b173",
+      "docs/REPOSITORY_REVIEW_2026-11-07.md": "a4041b625b58361cf3ff8c170ba0c63f6090361f40f8062f9e2b23c3a1909044",
+      "docs/TEAM_PLAN.md": "fe7df0afdcf4fc2f27f8423e8c6874e6d4fed25ac8e091b3e0d9fd273a25094d",
+      "docs/figures_1gpu/plot_manifest.json": "38d11e40e1d7bf8db3e64655deab60c3848ae6535b74e5dedc4a3da83ea9f8f3",
+      "docs/figures_2gpu/plot_manifest.json": "ba1d34f10eae8de1a4958b1f7277e1bfd8ce17fda931189e5514b1cac6cff8c2",
+      "docs/report_template_rishabh_1GPU.manifest.json": "44c108c8c32464dd5b9601d7337e6e2b2f1c64047746249a721124709259987e",
+      "docs/report_template_rishabh_1GPU.md": "fdd51af0ec50a92c78a8cf53eb3743e0d80f57744db1ac23a63fde9cc64efbf7",
+      "docs/report_template_rishabh_2GPU.manifest.json": "7aa16da4a9b87e92204654f5040e37455d705b2d01dc15b791884e37afcde5c4",
+      "docs/report_template_rishabh_2GPU.md": "80f26349dd2fcaab6d491d4ad7d43c9553e4008706d8cb7313d62cc3f019593f",
+      "docs/reviews/2026-11-07/review_manifest.json": "99af49de5f0f75e2846a587fd33c22ea4af40ada9a350250ee1add058cb26a7a",
+      "include/cpu_locality.hpp": "176c058ea3dc95e09c203d326b9b28229847745426f7c3dfb9a82d8c3fce62d1",
+      "include/gpu.hpp": "d404ccf9e7bac8dfb6d31c4188a8251a4b07528792c509b2f089552f5c8187f7",
+      "include/gpu_execution.hpp": "d91759fcb9cef386d3d5f3935cea1d620d7dd1904bddb5711e62c02f210371ee",
+      "include/gpu_multi.hpp": "3aaf9cf692658e6c7f8457e40d2a8cd275df65a2aaaaffb840ec1910c967a1d1",
+      "include/matmul.hpp": "a67f2d641bc046a0964aba9eef7f57f63bb75c4b9b0305b8153210b44f2541d1",
+      "notebooks/Kaggle_HPC_Runbook.ipynb": "a35e241479a44bdd85a5ba84481204c45a17dbc1e9762a3604e161dcf7b3ee88",
+      "notebooks/Kaggle_HPC_Runbook_2GPU.ipynb": "2c663f00553497394cdac7955ffd081af5638887bc27e09baecfb5c3f6056b42",
+      "requirements.txt": "a5b743f043931b9c946aa9a447166b78b228430d9d9a1fb1c91758b2755cfda3",
+      "scripts/archive_results.py": "df6da32020e3e3152382d96a18066e117d745d5b7d053e991b4ad4fb5cb14092",
+      "scripts/build_cpu.ps1": "ced249f240e15db1657d9df28b477c9686f2982de9daf00af0cb332d07d52a47",
+      "scripts/common.py": "d78bcc9c4523c917cae70c7d5914e73174c58921e68f36f949676f53560ecb87",
+      "scripts/kaggle_run.py": "7ad6383c34085b6adabba40860d7a8427df16e71027d578524b11648f107c6b8",
+      "scripts/model_cpu_cache.py": "a16522f11fca954dc84e27ac5d80f2b995a10d82dbf34005e27778fba4b53e32",
+      "scripts/package_source.py": "293d276dd03b5d3feb465bd7ac3e2491e344544ab0fa76f5b7f2e66783e5a013",
+      "scripts/plot_results.py": "83db7f942c19dabd941418ee7758d5a8ff2744cb7ec5abe8024e3784dd1a2703",
+      "scripts/profile_project.py": "5fb73740bbbbdc6821e7b47f3b34fbcf59ea1bc9dcb7d96e2b62978993443fe8",
+      "scripts/report_results.py": "d173ee45c1ba26b1bc9d5e69437a560d389baa93bdabbf41ae6dde2187836f5b",
+      "scripts/roofline.py": "944ef0144447531df729970e3296afbc2db045763fe6165b996b5e2634342245",
+      "scripts/run_benchmarks.py": "8723eb9901398f1fd0beae9eea3acc027c9a1f3d9d3a33d18e52180855a1a391",
+      "scripts/run_cpu.ps1": "f4b95faf2eaa174acdc1b8c169fae48001245bab41b96b5c552cee7d8d8399c9",
+      "scripts/run_cpu_locality.py": "6a5beb62a1a0cfb021cd18d1896b5ae7b56bb344466c75c411b75232bb55fae8",
+      "scripts/run_tile_sweep.py": "81bf5d2b7fe9a5f8f3cb120e45073764942a53dd0b24ebe9c371640c1a75e022",
+      "scripts/validate.py": "d7116c245e43fde274c3281b2501e406c50f68228ca66530f609521772e31e74",
+      "src/cache_latency_probe.cpp": "1f3b7159c911e41a0de438ae7756f160e2586af3dec13a832752573545ec07f5",
+      "src/cache_model_driver.cpp": "3c46118bf57a3abd65c4ac7a8d789ad657b5c9b1d7dc073d76fc3db411671b77",
+      "src/cpu_locality.cpp": "a1186a3a14216e6788d5e550be8aa2ee7460a25903916a0a13cf629632f11ad2",
+      "src/cpu_locality_main.cpp": "7aa5b15bff343e40c517d9f32cf2f6d75fd6c72b2e4575b8e8cdf42efbf3d0fb",
+      "src/gpu.cu": "c0567b0ca7334d44b7f1145f77fc62aded3cb5223e8f3a2eccd2c8e843c9d0a8",
+      "src/gpu_multi.cu": "ed372721b1a3d3d2ce5bc03610d04d8d86b5bb992c3e62f54ed17ed402f950c6",
+      "src/main.cpp": "abdb06081fbf602822c7cb030403aa65908010819f7e6884704d309ce34f7a5b",
+      "src/matmul.cpp": "a3fee66d47e28e1de39c9e92dde62a1edb05685b3f680295e8e2addccf48a0e5",
+      "tests/fake_gpu.cpp": "a8af0f9795ce220414efd90e1f18b36b3da893f1ead32863716299ead0a750c0",
+      "tests/test_analysis.py": "49711126a08abe9f08d00ed97d0397db420b29568876cda3d1959a6386ecebb7",
+      "tests/test_cpu_locality.cpp": "dd7d05ce323a81bd7bfac4a479ccfa3c5b4d2a1dfb7305e9e34663ec469feb53",
+      "tests/test_cpu_locality_cli.cpp": "bbdc21c2d9cd62290d50c6993ec00754096c66d9d7201463c2fea335db8b0151",
+      "tests/test_cpu_locality_runner.py": "16d4832ba12e5c6c564175c799339c6dae1585c992426664885714f7ad3c0705",
+      "tests/test_cuda.cpp": "63c65724d141397e3bb11f63bff3d71f2fa1661a45bc4780b571ae4b200f40c4",
+      "tests/test_cuda_multi.cpp": "f28a9ac2926d3f40525c0d4f36a28d46cfd5ba218bb7c3d927b92aa5638b4b50",
+      "tests/test_gpu_execution.cpp": "b03af2536739189bf4b54e5318435d4c9a7f45ec3f251492e91c6073db4285d0",
+      "tests/test_kaggle.py": "6afbd0d450264a884fa35598f2399e2fc8672a29b8fb728827d4d7d5663ed24e",
+      "tests/test_matmul.cpp": "ecf078c1f69ecd6f7b25a52c657dfa124137ad336f8fd0c85c621b6cae85b4d9",
+      "tests/test_notebook_reruns.py": "d6972525d9e59477ed4bc983c42a2df37ebb01385ba1e665c8e76b2a34bc2f73",
+      "tests/test_notebook_setup.py": "7c541bae423b986f04f3e75b471a3706eca801dcae4307f742d576841f8ad417",
+      "tests/test_profile_output.cpp": "f004ef5fc3144624f900cd77cfd7e52a0cc7b5562189ec533f71c2fffd83a1e6",
+      "tests/test_scope_artifacts.cpp": "3afac6f69356bbbb96fd18de5683533e8613b9734eeb99d4dcc3cfbeea262327",
+      "tests/test_tile_sweep.py": "f435e7d3195522f2792a4187478c01ad67c6f91789fa617530988334165c0890",
+      "tests/test_tools.py": "b99740a96cda0099cb44e8c6c293114f8bf4f565d6a7c4567a92470c0bb2a790",
+      "tests/test_trial_schema.py": "ebee0ded003167bdd62d76233ec142c3003dd55fa2491220afb1d3635cc93a3e"
+    }
+  },
+  "binary_sha256": "b4122a1ac5d2fef15914086aa14d8fe4a0b552b54b00e31246263c926b154971",
+  "nvidia_smi": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 610.60, 4096 MiB",
+  "schema_version": 1,
+  "study": "optional single-GPU tile sensitivity",
+  "status": "complete",
+  "started_utc": "2026-11-25T04:01:12.519197+00:00",
+  "frozen_core_changed": false,
+  "timing_note": "Each trial runs resident and transfer-inclusive executions separately; both validate outside timers.",
+  "interpretation": "One laptop/session and a small size grid; not a universal optimal tile or measured occupancy study.",
+  "measurement_order": [
+    {
+      "n": 256,
+      "tile": 16
+    },
+    {
+      "n": 256,
+      "tile": 8
+    },
+    {
+      "n": 256,
+      "tile": 32
+    },
+    {
+      "n": 512,
+      "tile": 32
+    },
+    {
+      "n": 512,
+      "tile": 16
+    },
+    {
+      "n": 512,
+      "tile": 8
+    },
+    {
+      "n": 1024,
+      "tile": 16
+    },
+    {
+      "n": 1024,
+      "tile": 32
+    },
+    {
+      "n": 1024,
+      "tile": 8
+    }
+  ],
+  "supported_tiles": [
+    8,
+    16,
+    32
+  ],
+  "unsupported_tiles": [],
+  "completed_configurations": 9,
+  "device_id": "GPU-8ffafac5-430d-f915-6aa4-4ab53ac9b055",
+  "finished_utc": "2026-11-25T04:01:31.827619+00:00",
+  "trial_count": 45
+}

@@ -1,0 +1,15 @@
+{
+  "reference": "NumPy FP64 matmul",
+  "input_hash": "fnv1a64:58d58475ad99a37e",
+  "shape": [
+    256,
+    256
+  ],
+  "atol": 0.001,
+  "rtol": 0.001,
+  "exact": false,
+  "all_finite": true,
+  "validation_passed": true,
+  "max_abs_error": 1.3011244888616602e-05,
+  "relative_frobenius_error": 2.8879984015667467e-07
+}
