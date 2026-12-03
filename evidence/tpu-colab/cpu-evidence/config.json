@@ -1,0 +1,31 @@
+{
+  "sizes": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "blocks": [
+    32,
+    64,
+    128
+  ],
+  "threads": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24
+  ],
+  "repeats": 3,
+  "warmup": 1,
+  "seed": 42,
+  "sweeps": 1,
+  "order": "forward first, reversed configuration order second; no simultaneous measurement jobs",
+  "affinity": {
+    "requested_logical_processors": null,
+    "policy": "OS scheduling; affinity unchanged"
+  },
+  "precision": "FP32 input/output; FP64 validation; no fast-math or reassociation requested"
+}

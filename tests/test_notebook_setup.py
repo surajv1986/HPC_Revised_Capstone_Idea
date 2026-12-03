@@ -27,13 +27,28 @@ class KaggleInputTests(unittest.TestCase):
         self.inputs.mkdir()
         self.zip = self.inputs / "hpc_source.zip"
         create_package(ROOT, self.zip)
-        self.cells = [json.loads(p.read_bytes())["cells"][1] for p in sorted((ROOT / "notebooks").glob("*.ipynb"))]
-        self.assertEqual(len(self.cells), 2)
-        self.assertEqual(self.cells[0]["source"], self.cells[1]["source"])
+        def find_source_cell(nb_path):
+            doc = json.loads(nb_path.read_bytes())
+            matches = [c for c in doc["cells"] if c.get("cell_type") == "code" and "source_manifest.json" in "".join(c.get("source", []))]
+            self.assertEqual(len(matches), 1, f"Expected 1 source setup cell in {nb_path.name}")
+            return matches[0]
 
-    def run_cell(self, selected=None):
-        code = "".join(self.cells[0]["source"])
-        code = code.replace('Path("/kaggle/input")', 'inputs').replace('Path("/kaggle/working")', 'work')
+        self.nb_paths = sorted((ROOT / "notebooks").glob("*.ipynb"))
+        self.cells = [find_source_cell(p) for p in self.nb_paths]
+        self.assertEqual(len(self.cells), 3)
+        # Check the two original Kaggle GPU notebooks remain identical
+        gpu_cells = [find_source_cell(p) for p in self.nb_paths if "TPU" not in p.name]
+        self.assertEqual(len(gpu_cells), 2)
+        self.assertEqual(gpu_cells[0]["source"], gpu_cells[1]["source"])
+
+    def run_cell(self, selected=None, cell_index=0):
+        code = "".join(self.cells[cell_index]["source"])
+        code = (
+            code.replace('Path("/kaggle/input")', 'inputs')
+                .replace('Path("/kaggle/working")', 'work')
+                .replace('Path(os.environ.get("HPC_INPUT_ROOT", "/kaggle/input"))', 'inputs')
+                .replace('Path(os.environ.get("HPC_WORK_ROOT", "/kaggle/working"))', 'work')
+        )
         if selected:
             code = code.replace('SOURCE_INPUT = ""', "SOURCE_INPUT = " + repr(str(selected)))
         state = {"inputs": self.inputs, "work": self.work}
@@ -46,7 +61,8 @@ class KaggleInputTests(unittest.TestCase):
         return state
 
     def test_zip_folder_selection_rerun_and_handoff(self):
-        first = self.run_cell()
+        tpu_idx = next(i for i, p in enumerate(self.nb_paths) if "TPU" in p.name)
+        first = self.run_cell(cell_index=tpu_idx)
         folder = self.inputs / "expanded"
         with zipfile.ZipFile(self.zip) as archive:
             archive.extractall(folder)

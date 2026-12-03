@@ -1,0 +1,332 @@
+{
+  "recorded_utc": "2026-11-28T13:48:45.065164+00:00",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "numpy": "2.4.6",
+  "logical_cpu_count": 24,
+  "thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "OMP_DYNAMIC": null,
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null,
+    "GOMP_CPU_AFFINITY": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "counter_tools_detected": {
+    "perf": null,
+    "vtune": null,
+    "pcm": null,
+    "likwid-perfctr": null,
+    "wpr": null,
+    "xperf": null
+  },
+  "counter_evidence": {
+    "status": "not_collected",
+    "note": "No hardware-counter sample is inferred from runtime or cache capacity. Tool presence does not imply permission."
+  },
+  "topology": {
+    "status": "observed",
+    "model": "AMD EPYC 7B13",
+    "api": "Linux sysfs/procfs",
+    "caches": [
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "9,21"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "9,21"
+      },
+      {
+        "level": "3",
+        "type": "Unified",
+        "size": "32768K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "8-11,20-23"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "9,21"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "11,23"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "11,23"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "11,23"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "7,19"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "7,19"
+      },
+      {
+        "level": "3",
+        "type": "Unified",
+        "size": "32768K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "0-7,12-19"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "7,19"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "6,18"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "6,18"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "6,18"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "5,17"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "5,17"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "5,17"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "4,16"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "4,16"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "4,16"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "3,15"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "3,15"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "3,15"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "2,14"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "2,14"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "2,14"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "1,13"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "1,13"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "1,13"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "10,22"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "10,22"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "10,22"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "0,12"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "0,12"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "0,12"
+      },
+      {
+        "level": "2",
+        "type": "Unified",
+        "size": "512K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "8,20"
+      },
+      {
+        "level": "1",
+        "type": "Data",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "8,20"
+      },
+      {
+        "level": "1",
+        "type": "Instruction",
+        "size": "32K",
+        "line_size_bytes": "64",
+        "shared_cpu_list": "8,20"
+      }
+    ],
+    "permitted_logical_processors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "measurement_affinity": {
+    "requested_logical_processors": null,
+    "policy": "OS scheduling; affinity unchanged"
+  }
+}
