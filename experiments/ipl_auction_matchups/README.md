@@ -8,11 +8,12 @@
 |---|---|---|
 | aggregate | lens-weighted balls / runs / bowler-credited dismissals per (phase, batter, bowler) | small |
 | smooth | empirical-Bayes estimate for every pair: observed balls pull away from (batter phase rate) x (bowler phase factor) | small |
-| features | matchup fingerprint = deviation from the league against each opponent, per phase, runs and outs, row-normalised | small |
-| **GEMM** | **S = X Xᵀ** for batters (472 x 3,462) and bowlers (479 x 4,428), all-time lens: **3.6 GFLOP** | dominant |
+| features | matchup fingerprint = deviation from the league against each opponent, per phase, runs and outs, row-normalised | small once optimised (see below) |
+| Xᵀ | blocked transpose of X, needed by L0-L4 as the right-hand side; L5 skips it | small |
+| **GEMM** | **S = X Xᵀ** for batters (1,223 x 6,444) and bowlers (1,074 x 7,338), default lens `all_leagues_5y`: **36.2 GFLOP** | dominant on the CPU |
 | top-k | best 5 look-alikes per player among active players or the official auction pool | small |
 
-The GEMM runs at five levels (`gemm_kernels.hpp`, `gemm_cuda.cu`):
+The GEMM runs at six levels (`gemm_kernels.hpp`, `gemm_cuda.cu`):
 
 | Level | Where | Idea |
 |---|---|---|
@@ -21,8 +22,9 @@ The GEMM runs at five levels (`gemm_kernels.hpp`, `gemm_cuda.cu`):
 | L2 tiled i-k-j | 1 CPU core | BI x BK x BJ cache blocks |
 | L3 OpenMP + SIMD | all CPU cores | L2 + threads over output tiles + `omp simd` on 64-byte-aligned rows |
 | L4 CUDA register-tiled | GPU (`make cuda`) | 64 x 64 shared-memory tile per block, 4 x 4 outputs per thread; timed **including** H2D of X, Xᵀ and D2H of S |
+| L5 CUDA symmetric, X only | GPU (`make cuda`) | L4's tiles with the right-hand panel read from X itself: only X is copied (half of L4's H2D), no Xᵀ on the host, only tiles on/above the diagonal computed (about half the FLOPs) and mirrored through shared memory |
 
-Levels 1-4 are verified against L0, and the notebook re-checks the result against NumPy float64. For L4 the CSV also splits each call into `gpu_h2d_ms`, `gpu_kernel_ms` and `gpu_d2h_ms` (CUDA events), and `kernel_gflops` is the kernel-only rate. The refresh budget is judged on the full call, because X changes with every lens and has to be copied each time.
+Levels 1-5 are verified against L0, and the notebook re-checks the result against NumPy float64. For L4 and L5 the CSV also splits each call into `gpu_h2d_ms`, `gpu_kernel_ms` and `gpu_d2h_ms` (CUDA events), and `kernel_gflops` is the kernel-only rate. The refresh budget is judged on the full call, because X changes with every lens and has to be copied each time.
 
 **Budget.** These are Nielsen's response-time limits for interactive tools: 0.1 s feels instant, and 1 s keeps the user's flow. The notebook marks which level meets which.
 
@@ -54,16 +56,24 @@ make run POOL=auction_pool.txt          # restrict candidates to the official au
 make run THREADS=8                      # Level 3 thread count
 ./auction_engine --since 2023 --half-life 1 --phases 0,1,1   # custom lens
 make profile                            # Linux perf stat, L0 vs L1 cache misses
+make war-room                           # top-20 look-alikes per lens -> results/war_room/war_room.html
+make study                              # peaks, L3 thread scaling, L2/L3 tile sweep, roofline -> results/study/
+make nsys                               # Nsight Systems timelines of L4 and L5 (needs make cuda + nsys)
 ```
 
-### CUDA level L4 (Linux + NVIDIA GPU, e.g. Kaggle T4)
+**Study (`--study`).** For the report's scaling, locality and intensity questions: a STREAM-style triad and an FMA loop give this machine's bandwidth and compute roofs (1 thread and all threads); the full refresh is timed with L3 at 1, 2, 4, ... threads (speed-up, efficiency, Karp-Flatt serial fraction); L2 (1 thread) and L3 (all threads) run over 48 tile shapes BI x BK x BJ; and L3 runs on every preset lens for the roofline. Notebook section 4 plots all of it, with the GPU levels on a second roofline built from the card's published FP32 peak, memory bandwidth and PCIe link.
+
+**Auction war room.** `make war-room` builds a self-contained page (no server, no Python) for the auction room: pick a batter or bowler, mark lots as *sold to rival* / *we bought*, and get replacements ranked by consensus across the lenses you select (sum of cosine over lenses / lenses where the target is profiled), with India-pathway/overseas, IPL-experience and season filters. Notebook section 1b runs the same flow with widgets; both read and write the same board JSON.
+
+### CUDA levels L4-L5 (Linux + NVIDIA GPU, e.g. WSL2 or Kaggle T4)
 
 ```bash
-make test-cuda CUDA_ARCH=-arch=sm_75     # L4 vs float64 on 11 awkward shapes (T4 = sm_75)
-make cuda      CUDA_ARCH=-arch=sm_75     # builds ./auction_engine_cuda (L0-L4)
-./auction_engine_cuda --out results --repeats 5                      # L0-L4 on the default lens
-./auction_engine_cuda --sweep --sweep-level 4 --out results --repeats 5   # every lens with L4
-./auction_engine_cuda --only 4 --no-verify --repeats 5               # L4 only, e.g. under nsys
+make test-cuda CUDA_ARCH=-arch=sm_75     # L4 and L5 vs float64 on awkward shapes (T4 = sm_75)
+make cuda      CUDA_ARCH=-arch=sm_75     # builds ./auction_engine_cuda (L0-L5)
+./auction_engine_cuda --out results --repeats 5                      # L0-L5 on the default lens
+./auction_engine_cuda --sweep --sweep-level 5 --out results --repeats 5   # every lens with L5
+./auction_engine_cuda --only 5 --no-verify --repeats 5               # L5 only, e.g. under nsys
+./auction_engine_cuda --pinned --only 5 --no-verify --out results/pinned/L5   # host matrices in pinned memory
 ```
 
 `CUDA_ARCH` defaults to `-arch=native`. The easiest route on any Linux/WSL2 machine is to open `auction_dashboard.ipynb` and run all cells: section 0 does the checks, build, GPU test and runs.
@@ -74,8 +84,8 @@ On Kaggle: upload this folder (without `data/raw/`) as a dataset, start a notebo
 !cp -r /kaggle/input/<your-dataset>/ipl_auction_matchups /kaggle/working/ && cd /kaggle/working/ipl_auction_matchups && nvidia-smi -L
 %cd /kaggle/working/ipl_auction_matchups
 !make test-cuda cuda CUDA_ARCH=-arch=sm_75
-!./auction_engine_cuda --out results --repeats 5 && ./auction_engine_cuda --sweep --sweep-level 4 --out results --repeats 5
-!nsys profile -o results/l4 --stats=true ./auction_engine_cuda --only 4 --no-verify --repeats 3   # optional timeline
+!./auction_engine_cuda --out results --repeats 5 && ./auction_engine_cuda --sweep --sweep-level 5 --out results --repeats 5
+!nsys profile -o results/l5 --stats=true ./auction_engine_cuda --only 5 --no-verify --repeats 3   # optional timeline
 ```
 
 Download `results/benchmark_auction.csv` and `results/lens_sweep.csv`.
@@ -86,13 +96,41 @@ The registered player list for the auction goes to franchises in the week before
 
 | File | Contents |
 |---|---|
-| `benchmark_auction.csv` | per level: stage times, GEMM ms, refresh ms, GFLOPS, speedups, error vs L0 |
-| `lens_sweep.csv` | full refresh time per preset lens with L3 |
+| `benchmark_auction.csv` | per level: stage times (incl. `transpose_ms`, 0 for L5), GEMM ms, refresh ms, GFLOPS, speedups, error vs L0, GPU H2D/kernel/D2H split |
+| `lens_sweep.csv` | full refresh time per preset lens with the sweep level |
+| `pinned/L4`, `pinned/L5` | the GPU levels again with `--pinned` (notebook section 0) |
+| `war_room/` | top-20 look-alikes per lens and `war_room.html` (`make war-room`) |
+| `study/` | `machine_peaks.csv`, `thread_scaling.csv`, `tile_sweep.csv`, `roofline_points.csv` (`make study`) |
+| `nsys/` | `L4.nsys-rep`, `L5.nsys-rep` timelines (`make nsys`) |
 | `lookalikes.csv`, `lookalikes_by_lens.csv` | top-5 look-alikes for every profiled batter and bowler |
 | `matchups_top.csv` | smoothed matchup slice used for the heat map |
 | `X_*.f32`, `S_*.f32`, `matrices_*.json` | fingerprints and similarity matrices for the trust check |
 
-## Sample runs (Linux VM on an M4 Mac, 4 vCPUs, GCC, -mcpu=native)
+## Sample runs
+
+**Reference machine.** All report numbers, CPU and GPU, come from one machine: Windows 11 + WSL2 with a Ryzen 9 7900X and an RTX 5060 Ti. Run the notebook there inside WSL2. Numbers from other machines are kept below only as development notes.
+
+### Windows 11 + WSL2: Ryzen 9 7900X (12 cores, 16 OpenMP threads) + RTX 5060 Ti (sm_120), 28 Nov 2026
+
+Default lens `all_leagues_5y`, 36.2 GFLOP per refresh, median of 5 (commit `7af135a`, before the features and L5 changes below):
+
+| Level | GEMM | Refresh | Budget |
+|---|---|---|---|
+| L0 naive i-j-k | 66,094 ms | 66.2 s | misses 1 s by 66x |
+| L1 interchange | 2,027 ms | 2.12 s | misses 1 s |
+| L2 tiled (32/32/256) | 1,626 ms | 1.72 s | misses 1 s |
+| L3 OpenMP + SIMD (16 threads) | 116 ms | 209 ms | within 1 s |
+| L4 CUDA (H2D 10.5 + kernel 8.0 + D2H 1.8 ms) | 20.3 ms | 114 ms | within 1 s, misses 0.1 s by 14 ms |
+
+The L4 kernel alone runs at 4.5 TFLOPS. With the GPU the GEMM is no longer the bottleneck: building the fingerprints took 76 of the 114 ms. Three causes, fixed in the next commit:
+
+- every refresh allocated four new ~31 MB matrices, so their pages were zeroed and faulted in again (`Matrix::resize` now keeps the buffers across refreshes and lenses);
+- the bowler fingerprints were filled by walking batters for a fixed bowler, a stride of a whole model row per read (now filled in blocks of 32 bowlers, reading neighbouring cells);
+- Xᵀ was built inside the features stage even for levels that do not need it (now its own stage; L5 skips it).
+
+The output is bit-identical (same X, same look-alike lists). On a 2-vCPU Linux VM the features stage went from 119 ms to 32 ms plus 14 ms for Xᵀ. GPU numbers for L5 and the faster features stage: rerun the notebook.
+
+### Development note: Linux VM on an M4 Mac, 4 vCPUs (not used in the report)
 
 **All 12 competitions:** 6,675 matches and 1.5 M balls. With the default lens `all_leagues_5y`, X is 1,223 x 6,444 for batters and 1,074 x 7,338 for bowlers, which is **36.2 GFLOP** per refresh:
 

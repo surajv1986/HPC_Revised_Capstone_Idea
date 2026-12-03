@@ -1,4 +1,4 @@
-// test_gemm_cuda.cpp - correctness test for the CUDA level L4 (make test-cuda).
+// test_gemm_cuda.cpp - correctness test for the CUDA levels L4 and L5 (make test-cuda).
 //
 // Compares gemm_l4_cuda_regtile with a float64 CPU reference on shapes chosen to
 // hit every edge of the 64 x 64 x 16 tiling: 1 x 1, sizes one below / at / one
@@ -12,6 +12,7 @@
 #include <cmath>
 #include <cstdio>
 #include <random>
+#include <utility>
 
 namespace {
 
@@ -62,6 +63,41 @@ bool run(const Shape& s, std::mt19937& rng, bool symmetric) {
     return ok;
 }
 
+// Level 5: C = A * A^T from A alone (no B). Checks the value against float64,
+// exact symmetry (mirrored tiles must equal the computed ones bit for bit) and
+// that row padding stays zero.
+bool run_syrk(std::size_t m, std::size_t k, const char* what, std::mt19937& rng) {
+    gemm::Matrix A(m, k), C(m, m), none;
+    fill(A, rng);
+    for (std::size_t i = 0; i < C.rows(); ++i)
+        for (std::size_t j = 0; j < C.ld(); ++j) C.row(i)[j] = j < C.cols() ? NAN : 0.0f;
+
+    gemm::gemm_l5_cuda_syrk(A, none, C, gemm::TileConfig{});
+
+    double max_err = 0.0, ref_max = 0.0;
+    bool finite = true, pad_ok = true, sym = true;
+    for (std::size_t i = 0; i < m; ++i) {
+        for (std::size_t j = 0; j < m; ++j) {
+            double ref = 0.0;
+            for (std::size_t q = 0; q < k; ++q) ref += static_cast<double>(A.at(i, q)) * A.at(j, q);
+            const double got = C.at(i, j);
+            if (!std::isfinite(got)) finite = false;
+            if (C.at(i, j) != C.at(j, i)) sym = false;
+            max_err = std::max(max_err, std::fabs(got - ref));
+            ref_max = std::max(ref_max, std::fabs(ref));
+        }
+        for (std::size_t j = m; j < C.ld(); ++j)
+            if (C.row(i)[j] != 0.0f) pad_ok = false;
+    }
+    const double tol = 1e-5 * std::sqrt(static_cast<double>(std::max<std::size_t>(k, 1))) * std::max(1.0, ref_max);
+    const bool ok = finite && pad_ok && sym && max_err <= tol;
+    const auto& t = gemm::gpu_last_timing();
+    std::printf("%-4s L5 %5zu x %5zu  %-30s max_abs_err %.2e (tol %.1e)  H2D %.3f  kernel %.3f  D2H %.3f ms%s%s%s\n",
+                ok ? "ok" : "FAIL", m, k, what, max_err, tol, t.h2d_ms, t.kernel_ms, t.d2h_ms,
+                finite ? "" : "  NON-FINITE", pad_ok ? "" : "  PADDING-WRITTEN", sym ? "" : "  NOT-SYMMETRIC");
+    return ok;
+}
+
 }  // namespace
 
 int main() {
@@ -84,6 +120,16 @@ int main() {
         for (const auto& s : shapes) all = run(s, rng, false) && all;
         all = run({257, 257, 1601, "S = X * X^T"}, rng, true) && all;
         std::printf("%s\n", all ? "All L4 checks passed." : "L4 CHECKS FAILED.");
+        bool all5 = true;
+        const std::pair<std::size_t, std::size_t> syrk[] = {
+            {1, 1}, {64, 16}, {63, 15}, {65, 17}, {128, 33}, {129, 64}, {600, 3001}, {7, 4099}, {130, 1}, {200, 50}};
+        const char* what[] = {"scalar", "exactly one tile", "one below a tile", "one above a tile",
+                              "2 x 2 tiles (mirror)", "3 x 3 tiles, ragged", "auction-like, big",
+                              "long K, tiny output", "K = 1", "small after big (reuse)"};
+        for (std::size_t i = 0; i < sizeof(syrk) / sizeof(syrk[0]); ++i)
+            all5 = run_syrk(syrk[i].first, syrk[i].second, what[i], rng) && all5;
+        std::printf("%s\n", all5 ? "All L5 checks passed." : "L5 CHECKS FAILED.");
+        all = all && all5;
         return all ? 0 : 1;
     } catch (const std::exception& e) {
         std::fprintf(stderr, "error: %s\n", e.what());

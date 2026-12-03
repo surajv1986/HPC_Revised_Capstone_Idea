@@ -39,6 +39,18 @@ inline std::size_t round_up(std::size_t value, std::size_t multiple) {
     return ((value + multiple - 1) / multiple) * multiple;
 }
 
+// Optional page-locked (pinned) host memory for Matrix storage, so cudaMemcpy
+// can DMA straight from it instead of staging through a driver bounce buffer.
+// Off by default; `--pinned` turns it on in CUDA builds before any Matrix is made.
+inline bool& use_pinned_host() {
+    static bool on = false;
+    return on;
+}
+#ifdef GEMM_WITH_CUDA
+float* pinned_float_alloc(std::size_t count);  // gemm_cuda.cu: cudaMallocHost, zeroed
+void pinned_free(float* p) noexcept;
+#endif
+
 inline float* aligned_float_alloc(std::size_t count) {
     const std::size_t bytes = round_up(std::max<std::size_t>(count * sizeof(float), kAlignBytes), kAlignBytes);
 #if defined(_WIN32)
@@ -53,7 +65,14 @@ inline float* aligned_float_alloc(std::size_t count) {
 }
 
 struct AlignedDeleter {
+    bool pinned = false;
     void operator()(float* p) const noexcept {
+#ifdef GEMM_WITH_CUDA
+        if (pinned) {
+            pinned_free(p);
+            return;
+        }
+#endif
 #if defined(_WIN32)
         _aligned_free(p);
 #else
@@ -69,7 +88,26 @@ public:
     Matrix() = default;
     Matrix(std::size_t rows, std::size_t cols)
         : rows_(rows), cols_(cols), ld_(round_up(std::max<std::size_t>(cols, 1), kAlignFloats)),
-          data_(aligned_float_alloc(rows * ld_)) {}
+          capacity_(rows * ld_), data_(allocate(capacity_)) {}
+
+    // Change the shape, keeping the buffer when it is big enough. A live lens
+    // refresh reuses its matrices: a fresh 30 MB allocation would be zeroed and
+    // page-faulted in again on every refresh. Same shape: contents are kept.
+    // New shape: the buffer is zeroed (padding columns must stay zero).
+    void resize(std::size_t rows, std::size_t cols) {
+        const std::size_t ld = round_up(std::max<std::size_t>(cols, 1), kAlignFloats);
+        if (rows == rows_ && cols == cols_ && data_) return;
+        if (rows * ld > capacity_ || !data_) {
+            data_.reset();
+            data_ = allocate(rows * ld);
+            capacity_ = rows * ld;
+        } else {
+            std::memset(data_.get(), 0, rows * ld * sizeof(float));
+        }
+        rows_ = rows;
+        cols_ = cols;
+        ld_ = ld;
+    }
 
     std::size_t rows() const { return rows_; }
     std::size_t cols() const { return cols_; }
@@ -83,9 +121,18 @@ public:
     void fill_zero() { std::memset(data_.get(), 0, rows_ * ld_ * sizeof(float)); }
 
 private:
+    using Buffer = std::unique_ptr<float, AlignedDeleter>;
+    static Buffer allocate(std::size_t count) {
+#ifdef GEMM_WITH_CUDA
+        if (use_pinned_host()) return Buffer(pinned_float_alloc(count), AlignedDeleter{true});
+#endif
+        return Buffer(aligned_float_alloc(count), AlignedDeleter{false});
+    }
+
     std::size_t rows_ = 0;
     std::size_t cols_ = 0;
     std::size_t ld_ = 0;
+    std::size_t capacity_ = 0;  // floats allocated
     std::unique_ptr<float, AlignedDeleter> data_;
 };
 
@@ -245,6 +292,7 @@ struct KernelInfo {
     GemmFn fn;
     bool multithreaded;
     bool gpu = false;
+    bool needs_xt = true;  // takes X^T as the right-hand side (L5 reads X for both operands)
 };
 
 // ---------------------------------------------------------------------------
@@ -260,6 +308,9 @@ struct GpuTiming {
 
 #ifdef GEMM_WITH_CUDA
 void gemm_l4_cuda_regtile(const Matrix& A, const Matrix& B, Matrix& C, const TileConfig& t);
+// Level 5: C = A * A^T only (B is ignored, may be empty). Copies A once, computes
+// only the tiles on and above the diagonal and mirrors them.
+void gemm_l5_cuda_syrk(const Matrix& A, const Matrix& B, Matrix& C, const TileConfig& t);
 const GpuTiming& gpu_last_timing();
 std::string gpu_device_name();
 constexpr bool kHaveCuda = true;
@@ -276,6 +327,8 @@ inline const std::vector<KernelInfo>& kernels() {
 #ifdef GEMM_WITH_CUDA
         {4, "L4_cuda_regtile", "CUDA 64x64 shared-memory tile, 4x4 outputs per thread (incl. H2D/D2H)",
          gemm_l4_cuda_regtile, false, true},
+        {5, "L5_cuda_syrk", "L4 tiles reading X for both operands: X copied once, no X^T, upper tiles + mirror",
+         gemm_l5_cuda_syrk, false, true, false},
 #endif
     };
     return list;
