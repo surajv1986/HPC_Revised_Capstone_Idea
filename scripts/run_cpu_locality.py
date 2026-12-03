@@ -35,7 +35,7 @@ CORE_API_SOURCE = "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-
 
 def write_json(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def sha256(path: Path) -> str:
@@ -122,7 +122,21 @@ def linux_topology() -> dict:
         except OSError:
             continue
     return {"status": "observed", "model": model, "api": "Linux sysfs/procfs", "caches": list(records.values()),
-            "permitted_logical_processors": sorted(os.sched_getaffinity(0))}
+            "permitted_logical_processors": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else list(range(os.cpu_count() or 1))}
+
+
+def darwin_topology() -> dict:
+    brand = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True, check=False).stdout.strip() or platform.processor()
+    l1d = subprocess.run(["sysctl", "-n", "hw.l1dcachesize"], capture_output=True, text=True, check=False).stdout.strip()
+    l2 = subprocess.run(["sysctl", "-n", "hw.l2cachesize"], capture_output=True, text=True, check=False).stdout.strip()
+    cores = os.cpu_count() or 1
+    caches = []
+    if l1d and l1d.isdigit():
+        caches.append({"level": "1", "type": "Data", "size": f"{int(l1d)//1024}K", "line_size_bytes": "64"})
+    if l2 and l2.isdigit():
+        caches.append({"level": "2", "type": "Unified", "size": f"{int(l2)//1024}K", "line_size_bytes": "64"})
+    return {"status": "observed", "model": brand, "api": "macOS sysctl", "caches": caches,
+            "permitted_logical_processors": list(range(cores))}
 
 
 def machine_inventory() -> dict:
@@ -136,7 +150,12 @@ def machine_inventory() -> dict:
                   ("perf", "vtune", "pcm", "likwid-perfctr", "wpr", "xperf")},
               "counter_evidence": {"status": "not_collected", "note": "No hardware-counter sample is inferred from runtime or cache capacity. Tool presence does not imply permission."}}
     try:
-        result["topology"] = windows_topology() if os.name == "nt" else linux_topology()
+        if os.name == "nt":
+            result["topology"] = windows_topology()
+        elif sys.platform == "darwin":
+            result["topology"] = darwin_topology()
+        else:
+            result["topology"] = linux_topology()
     except (OSError, ValueError, AttributeError) as error:
         result["topology"] = {"status": "unavailable", "reason": str(error)}
     if os.name == "nt":
@@ -182,6 +201,9 @@ def set_cpu_affinity(cpus: list[int] | None) -> dict:
             raise OSError(ctypes.get_last_error(), "Cannot set requested process affinity")
         return {"requested_logical_processors": cpus, "previous_mask_hex": hex(previous.value), "applied_mask_hex": hex(mask),
                 "policy": "Process affinity inherited by child benchmarks; no fixed thread-ID-to-CPU mapping"}
+    if not hasattr(os, "sched_setaffinity"):
+        return {"requested_logical_processors": cpus,
+                "policy": "macOS Darwin does not support thread affinity; OS scheduling used"}
     previous = sorted(os.sched_getaffinity(0))
     if not set(cpus).issubset(previous):
         raise ValueError("Requested CPUs exceed the existing process allowance")

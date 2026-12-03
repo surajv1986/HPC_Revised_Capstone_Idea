@@ -161,7 +161,7 @@ def main() -> int:
         profiles = json.loads((Path(args.profile_dir) / "profile_summary.json").read_text(encoding="utf-8")) if args.profile_dir else None
         output = Path(args.output).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(render(summary, metadata, provenance, bool(args.input), profiles), encoding="utf-8", newline="\n")
+        output.write_text(render(summary, metadata, provenance, bool(args.input), profiles), encoding="utf-8")
         write_json(output.with_suffix(".manifest.json"), {"schema_version": 1, **provenance, "report_sha256": sha256(output),
                     "source_path": portable_path(source), "summary_scope_row_count": len(summary)})
         print(f"Wrote {output} ({provenance['status']})")
