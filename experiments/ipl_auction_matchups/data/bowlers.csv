@@ -1,0 +1,2158 @@
+id,name,balls,runs,outs,first_season,last_season,last_team,leagues,ipl_balls,ipl_last_team
+0,SP Narine,13004,13071,572,2012,2026,Trinbago Knight Riders,IPL;CPL;BPL;T20I;ILT20;MLC;T20 Blast;PSL;BBL;SA20,4657,Kolkata Knight Riders
+1,DJ Bravo,9652,12807,556,2006,2024,Trinbago Knight Riders,IPL;CPL;T20I;BBL;BPL;T20 Blast;ILT20;PSL;MLC,3129,Chennai Super Kings
+2,Rashid Khan,8442,9348,452,2016,2026,Gujarat Titans,IPL;BBL;PSL;T20 Blast;SA20;CPL;BPL;MLC;ILT20,3530,Gujarat Titans
+3,AD Russell,8058,11736,461,2011,2026,Jamaica Kingsmen,CPL;IPL;T20I;BPL;MLC;BBL;ILT20;PSL;LPL;T20 Blast;SA20,1819,Kolkata Knight Riders
+4,CJ Jordan,7823,10700,412,2014,2026,Surrey,T20 Blast;T20I;BBL;PSL;IPL;ILT20;CPL;Super Smash;BPL,673,Mumbai Indians
+5,Shakib Al Hasan,7609,8679,386,2007,2026,Jaffna Kings,BPL;T20I;IPL;CPL;LPL;PSL;MLC;BBL;ILT20,1484,Kolkata Knight Riders
+6,Imad Wasim,7141,7802,322,2015,2026,Islamabad United,PSL;CPL;T20I;T20 Blast;BPL;BBL;MLC;LPL;ILT20,0,
+7,JO Holder,7067,9478,374,2013,2026,St Kitts and Nevis Patriots,CPL;T20I;IPL;ILT20;MLC;PSL;SA20;BPL;BBL;Super Smash,1229,Gujarat Titans
+8,Imran Tahir,7056,8024,438,2013,2026,Guyana Amazon Warriors,CPL;IPL;PSL;T20 Blast;T20I;SA20;LPL;ILT20;BPL,1317,Chennai Super Kings
+9,Mohammad Amir,6977,8198,376,2009,2026,Nottinghamshire,PSL;T20I;T20 Blast;CPL;BPL;ILT20;LPL,0,
+10,A Zampa,6698,8287,373,2012,2026,Australia,BBL;T20I;T20 Blast;IPL;CPL;ILT20;PSL;MLC,467,Sunrisers Hyderabad
+11,B Kumar,6419,7838,307,2011,2026,India,IPL;T20I,4613,Royal Challengers Bengaluru
+12,Shadab Khan,6210,7751,336,2017,2026,Pakistan,PSL;T20I;T20 Blast;CPL;BBL;BPL;LPL;MLC;ILT20,0,
+13,TA Boult,6144,8174,330,2013,2026,MI New York,IPL;T20I;MLC;ILT20;SA20;BBL;Super Smash,2782,Mumbai Indians
+14,Mustafizur Rahman,6087,7358,344,2015,2026,Bangladesh,T20I;BPL;IPL;PSL;ILT20;LPL;T20 Blast,1372,Delhi Capitals
+15,R Ashwin,6038,6961,242,2009,2026,San Francisco Unicorns,IPL;T20I;MLC,4714,Chennai Super Kings
+16,CJ Green,5822,6699,250,2015,2026,Barbados Tridents,BBL;CPL;T20 Blast;PSL;SA20;T20I;IPL,17,Kolkata Knight Riders
+17,YS Chahal,5795,7596,323,2013,2026,Punjab Kings,IPL;T20I,4050,Punjab Kings
+18,AJ Tye,5749,7630,371,2014,2026,Yorkshire,BBL;T20 Blast;IPL;T20I;MLC;PSL,687,Lucknow Super Giants
+19,AJ Hosein,5659,6689,257,2014,2026,West Indies,CPL;T20I;ILT20;MLC;BBL;PSL;SA20;IPL,174,Chennai Super Kings
+20,DJ Willey,5643,7354,291,2014,2026,Northamptonshire,T20 Blast;T20I;ILT20;BBL;PSL;IPL;SA20,216,Royal Challengers Bangalore
+21,SR Patel,5531,6693,248,2011,2025,Derbyshire,T20 Blast;PSL;BPL;LPL;T20I;BBL;Super Smash;CPL;ILT20,0,
+22,JJ Bumrah,5530,6271,298,2013,2026,India,IPL;T20I,3670,Mumbai Indians
+23,RA Jadeja,5487,6845,223,2008,2026,Rajasthan Royals,IPL;T20I,4261,Rajasthan Royals
+24,AR Patel,5412,6795,238,2014,2026,India,IPL;T20I,3579,Delhi Capitals
+25,SM Curran,5307,7543,259,2015,2026,England,T20 Blast;IPL;T20I;ILT20;SA20;Super Smash;BBL,1260,Chennai Super Kings
+26,AU Rashid,5247,6415,282,2009,2026,England,T20I;T20 Blast;SA20;ILT20;BBL;IPL;BPL,60,Sunrisers Hyderabad
+27,IS Sodhi,5211,6837,283,2014,2026,New Zealand,T20I;Super Smash;T20 Blast;IPL;CPL;BBL,181,Rajasthan Royals
+28,Shahid Afridi,5199,5807,243,2006,2022,Quetta Gladiators,T20I;PSL;BPL;T20 Blast;CPL;IPL;BBL;LPL,181,Deccan Chargers
+29,Haris Rauf,5187,7204,320,2019,2026,San Francisco Unicorns,T20I;PSL;MLC;BBL;BPL;T20 Blast,0,
+30,SL Malinga,5134,5821,295,2006,2020,Sri Lanka,IPL;T20I;BBL;BPL;CPL,2845,Mumbai Indians
+31,Shaheen Shah Afridi,4976,6414,311,2018,2026,Kandy Royals,PSL;T20I;T20 Blast;LPL;ILT20;BPL;BBL,0,
+32,MJ Santner,4968,5834,249,2015,2026,New Zealand,T20I;T20 Blast;IPL;Super Smash;MLC;CPL,688,Mumbai Indians
+33,Mohammad Nabi,4892,5458,228,2013,2026,Guyana Amazon Warriors,BPL;T20 Blast;CPL;BBL;PSL;IPL;ILT20;LPL,417,Mumbai Indians
+34,PWH de Silva,4856,5834,318,2017,2026,Sri Lanka,T20I;LPL;IPL;ILT20;CPL;BPL,798,Rajasthan Royals
+35,LA Dawson,4799,5819,225,2014,2026,England,T20 Blast;T20I;PSL;SA20;BPL;ILT20;BBL,0,
+36,Mujeeb Ur Rahman,4792,5253,215,2017,2026,Barbados Tridents,BBL;T20 Blast;CPL;BPL;LPL;SA20;IPL;PSL;ILT20,446,Mumbai Indians
+37,K Rabada,4789,6454,275,2014,2026,Gujarat Titans,IPL;T20I;SA20;T20 Blast;MLC,2303,Gujarat Titans
+38,Hasan Ali,4770,6323,316,2016,2026,Yorkshire,PSL;T20I;T20 Blast;BPL;BBL;CPL;LPL,0,
+39,DR Sams,4749,6677,285,2017,2026,Barbados Tridents,BBL;T20 Blast;CPL;IPL;PSL;T20I;ILT20;MLC,362,Mumbai Indians
+40,TS Mills,4742,6285,279,2014,2026,Sussex,T20 Blast;PSL;BBL;T20I;IPL;ILT20;SA20;BPL;CPL,209,Mumbai Indians
+41,M Theekshana,4700,5697,202,2020,2026,Sri Lanka,T20I;LPL;IPL;CPL;ILT20;SA20;PSL,878,Rajasthan Royals
+42,KA Pollard,4644,6300,226,2008,2026,Trinbago Knight Riders,IPL;CPL;T20I;MLC;PSL;BBL;BPL;SA20;ILT20;T20 Blast,1496,Mumbai Indians
+43,TG Southee,4631,6276,239,2008,2025,Sharjah Warriorz,T20I;IPL;ILT20;T20 Blast;Super Smash,1210,Kolkata Knight Riders
+44,Sohail Tanvir,4585,5262,226,2007,2022,Quetta Gladiators,PSL;CPL;T20I;BPL;IPL;T20 Blast,248,Rajasthan Royals
+45,MM Ali,4581,5825,234,2013,2026,Antigua and Barbuda Falcons,T20 Blast;T20I;IPL;BPL;CPL;SA20;PSL;ILT20;LPL,855,Kolkata Knight Riders
+46,Wahab Riaz,4572,5595,253,2008,2023,Peshawar Zalmi,PSL;T20I;CPL;BPL;T20 Blast;LPL,0,
+47,DT Christian,4374,6022,210,2010,2025,Sydney Thunder,BBL;T20 Blast;IPL;T20I;PSL;CPL,886,Royal Challengers Bangalore
+48,JC Archer,4364,5589,248,2016,2026,England,IPL;T20I;T20 Blast;BBL;BPL;SA20;PSL,1589,Rajasthan Royals
+49,TK Curran,4362,6159,242,2014,2026,Surrey,T20 Blast;BBL;T20I;ILT20;IPL;PSL;CPL,241,Delhi Capitals
+50,GJ Maxwell,4338,5629,187,2011,2026,Washington Freedom,BBL;T20I;IPL;T20 Blast;MLC;PSL,1022,Punjab Kings
+51,JDS Neesham,4320,6352,253,2012,2026,Colombo Kaps,T20 Blast;T20I;Super Smash;SA20;CPL;BPL;IPL;PSL;LPL;BBL;ILT20,216,Rajasthan Royals
+52,D Wiese,4292,5989,224,2013,2026,Jaffna Kings,T20 Blast;PSL;CPL;T20I;IPL;BPL;ILT20;SA20;MLC;LPL,297,Kolkata Knight Riders
+53,CR Brathwaite,4223,5672,227,2011,2024,Lahore Qalandars,CPL;T20I;T20 Blast;BBL;BPL;PSL;IPL;ILT20;LPL,257,Kolkata Knight Riders
+54,PP Chawla,4160,5438,203,2008,2026,Jaffna Kings,IPL;T20I;ILT20;LPL,3852,Mumbai Indians
+55,RS Bopara,4145,5049,200,2009,2025,Northamptonshire,T20 Blast;BPL;T20I;PSL;IPL;BBL;LPL;ILT20;CPL,206,Sunrisers Hyderabad
+56,BJ Dwarshuis,4108,5514,249,2014,2026,Washington Freedom,BBL;T20 Blast;T20I;MLC;PSL;IPL,24,Punjab Kings
+57,JP Faulkner,4099,5275,250,2011,2022,Quetta Gladiators,BBL;IPL;T20 Blast;T20I;PSL,1232,Gujarat Lions
+58,BAC Howell,4097,4978,207,2014,2026,Nottinghamshire,T20 Blast;BPL;LPL;ILT20;CPL;BBL;PSL,0,
+59,Sikandar Raza,4086,5055,171,2015,2026,Zimbabwe,T20I;ILT20;PSL;T20 Blast;CPL;BPL;SA20;LPL;MLC;IPL,85,Punjab Kings
+60,R Shepherd,4072,6072,226,2018,2026,West Indies,T20I;CPL;MLC;IPL;ILT20;SA20;BPL,361,Royal Challengers Bengaluru
+61,SR Watson,4040,5145,189,2006,2019,Quetta Gladiators,IPL;T20I;PSL;BBL;CPL,2042,Chennai Super Kings
+62,DR Briggs,4022,5042,222,2012,2026,Sussex,T20 Blast;BBL;T20I,0,
+63,Mohammad Nawaz,4022,5027,196,2016,2026,Galle Gallants,PSL;T20I;BPL;LPL,0,
+64,NLTC Perera,4012,5678,203,2010,2025,Dhaka Capitals,BPL;T20I;IPL;LPL;CPL;BBL;PSL;T20 Blast,701,Rising Pune Supergiants
+65,Harbhajan Singh,3985,4496,170,2006,2021,Kolkata Knight Riders,IPL;T20I,3420,Kolkata Knight Riders
+66,Faheem Ashraf,3960,5347,222,2017,2026,Yorkshire,PSL;T20I;BPL;T20 Blast;BBL,0,
+67,Arshdeep Singh,3890,5522,236,2019,2026,India,IPL;T20I,2038,Punjab Kings
+68,SA Abbott,3847,5345,246,2011,2026,Surrey,BBL;T20 Blast;T20I;IPL;PSL,54,Sunrisers Hyderabad
+69,AS Joseph,3837,5305,215,2016,2026,Antigua and Barbuda Falcons,CPL;T20I;IPL;PSL;ILT20;SA20;BPL,435,Royal Challengers Bengaluru
+70,HH Pandya,3835,5429,189,2015,2026,Mumbai Indians,T20I;IPL,1774,Mumbai Indians
+71,T Shamsi,3830,4627,211,2015,2026,Adelaide Strikers,T20I;CPL;SA20;LPL;PSL;T20 Blast;IPL;ILT20;BBL,120,Rajasthan Royals
+72,LH Ferguson,3805,4725,221,2017,2026,New Zealand,IPL;T20I;T20 Blast;Super Smash;MLC;ILT20;BBL,1098,Punjab Kings
+73,KW Richardson,3778,5011,210,2011,2025,Sydney Sixers,BBL;T20I;IPL;T20 Blast;ILT20,335,Royal Challengers Bangalore
+74,DA Payne,3777,4778,243,2014,2026,Sunrisers Hyderabad,T20 Blast;BBL;ILT20;IPL,30,Sunrisers Hyderabad
+75,L Wood,3751,5012,202,2016,2026,Lancashire,T20 Blast;BBL;PSL;ILT20;T20I;BPL;IPL,37,Mumbai Indians
+76,DW Steyn,3746,4142,196,2007,2021,Quetta Gladiators,IPL;T20I;T20 Blast;CPL;PSL;BBL;LPL,2183,Royal Challengers Bangalore
+77,WD Parnell,3731,4956,208,2009,2024,Khulna Tigers,T20 Blast;T20I;IPL;CPL;SA20;MLC;BPL;PSL,729,Royal Challengers Bangalore
+78,Taskin Ahmed,3670,4730,218,2013,2026,Bangladesh,BPL;T20I;ILT20;LPL,0,
+79,A Mishra,3622,4299,189,2008,2024,Lucknow Super Giants,IPL;T20I,3392,Lucknow Super Giants
+80,JP Behrendorff,3617,4430,200,2012,2026,Melbourne Renegades,BBL;IPL;T20I;T20 Blast;LPL;SA20,366,Mumbai Indians
+81,Fawad Ahmed,3584,4132,171,2013,2023,Melbourne Renegades,BBL;CPL;PSL;T20I,0,
+82,MP Stoinis,3567,5149,197,2014,2026,Seattle Orcas,BBL;IPL;T20I;MLC;SA20;T20 Blast;ILT20,937,Punjab Kings
+83,NT Ellis,3501,4467,210,2019,2026,Australia,BBL;T20I;T20 Blast;IPL,381,Chennai Super Kings
+84,PJ Cummins,3474,4674,169,2011,2026,Sunrisers Hyderabad,IPL;T20I;BBL;MLC,1813,Sunrisers Hyderabad
+85,AF Milne,3471,4427,194,2010,2026,New Zealand,T20I;T20 Blast;BBL;MLC;Super Smash;ILT20;IPL;SA20;PSL,228,Rajasthan Royals
+86,CP Wood,3408,4497,186,2014,2026,Hampshire,T20 Blast;ILT20,0,
+87,Kuldeep Yadav,3391,4368,200,2016,2026,India,IPL;T20I,2289,Delhi Capitals
+88,Noor Ahmad,3374,3925,180,2020,2026,Chennai Super Kings,IPL;LPL;SA20;MLC;ILT20;CPL;PSL;BBL,1103,Chennai Super Kings
+89,MJ McClenaghan,3365,4610,181,2012,2021,Otago,IPL;Super Smash;T20I;CPL;BBL;T20 Blast;PSL,1283,Mumbai Indians
+90,AC Agar,3359,4018,140,2014,2026,Perth Scorchers,BBL;T20I;T20 Blast;ILT20,0,
+91,RP Meredith,3358,4524,209,2018,2026,Somerset,BBL;T20 Blast;IPL;PSL;T20I,390,Mumbai Indians
+92,Naveen-ul-Haq,3347,4587,190,2019,2025,MI Emirates,T20 Blast;CPL;IPL;LPL;SA20;ILT20;PSL;BPL;MLC;BBL,392,Lucknow Super Giants
+93,Mohammed Shami,3342,4675,165,2013,2026,Lucknow Super Giants,IPL;T20I,2921,Lucknow Super Giants
+94,RJW Topley,3326,4514,189,2014,2026,Surrey,T20 Blast;T20I;SA20;BBL;BPL;IPL;ILT20,120,Mumbai Indians
+95,L Gregory,3277,4661,179,2014,2026,Somerset,T20 Blast;BPL;PSL;BBL;SA20;T20I;ILT20,0,
+96,UT Yadav,3254,4446,156,2010,2024,Gujarat Titans,IPL;T20I,3074,Gujarat Titans
+97,Mahedi Hasan,3233,3716,155,2016,2026,Bangladesh,BPL;T20I,0,
+98,RE van der Merwe,3226,4014,158,2009,2024,Somerset,T20 Blast;IPL;T20I;SA20;CPL;ILT20;BBL,443,Delhi Daredevils
+99,Sandeep Sharma,3215,4229,152,2013,2026,Rajasthan Royals,IPL;T20I,3172,Rajasthan Royals
+100,PVD Chameera,3115,4309,166,2015,2026,Sri Lanka,T20I;LPL;IPL;ILT20,399,Delhi Capitals
+101,KH Pandya,3114,3834,120,2016,2026,Royal Challengers Bengaluru,IPL;T20I,2704,Royal Challengers Bengaluru
+102,OC McCoy,3090,4261,183,2017,2026,St Kitts and Nevis Patriots,CPL;T20I;ILT20;SA20;BPL;IPL;T20 Blast;MLC;PSL,163,Rajasthan Royals
+103,CV Varun,3087,3939,177,2019,2026,India,IPL;T20I,2142,Kolkata Knight Riders
+104,HV Patel,3034,4298,180,2012,2026,Sunrisers Hyderabad,IPL;T20I,2527,Sunrisers Hyderabad
+105,NM Coulter-Nile,3029,3749,170,2011,2024,Melbourne Stars,BBL;IPL;T20I,866,Rajasthan Royals
+106,Mohammed Siraj,3007,4129,142,2017,2026,Gujarat Titans,IPL;T20I,2680,Gujarat Titans
+107,SR Harmer,2990,3890,141,2017,2026,Essex,T20 Blast;SA20,0,
+108,M Jansen,2981,4074,154,2021,2026,Washington Freedom,IPL;SA20;T20I;MLC,1027,Punjab Kings
+109,MA Starc,2964,3786,183,2011,2026,Delhi Capitals,T20I;IPL;BBL,1197,Delhi Capitals
+110,PM Siddle,2964,3764,177,2009,2026,San Francisco Unicorns,BBL;T20 Blast;PSL;MLC;T20I,0,
+111,M Morkel,2959,3642,139,2007,2021,Brisbane Heat,IPL;T20I;T20 Blast;BBL;CPL,1642,Kolkata Knight Riders
+112,NA Sowter,2958,3737,157,2015,2026,Durham,T20 Blast;ILT20;CPL,0,
+113,Naseem Shah,2910,3677,142,2020,2026,Pakistan,PSL;T20I;CPL;ILT20;T20 Blast;LPL;BPL,0,
+114,Mashrafe Mortaza,2899,3578,113,2007,2024,Sylhet Strikers,BPL;T20I;IPL,26,Kolkata Knight Riders
+115,CH Morris,2884,3714,164,2012,2021,Rajasthan Royals,IPL;T20I;T20 Blast;BBL,1724,Rajasthan Royals
+116,RJ Gleeson,2874,3583,167,2016,2026,Warwickshire,T20 Blast;SA20;ILT20;PSL;BBL;T20I;IPL;BPL,69,Mumbai Indians
+117,A Nortje,2872,3711,161,2019,2026,Lucknow Super Giants,IPL;T20I;SA20;CPL;MLC,1128,Lucknow Super Giants
+118,R Rampaul,2862,3702,174,2007,2023,Abu Dhabi Knight Riders,CPL;T20 Blast;T20I;IPL;LPL;ILT20,264,Royal Challengers Bangalore
+119,JR Hazlewood,2840,3659,172,2011,2026,Royal Challengers Bengaluru,T20I;IPL;BBL,1178,Royal Challengers Bengaluru
+120,Ravi Bishnoi,2819,3634,143,2020,2026,India,IPL;T20I,1795,Rajasthan Royals
+121,SS Cottrell,2815,3453,156,2013,2024,Desert Vipers,CPL;T20I;ILT20;IPL;PSL,120,Kings XI Punjab
+122,J Botha,2813,3186,107,2006,2021,Hobart Hurricanes,BBL;T20I;IPL;CPL,694,Kolkata Knight Riders
+123,MJ Henry,2795,3898,165,2014,2026,New Zealand,T20 Blast;T20I;Super Smash;IPL;MLC,162,Chennai Super Kings
+124,CF Parkinson,2778,3435,157,2017,2026,Durham,T20 Blast,0,
+125,S Badree,2730,2945,120,2012,2018,Jamaica Tallawahs,T20I;CPL;BBL;IPL;PSL;BPL,258,Royal Challengers Bangalore
+126,I Sharma,2724,3606,104,2008,2025,Gujarat Titans,IPL;T20I,2442,Gujarat Titans
+127,SN Thakur,2704,4069,152,2015,2026,Mumbai Indians,IPL;T20I,2215,Mumbai Indians
+128,JS Patel,2693,3114,136,2005,2020,Birmingham Bears,T20 Blast;Super Smash;T20I,0,
+129,D Pretorius,2675,3654,161,2017,2026,Guyana Amazon Warriors,CPL;T20I;SA20;LPL;IPL;T20 Blast;BPL;ILT20;MLC;PSL,150,Chennai Super Kings
+130,Mohammad Hafeez,2671,2872,110,2007,2023,Quetta Gladiators,T20I;CPL;PSL;LPL;T20 Blast;IPL;BPL;BBL,61,Kolkata Knight Riders
+131,P Kumar,2663,3282,96,2008,2017,Gujarat Lions,IPL;T20I,2525,Gujarat Lions
+132,L Ngidi,2645,3654,160,2017,2026,Delhi Capitals,T20I;SA20;IPL;MLC,622,Delhi Capitals
+133,JA Duffy,2632,3573,149,2013,2026,New Zealand,Super Smash;T20I;T20 Blast;IPL,145,Royal Challengers Bengaluru
+134,JK Fuller,2631,3757,146,2013,2026,Hampshire,T20 Blast;BPL;LPL;SA20;PSL;Super Smash;ILT20,0,
+135,DL Chahar,2593,3453,127,2016,2026,Mumbai Indians,IPL;T20I,2075,Mumbai Indians
+136,J Overton,2581,3670,147,2015,2026,England,T20 Blast;BBL;T20I;ILT20;IPL,204,Chennai Super Kings
+137,LS Livingstone,2581,3523,138,2016,2026,Lancashire,T20 Blast;T20I;IPL;SA20;BBL;ILT20;PSL,312,Royal Challengers Bengaluru
+138,JT Ball,2568,3737,180,2014,2026,Somerset,T20 Blast;BBL;ILT20;T20I,0,
+139,JD Unadkat,2560,3716,128,2010,2026,Sunrisers Hyderabad,IPL;T20I,2352,Sunrisers Hyderabad
+140,C Overton,2555,3464,126,2014,2026,Somerset,T20 Blast;SA20;ILT20,0,
+141,MM Sharma,2551,3628,140,2013,2025,Delhi Capitals,IPL;T20I,2413,Delhi Capitals
+142,Shoaib Malik,2549,2866,100,2007,2025,Quetta Gladiators,PSL;BPL;T20I;CPL;LPL;BBL;T20 Blast;IPL,52,Delhi Daredevils
+143,BA Raine,2533,3296,151,2014,2026,Durham,T20 Blast;Super Smash,0,
+144,TMJ Smith,2530,3100,142,2014,2025,Gloucestershire,T20 Blast,0,
+145,TT Bresnan,2530,3503,142,2006,2021,Birmingham Bears,T20 Blast;T20I;BBL;BPL,0,
+146,Z Khan,2519,3060,118,2006,2017,Delhi Daredevils,IPL;T20I,2202,Delhi Daredevils
+147,LV van Beek,2511,3353,141,2014,2026,Yorkshire,Super Smash;T20 Blast,0,
+148,IK Pathan,2505,3178,107,2006,2020,Kandy Tuskers,IPL;T20I;LPL,2044,Gujarat Lions
+149,RL Chase,2502,2928,122,2018,2026,West Indies,CPL;T20I;SA20;BPL;ILT20,0,
+150,DJG Sammy,2490,3264,109,2007,2020,St Lucia Zouks,T20I;CPL;T20 Blast;BPL;IPL;PSL;BBL,238,Royal Challengers Bangalore
+151,GF Linde,2486,3097,117,2020,2026,Barbados Tridents,T20 Blast;SA20;T20I;CPL;PSL;BPL;MLC;IPL,37,Lucknow Super Giants
+152,A Nehra,2483,3138,137,2008,2017,India,IPL;T20I,1917,Sunrisers Hyderabad
+153,B Laughlin,2461,3287,138,2009,2021,Brisbane Heat,BBL;CPL;IPL;T20I;PSL;Super Smash,169,Rajasthan Royals
+154,Shoriful Islam,2451,3275,147,2019,2026,Bangladesh,BPL;T20I;PSL;LPL,0,
+155,CR Woakes,2445,3294,127,2011,2026,Warwickshire,T20 Blast;T20I;IPL;ILT20;SA20;BBL;BPL,441,Delhi Capitals
+156,Usama Mir,2440,3192,136,2016,2026,Antigua and Barbuda Falcons,PSL;T20 Blast;BBL;CPL;T20I;BPL,0,
+157,Mehedi Hasan Miraz,2438,3153,107,2016,2026,Guyana Amazon Warriors,BPL;T20I;CPL;LPL,0,
+158,XC Bartlett,2421,3474,139,2020,2026,San Francisco Unicorns,BBL;MLC;T20I;IPL;T20 Blast,262,Punjab Kings
+159,KK Cooper,2417,2917,153,2012,2018,Trinbago Knight Riders,CPL;BPL;IPL;PSL,577,Rajasthan Royals
+160,Qais Ahmad,2413,3001,123,2018,2025,Desert Vipers,BBL;T20 Blast;CPL;ILT20;BPL;LPL;PSL,0,
+161,JA Morkel,2410,3137,111,2005,2016,Rising Pune Supergiants,IPL;T20I;CPL,1736,Rising Pune Supergiants
+162,M Muralitharan,2396,2456,104,2006,2014,Royal Challengers Bangalore,IPL;BBL;T20I;CPL;BPL,1526,Royal Challengers Bangalore
+163,M de Lange,2391,3305,127,2012,2026,Gloucestershire,T20 Blast;CPL;T20I;IPL;ILT20;PSL;LPL,110,Mumbai Indians
+164,JH Kallis,2390,2961,92,2006,2016,Sydney Thunder,IPL;T20I;BBL;CPL,1751,Kolkata Knight Riders
+165,Mohammad Saifuddin,2380,3095,139,2016,2026,Bangladesh,BPL;T20I,0,
+166,BCJ Cutting,2371,3443,109,2012,2024,Sylhet Strikers,BBL;IPL;CPL;PSL;T20I;BPL,281,Mumbai Indians
+167,MJJ Critchley,2368,3152,128,2016,2026,Essex,T20 Blast;BBL,0,
+168,HF Gurney,2363,3012,138,2014,2019,Melbourne Renegades,T20 Blast;BBL;CPL;IPL;T20I;PSL,163,Kolkata Knight Riders
+169,SW Tait,2350,2817,135,2007,2017,Hobart Hurricanes,BBL;IPL;T20I;T20 Blast;PSL;BPL,482,Rajasthan Royals
+170,MG Johnson,2347,2804,119,2007,2018,Kolkata Knight Riders,IPL;T20I;BBL,1240,Kolkata Knight Riders
+171,CJ Boyce,2338,2892,118,2012,2026,Adelaide Strikers,BBL;T20I,0,
+172,MG Neser,2335,3198,136,2011,2026,Brisbane Heat,BBL;T20 Blast;IPL,25,Kings XI Punjab
+173,OP Stone,2324,3367,119,2014,2026,Nottinghamshire,T20 Blast;ILT20;SA20;BBL;T20I;PSL,0,
+174,Mohammad Irfan [a8e317],2323,2612,93,2012,2024,Durdanto Dhaka,PSL;BPL;T20I;CPL,0,
+175,R Vinay Kumar,2320,3148,115,2008,2018,Kolkata Knight Riders,IPL;T20I,2131,Kolkata Knight Riders
+176,BW Sanderson,2315,3188,143,2016,2026,Northamptonshire,T20 Blast,0,
+177,Nasum Ahmed,2309,2690,103,2015,2026,Bangladesh,BPL;T20I,0,
+178,DL Vettori,2292,2356,84,2007,2015,Jamaica Tallawahs,IPL;T20I;CPL;BBL,777,Royal Challengers Bangalore
+179,SC Kuggeleijn,2290,3146,139,2013,2026,Northern Districts,Super Smash;T20I;CPL;ILT20;IPL,48,Chennai Super Kings
+180,JA Richardson,2280,2918,135,2016,2026,Perth Scorchers,BBL;T20I;IPL,90,Delhi Capitals
+181,N McAndrew,2278,3330,127,2016,2026,Glamorgan,BBL;T20 Blast,0,
+182,TG Helm,2261,3197,119,2016,2026,Middlesex,T20 Blast;ILT20,0,
+183,B Lee,2252,2595,86,2005,2015,Sydney Sixers,IPL;BBL;T20I,888,Kolkata Knight Riders
+184,Rubel Hossain,2245,3035,132,2009,2025,Khulna Tigers,BPL;T20I,0,
+185,RR Emrit,2238,2770,116,2013,2020,St Kitts and Nevis Patriots,CPL;BPL;T20I;PSL,0,
+186,ST Finn,2230,2998,142,2011,2022,Sussex,T20 Blast;T20I;PSL,0,
+187,Saeed Ajmal,2221,2380,125,2009,2017,Islamabad United,T20I;T20 Blast;PSL;BPL;BBL,0,
+188,KA Maharaj,2215,2736,105,2019,2026,South Africa,T20I;SA20;CPL;T20 Blast;BPL;IPL,36,Rajasthan Royals
+189,Avesh Khan,2201,3241,115,2017,2026,Lucknow Super Giants,IPL;T20I,1771,Lucknow Super Giants
+190,Mohammad Wasim,2193,3206,120,2021,2026,Pakistan,PSL;T20I;BPL;LPL,0,
+191,MS Crane,2187,2873,128,2015,2026,Glamorgan,T20 Blast;T20I;SA20,0,
+192,AD Mathews,2174,2690,81,2009,2026,Kandy Royals,T20I;IPL;LPL,792,Delhi Daredevils
+193,Washington Sundar,2172,2618,90,2017,2026,India,IPL;T20I,1176,Gujarat Titans
+194,GB Hogg,2162,2485,88,2006,2018,Melbourne Renegades,BBL;IPL;T20I;CPL;BPL,459,Kolkata Knight Riders
+195,I Udana,2159,3005,103,2009,2024,Galle Marvels,LPL;T20I;BPL;IPL;CPL;ILT20,174,Royal Challengers Bangalore
+196,MG Hogan,2156,2927,130,2012,2023,Kent,T20 Blast;BBL,0,
+197,Al-Amin Hossain,2147,3033,116,2012,2025,Sylhet Strikers,BPL;T20I;LPL,0,
+198,MW Parkinson,2142,2764,138,2017,2026,Kent,T20 Blast;T20I,0,
+199,B Muzarabani,2138,2602,119,2018,2026,Zimbabwe,T20I;ILT20;PSL;T20 Blast;IPL;CPL,42,Kolkata Knight Riders
+200,KOK Williams,2135,2910,127,2016,2022,St Lucia Kings,CPL;BPL;T20I,0,
+201,SNJ O'Keefe,2118,2281,103,2010,2024,Sydney Sixers,BBL;T20I,0,
+202,MJ Swepson,2111,2603,91,2016,2026,Melbourne Stars,BBL;T20I,0,
+203,Mohammad Sami,2106,2311,113,2010,2019,Islamabad United,BPL;PSL;CPL;T20I,0,
+204,G Motie,2090,2653,119,2021,2026,West Indies,CPL;T20I;ILT20,0,
+205,PR Brown,2084,3151,132,2017,2025,Derbyshire,T20 Blast;T20I;PSL,0,
+206,JE Taylor,2081,2841,114,2006,2019,Jamaica Tallawahs,CPL;T20I;T20 Blast;IPL,118,Pune Warriors
+207,KMA Paul,2076,3038,104,2017,2026,West Indies,CPL;T20I;IPL;SA20;MLC;LPL;BBL;ILT20,168,Delhi Capitals
+208,KK Ahmed,2062,2920,107,2018,2026,Chennai Super Kings,IPL;T20I,1665,Chennai Super Kings
+209,Mohammad Hasnain,2050,2858,107,2019,2026,Islamabad United,PSL;T20I;LPL;BBL;CPL,0,
+210,FH Edwards,2030,2546,92,2007,2021,Jamaica Tallawahs,CPL;T20I;T20 Blast;BPL;IPL;BBL,141,Deccan Chargers
+211,JW Dernbach,2028,2800,104,2011,2021,Derbyshire,T20 Blast;T20I;CPL;BBL,0,
+212,PP Ojha,2027,2392,98,2008,2015,Mumbai Indians,IPL;T20I,1901,Mumbai Indians
+213,JA Thompson,2020,3066,122,2018,2026,Warwickshire,T20 Blast;BBL;ILT20;PSL,0,
+214,S Lamichhane,2018,2332,108,2018,2026,Rajshahi Warriors,BBL;CPL;BPL;IPL;PSL,210,Delhi Capitals
+215,FA Allen,2016,2622,95,2017,2026,Antigua and Barbuda Falcons,CPL;T20I;LPL;IPL;PSL;SA20;ILT20;MLC;BBL,90,Mumbai Indians
+216,DJ Worrall,2006,2528,85,2014,2026,Joburg Super Kings,BBL;T20 Blast;SA20;ILT20,0,
+217,RP Singh,1988,2446,105,2007,2016,Rising Pune Supergiants,IPL;T20I,1788,Rising Pune Supergiants
+218,LE Plunkett,1985,2635,109,2006,2025,San Francisco Unicorns,T20 Blast;T20I;MLC;BPL;BBL;IPL,150,Delhi Daredevils
+219,JB Lintott,1983,2516,107,2017,2026,Kent,T20 Blast;CPL;BPL;ILT20,0,
+220,N Thushara,1981,2667,115,2020,2026,Sri Lanka,LPL;T20I;IPL;ILT20;SA20;PSL,183,Royal Challengers Bengaluru
+221,SJ Mullaney,1959,2566,95,2014,2023,Nottinghamshire,T20 Blast,0,
+222,KA Jamieson,1947,2653,104,2018,2026,New Zealand,Super Smash;T20I;IPL;T20 Blast;PSL,303,Delhi Capitals
+223,M Prasidh Krishna,1938,2816,99,2018,2026,India,IPL;T20I,1750,Gujarat Titans
+224,MTC Waller,1918,2334,85,2014,2021,Somerset,T20 Blast,0,
+225,M Pathirana,1916,2467,124,2022,2026,Kolkata Knight Riders,IPL;T20I;LPL;ILT20;SA20,712,Kolkata Knight Riders
+226,K Santokie,1908,2337,121,2011,2020,Sylhet Thunder,CPL;BPL;T20I;IPL,48,Mumbai Indians
+227,BM Tickner,1906,2739,120,2017,2026,New Zealand,Super Smash;T20I;T20 Blast,0,
+228,Hasan Mahmud,1897,2416,102,2019,2026,Colombo Kaps,BPL;T20I;T20 Blast;LPL,0,
+229,KJ Abbott,1894,2575,91,2013,2021,Hampshire,T20 Blast;T20I;Super Smash;IPL;BPL;LPL;PSL,97,Kings XI Punjab
+230,DP Nannes,1887,2165,110,2009,2015,Sydney Thunder,IPL;BBL;T20I;T20 Blast;BPL,650,Chennai Super Kings
+231,Arafat Sunny,1881,2149,102,2012,2026,Chattogram Royals,BPL;T20I,0,
+232,Mahmudullah,1876,2242,84,2007,2025,Fortune Barishal,BPL;T20I;CPL;PSL,0,
+233,Fazalhaq Farooqi,1871,2407,114,2022,2026,Dambulla Sixers,ILT20;IPL;T20 Blast;BPL;PSL;BBL;CPL;LPL,254,Rajasthan Royals
+234,MC Henriques,1867,2458,84,2009,2025,Nottinghamshire,IPL;BBL;T20 Blast;T20I;MLC,951,Punjab Kings
+235,GJ Batty,1846,2204,78,2009,2021,Surrey,T20 Blast;T20I,0,
+236,DS Kulkarni,1842,2417,89,2008,2021,Mumbai Indians,IPL;T20I,1794,Mumbai Indians
+237,MD Shanaka,1838,2695,101,2016,2026,Sri Lanka,T20I;LPL;BPL;MLC;ILT20;IPL;CPL;PSL,36,Rajasthan Royals
+238,JM Bird,1827,2243,88,2012,2025,Sydney Sixers,BBL;T20 Blast,0,
+239,B Stanlake,1824,2367,90,2015,2026,Hobart Hurricanes,BBL;T20I;IPL,144,Sunrisers Hyderabad
+240,FJ Klaassen,1808,2512,91,2019,2026,Kent,T20 Blast;ILT20,0,
+241,MG Bracewell,1808,2475,93,2019,2026,New Zealand,T20I;Super Smash;PSL;MLC;T20 Blast;IPL,66,Royal Challengers Bangalore
+242,Ali Khan,1804,2590,89,2016,2026,Los Angeles Knight Riders,CPL;MLC;ILT20;PSL;BPL,0,
+243,RD Chahar,1803,2289,82,2017,2026,Chennai Super Kings,IPL;T20I,1695,Chennai Super Kings
+244,BL D'Oliveira,1802,2328,78,2014,2026,Worcestershire,T20 Blast,0,
+245,NJ Rimmington,1793,2390,94,2011,2020,Durham,T20 Blast;BBL;IPL,18,Kings XI Punjab
+246,GG White,1791,2431,81,2014,2023,Northamptonshire,T20 Blast,0,
+247,MD Taylor,1790,2485,95,2015,2026,Gloucestershire,T20 Blast,0,
+248,TS Rogers,1786,2507,98,2017,2026,Kent,BBL;T20 Blast;SA20,0,
+249,Zahir Khan,1783,2151,83,2017,2026,Kandy Royals,BBL;BPL;CPL;ILT20;T20 Blast;PSL;LPL;SA20,0,
+250,EG Barnard,1778,2618,66,2015,2026,Warwickshire,T20 Blast,0,
+251,S Prasanna,1777,2125,68,2013,2023,Galle Titans,T20 Blast;BPL;LPL;T20I;CPL;PSL,0,
+252,K Pierre,1775,2116,82,2017,2026,Guyana Amazon Warriors,CPL;T20I;ILT20,0,
+253,Shafiul Islam,1769,2424,91,2010,2025,Durbar Rajshahi,BPL;T20I,0,
+254,DE Bollinger,1761,2213,92,2010,2017,Sydney Sixers,BBL;IPL;T20I;T20 Blast,578,Chennai Super Kings
+255,Waqar Salamkheil,1761,2351,103,2019,2026,St Kitts and Nevis Patriots,CPL;ILT20;MLC;SA20;BBL;PSL;BPL;LPL,0,
+256,RF Higgins,1732,2607,99,2016,2026,Middlesex,T20 Blast,0,
+257,PI Walter,1727,2610,93,2016,2026,Essex,T20 Blast;BBL;PSL;ILT20,0,
+258,GC Viljoen,1722,2373,106,2017,2026,Texas Super Kings,T20 Blast;SA20;CPL;IPL;MLC;PSL;BPL;LPL,138,Kings XI Punjab
+259,B Fernando,1713,2086,96,2015,2026,Sri Lanka,LPL;T20I;BPL;T20 Blast,0,
+260,AB Dinda,1712,2226,86,2008,2017,Rising Pune Supergiant,IPL;T20I,1530,Rising Pune Supergiant
+261,OF Smith,1707,2654,97,2017,2026,Jamaica Kingsmen,CPL;T20I;PSL;SA20;IPL;ILT20,91,Punjab Kings
+262,Abrar Ahmed,1705,2129,89,2017,2026,Pakistan,PSL;T20I;MLC;BPL,0,
+263,Junaid Khan,1700,2085,98,2011,2020,Multan Sultans,BPL;PSL;T20 Blast;T20I,0,
+264,CE McConchie,1698,2142,78,2017,2026,Rawalpindiz,Super Smash;T20I;PSL,0,
+265,DJM Short,1695,2329,77,2016,2026,Gloucestershire,BBL;T20 Blast;T20I;IPL,18,Rajasthan Royals
+266,T van der Gugten,1692,2405,93,2014,2026,Glamorgan,T20 Blast;BBL,0,
+267,JW Hastings,1687,2142,95,2010,2018,Quetta Gladiators,BBL;T20 Blast;T20I;PSL;IPL,59,Kolkata Knight Riders
+268,CJ McKay,1680,2070,95,2010,2017,Leicestershire,T20 Blast;BBL;T20I;IPL,42,Mumbai Indians
+269,WG Jacks,1674,2095,86,2018,2026,England,T20 Blast;T20I;SA20;IPL;BPL;BBL,192,Mumbai Indians
+270,BC Fortuin,1663,1958,69,2019,2026,South Africa,SA20;T20I;T20 Blast;MLC,0,
+271,Rishad Hossain,1651,2349,102,2019,2026,Bangladesh,T20I;BBL;PSL;BPL,0,
+272,T Natarajan,1650,2415,80,2017,2026,Delhi Capitals,IPL;T20I,1554,Delhi Capitals
+273,KR Mayers,1648,2092,66,2014,2026,St Kitts and Nevis Patriots,CPL;BPL;MLC;ILT20;T20I;SA20;IPL;PSL,44,Lucknow Super Giants
+274,L Trevaskis,1642,2150,72,2017,2026,Leicestershire,T20 Blast,0,
+275,R Bhatia,1638,1986,71,2008,2017,Rising Pune Supergiant,IPL,1638,Rising Pune Supergiant
+276,GS Sandhu [1558d8],1630,2153,93,2012,2026,Melbourne Renegades,BBL;IPL,48,Delhi Daredevils
+277,Rehan Ahmed,1627,2259,80,2022,2026,Leicestershire,T20 Blast;T20I;ILT20;BBL,0,
+278,Azhar Mahmood,1626,1988,89,2012,2016,Surrey,T20 Blast;IPL;BPL;PSL;BBL;CPL,542,Kolkata Knight Riders
+279,S Mahmood,1620,2294,111,2015,2026,Lancashire,T20 Blast;T20I;PSL;BBL,0,
+280,MT Steketee,1619,2304,104,2014,2025,Melbourne Stars,BBL,0,
+281,Hassan Khan,1617,2125,61,2017,2026,Jamaica Kingsmen,PSL;MLC;CPL;BBL,0,
+282,Abu Hider,1610,2188,86,2015,2026,Chattogram Royals,BPL;T20I,0,
+283,BGF Green,1609,2486,110,2016,2026,Leicestershire,T20 Blast,0,
+284,KV Sharma,1609,2217,83,2013,2025,Mumbai Indians,IPL;T20I,1585,Mumbai Indians
+285,WA Agar,1601,2315,100,2017,2026,Sydney Thunder,BBL;T20 Blast,0,
+286,L Balaji,1591,2054,83,2008,2014,Kings XI Punjab,IPL;T20I,1516,Kings XI Punjab
+287,BA Stokes,1589,2169,73,2013,2023,Chennai Super Kings,IPL;T20I;T20 Blast;Super Smash;BBL,693,Chennai Super Kings
+288,TAI Taylor,1587,2231,93,2020,2026,Worcestershire,T20 Blast,0,
+289,Zaman Khan,1570,2060,93,2022,2026,Brisbane Heat,PSL;T20 Blast;BBL;T20I;LPL;MLC,0,
+290,J Clark,1562,2202,82,2014,2026,Surrey,T20 Blast,0,
+291,AY Patel,1546,1932,81,2017,2026,Central Districts,Super Smash;T20I,0,
+292,Salman Irshad,1540,2152,91,2018,2026,Islamabad United,PSL;BPL;CPL,0,
+293,DA Douthwaite,1539,2239,89,2019,2026,Glamorgan,T20 Blast,0,
+294,O Thomas,1526,2097,89,2016,2025,St Lucia Kings,CPL;T20I;BPL;IPL;LPL,62,Rajasthan Royals
+295,SK Trivedi,1515,1840,65,2008,2013,Rajasthan Royals,IPL,1515,Rajasthan Royals
+296,MW Short,1513,1918,74,2014,2026,San Francisco Unicorns,BBL;MLC;T20I;IPL,43,Chennai Super Kings
+297,MM Patel,1506,1844,81,2008,2020,Kandy Tuskers,IPL;LPL;T20I,1366,Gujarat Lions
+298,GLS Scrimshaw,1499,2107,104,2017,2026,Northamptonshire,T20 Blast,0,
+299,MR Marsh,1493,2037,79,2010,2024,Delhi Capitals,BBL;IPL;T20I,563,Delhi Capitals
+300,DC Drakes,1490,2222,70,2018,2026,Trinbago Knight Riders,CPL;ILT20;T20I;LPL;T20 Blast;MLC,0,
+301,LBK Hollman,1485,2089,88,2020,2026,Middlesex,T20 Blast,0,
+302,Akif Javed,1480,2040,95,2020,2026,Galle Gallants,PSL;BPL;T20 Blast;LPL,0,
+303,MR Adair,1480,1959,87,2016,2026,Ireland,T20I;ILT20;T20 Blast;MLC,0,
+304,YK Pathan,1476,1842,55,2007,2023,Dubai Capitals,IPL;T20I;ILT20,1147,Sunrisers Hyderabad
+305,AL Hughes,1472,1945,55,2014,2022,Derbyshire,T20 Blast,0,
+306,GHS Garton,1459,2063,81,2016,2025,Abu Dhabi Knight Riders,T20 Blast;BBL;IPL;ILT20;SA20;T20I,92,Royal Challengers Bangalore
+307,Abbas Afridi,1458,2170,111,2021,2026,Karachi Kings,PSL;T20I;BPL;CPL,0,
+308,KMDN Kulasekara,1457,1712,82,2008,2017,Sri Lanka,T20I;BPL;IPL;T20 Blast,102,Chennai Super Kings
+309,SH Johnson,1456,1856,85,2023,2026,Australia,BBL;IPL;MLC;T20I;T20 Blast,231,Chennai Super Kings
+310,Umar Gul,1454,1720,103,2007,2018,Multan Sultans,T20I;PSL;IPL,141,Kolkata Knight Riders
+311,R Ngarava,1453,1884,71,2020,2026,Zimbabwe,T20I;BPL;LPL;ILT20,0,
+312,SJ Cook,1452,2008,74,2018,2026,Essex,T20 Blast;SA20,0,
+313,ME Claydon,1449,2047,68,2014,2021,Sussex,T20 Blast,0,
+314,CH Gayle,1447,1744,56,2006,2022,Fortune Barishal,IPL;T20I;CPL;BBL;BPL;PSL,557,Kings XI Punjab
+315,OE Robinson,1444,1969,72,2014,2026,Sussex,T20 Blast,0,
+316,Farhad Reza,1440,2073,66,2007,2023,Chattogram Challengers,BPL;T20I,0,
+317,Nazmul Islam,1437,1780,65,2012,2025,Dhaka Capitals,BPL;T20I,0,
+318,AG Salter,1436,1970,66,2014,2023,Glamorgan,T20 Blast,0,
+319,LJ Fletcher,1430,2031,81,2014,2024,Nottinghamshire,T20 Blast,0,
+320,SK Warne,1428,1687,64,2008,2013,Melbourne Stars,IPL;BBL,1194,Rajasthan Royals
+321,Taijul Islam,1428,1710,64,2012,2026,Dhaka Capitals,BPL;T20I,0,
+322,DY Pennington,1426,2116,77,2018,2026,Nottinghamshire,T20 Blast,0,
+323,H Kerr,1426,1972,82,2019,2026,Sydney Sixers,BBL;T20 Blast;LPL,0,
+324,Sohag Gazi,1426,1775,58,2012,2025,Durbar Rajshahi,BPL;T20I,0,
+325,S Nadeem,1419,1753,48,2011,2021,Sunrisers Hyderabad,IPL,1419,Sunrisers Hyderabad
+326,BG Lister,1418,1775,70,2017,2026,New Zealand,Super Smash;T20I;T20 Blast;MLC,0,
+327,SM Boland,1418,1945,77,2014,2024,Melbourne Stars,BBL;T20I;IPL,42,Rising Pune Supergiants
+328,CG Harrison,1416,1764,80,2020,2026,Northamptonshire,T20 Blast,0,
+329,J Little,1413,1997,74,2019,2025,Ireland,T20I;IPL;ILT20;T20 Blast;PSL;CPL;LPL;SA20;MLC,228,Gujarat Titans
+330,AC Thomas,1411,1776,78,2011,2015,Somerset,T20 Blast;BBL;IPL;BPL,317,Pune Warriors
+331,BW Hilfenhaus,1406,1780,78,2007,2017,St Kitts and Nevis Patriots,BBL;IPL;T20I;CPL;T20 Blast,375,Chennai Super Kings
+332,NG Smith,1406,1888,80,2018,2026,New Zealand,Super Smash;T20 Blast;T20I,0,
+333,TW Hartley,1402,1801,63,2020,2026,Lancashire,T20 Blast,0,
+334,SW Currie,1393,1863,103,2020,2026,Hampshire,T20 Blast;ILT20,0,
+335,V Permaul,1387,1520,47,2013,2026,Guyana Amazon Warriors,CPL;T20I,0,
+336,MP Kuhnemann,1386,1738,56,2019,2026,Australia,BBL;T20I,0,
+337,Anwar Ali,1383,2034,61,2013,2024,Karachi Kings,PSL;T20I;LPL;BPL,0,
+338,P Hatzoglou,1382,1738,61,2020,2025,Multan Sultans,BBL;T20 Blast;CPL;PSL,0,
+339,WAT Beer,1381,1754,66,2014,2022,Sussex,T20 Blast,0,
+340,C de Grandhomme,1380,2004,47,2014,2023,Lancashire,T20 Blast;T20I;IPL;BBL;CPL;ILT20;Super Smash,218,Royal Challengers Bangalore
+341,Usman Shinwari,1379,1830,69,2013,2022,Karachi Kings,PSL;T20I;BBL;LPL,0,
+342,BV Sears,1376,1852,92,2018,2026,New Zealand,Super Smash;T20I;PSL;MLC,0,
+343,Khushdil Shah,1374,1656,75,2020,2026,Karachi Kings,PSL;BPL;T20I,0,
+344,Yasir Arafat,1366,1821,81,2007,2016,Somerset,T20 Blast;BBL;T20I;BPL,0,
+345,MN Samuels,1362,1618,57,2007,2018,West Indies,T20I;CPL;IPL;BPL;BBL,214,Delhi Daredevils
+346,Azmatullah Omarzai,1361,1961,75,2022,2026,Punjab Kings,BPL;IPL;ILT20;LPL;PSL;SA20,354,Punjab Kings
+347,HR Walsh,1361,1732,65,2018,2024,Antigua and Barbuda Falcons,CPL;T20I;T20 Blast,0,
+348,MJ Potts,1359,1836,89,2019,2026,Durham,T20 Blast;SA20;T20I,0,
+349,JJ Cobb,1356,1711,49,2013,2024,Worcestershire,T20 Blast;BPL,0,
+350,Usman Tariq,1346,1486,82,2024,2026,Trinbago Knight Riders,PSL;CPL;T20 Blast;T20I;ILT20,0,
+351,G Stewart,1345,2035,76,2018,2026,Kent,T20 Blast,0,
+352,Tanzim Hasan Sakib,1341,1891,77,2023,2026,Bangladesh,BPL;T20I,0,
+353,Tanvir Islam,1340,1568,73,2017,2026,Chattogram Royals,BPL;T20I,0,
+354,R Ravindra,1333,1624,83,2019,2026,Washington Freedom,Super Smash;T20I;MLC;IPL,12,Chennai Super Kings
+355,SCJ Broad,1333,1659,68,2006,2017,Hobart Hurricanes,T20I;BBL;T20 Blast,0,
+356,Khaled Ahmed,1331,1831,79,2017,2026,Sylhet Titans,BPL;T20I,0,
+357,T Sangha,1326,1689,75,2020,2026,Seattle Orcas,BBL;T20I;MLC,0,
+358,ZGF Foulkes,1319,1657,77,2023,2026,New Zealand,Super Smash;T20I;T20 Blast,0,
+359,DJ Lamb,1318,1956,61,2017,2026,Sussex,T20 Blast,0,
+360,JK Lalor,1317,1765,66,2012,2022,Melbourne Renegades,BBL;CPL,0,
+361,SD Parry,1317,1620,57,2014,2020,Lancashire,T20 Blast;T20I;BBL,0,
+362,DM Bess,1316,1688,60,2016,2026,Yorkshire,T20 Blast,0,
+363,PD Collingwood,1316,1612,59,2005,2018,Durham,T20 Blast;T20I;IPL;BBL,89,Delhi Daredevils
+364,NL McCullum,1315,1491,67,2009,2016,New Zealand,T20I;CPL;BBL;IPL;PSL,30,Pune Warriors
+365,DN Wellalage,1308,1520,72,2022,2026,Sri Lanka,LPL;T20I;SA20;BPL;CPL;PSL,0,
+366,GG Wagg,1304,1845,69,2014,2020,Glamorgan,T20 Blast,0,
+367,OEG Baartman,1303,1735,108,2023,2026,Seattle Orcas,SA20;T20I;MLC,0,
+368,W Sutherland,1297,1893,53,2019,2026,Melbourne Renegades,BBL;T20 Blast,0,
+369,MT Coles,1296,1845,58,2014,2019,Northamptonshire,T20 Blast;BPL,0,
+370,BA Carse,1294,1798,56,2017,2026,Durham,T20 Blast;T20I;SA20,0,
+371,L Pope,1290,1771,75,2018,2026,Los Angeles Knight Riders,BBL;T20 Blast;MLC,0,
+372,AM Hardie,1279,1783,69,2019,2026,San Francisco Unicorns,BBL;T20I;MLC;PSL;T20 Blast,0,
+373,N Burger,1276,1788,61,2023,2026,Texas Super Kings,SA20;IPL;MLC;T20I;LPL,364,Rajasthan Royals
+374,S Kaul,1274,1788,62,2013,2022,Royal Challengers Bangalore,IPL;T20I,1215,Royal Challengers Bangalore
+375,OJ Hannon-Dalby,1273,1848,77,2014,2026,Warwickshire,T20 Blast,0,
+376,MW Forde,1271,1670,70,2022,2026,West Indies,CPL;T20I;BPL;ILT20;LPL;MLC;PSL,0,
+377,Nasir Hossain,1267,1593,59,2011,2026,Dhaka Capitals,BPL;T20I,0,
+378,C Bosch,1264,1770,89,2022,2026,MI New York,T20I;SA20;CPL;IPL;MLC,165,Mumbai Indians
+379,DR Mousley,1263,1567,71,2020,2026,Warwickshire,T20 Blast;ILT20;T20I;PSL,0,
+380,DAJ Bracewell,1262,1756,70,2011,2024,Joburg Super Kings,Super Smash;T20I;SA20;IPL,24,Delhi Daredevils
+381,JP Duminy,1261,1526,48,2009,2019,Barbados Tridents,IPL;T20I;CPL;PSL,678,Mumbai Indians
+382,SK Raina,1257,1522,37,2008,2019,Chennai Super Kings,IPL;T20I,908,Chennai Super Kings
+383,R Clarke,1255,1448,63,2014,2021,Surrey,T20 Blast,0,
+384,Yuvraj Singh,1254,1517,60,2007,2018,Kings XI Punjab,IPL;T20I,870,Kings XI Punjab
+385,DKH Mitchell,1251,1536,46,2014,2021,Worcestershire,T20 Blast,0,
+386,M Carter,1249,1538,58,2018,2023,Nottinghamshire,T20 Blast,0,
+387,JEC Franklin,1234,1706,68,2006,2018,Middlesex,T20 Blast;T20I;BPL;IPL;CPL;BBL,153,Mumbai Indians
+388,BAW Mendis,1233,1373,70,2008,2016,Lahore Qalandars,T20I;IPL;BBL;PSL;BPL,241,Pune Warriors
+389,A Dananjaya,1229,1673,46,2012,2026,Dambulla Sixers,T20I;LPL;CPL;BPL;SA20;IPL,24,Mumbai Indians
+390,Usman Qadir,1229,1661,65,2018,2024,Durdanto Dhaka,T20I;BBL;PSL;BPL;CPL,0,
+391,DJ Mitchell,1227,1872,76,2017,2026,Rawalpindiz,Super Smash;T20 Blast;PSL;T20I;MLC;IPL,48,Chennai Super Kings
+392,DI Stevens,1222,1707,61,2012,2021,Kent,T20 Blast;BPL,0,
+393,JD Wildermuth,1205,1688,52,2016,2026,Brisbane Heat,BBL;PSL;T20I,0,
+394,JC Tredwell,1203,1565,35,2012,2017,Kent,T20 Blast;T20I,0,
+395,D Moriarty,1200,1558,55,2020,2026,Yorkshire,T20 Blast,0,
+396,Saim Ayub,1190,1534,53,2023,2026,Pakistan,PSL;T20I;CPL;BPL,0,
+397,C Karunaratne,1187,1748,42,2021,2026,Galle Gallants,T20I;LPL;ILT20,0,
+398,Rumman Raees,1187,1468,57,2016,2024,Islamabad United,PSL;T20I;BPL,0,
+399,M Kartik,1178,1368,31,2007,2014,Kings XI Punjab,IPL;T20I,1154,Kings XI Punjab
+400,PF Younghusband,1171,1365,55,2018,2026,Wellington,Super Smash,0,
+401,ZJ Chappell,1171,1781,80,2015,2025,Derbyshire,T20 Blast,0,
+402,DR Smith,1161,1644,50,2006,2019,Jamaica Tallawahs,IPL;CPL;BPL;T20I;PSL,543,Gujarat Lions
+403,SJ Benn,1160,1352,42,2008,2016,Trinbago Knight Riders,CPL;T20I;BPL,0,
+404,ME Milnes,1151,1624,64,2019,2026,Kent,T20 Blast,0,
+405,CN Ackermann,1147,1488,54,2017,2026,Durham,T20 Blast;BPL;SA20,0,
+406,JH Davey,1146,1624,83,2016,2026,Leicestershire,T20 Blast,0,
+407,TU Deshpande,1146,1820,57,2020,2026,Rajasthan Royals,IPL;T20I,1110,Rajasthan Royals
+408,AAP Atkinson,1145,1571,71,2020,2025,Surrey,T20 Blast;ILT20;T20I,0,
+409,D Madushanka,1145,1674,53,2020,2026,Sri Lanka,LPL;T20I;ILT20;PSL;IPL,24,Sunrisers Hyderabad
+410,MJG Rippon,1145,1522,41,2018,2026,Canterbury,Super Smash,0,
+411,HK Bennett,1142,1500,58,2014,2022,Wellington,Super Smash;T20I,0,
+412,CN Miles,1140,1542,74,2015,2026,Gloucestershire,T20 Blast,0,
+413,JR Hopes,1135,1466,44,2005,2016,Brisbane Heat,BBL;IPL;T20I,360,Delhi Daredevils
+414,Iftikhar Ahmed,1128,1437,46,2016,2026,Peshawar Zalmi,PSL;T20I;BPL;LPL;CPL,0,
+415,JL Denly,1127,1492,54,2009,2026,Kent,T20 Blast;BBL;T20I;ILT20;PSL,0,
+416,SJ Croft,1123,1254,48,2014,2024,Lancashire,T20 Blast,0,
+417,CJ Gannon,1121,1647,64,2012,2026,Seattle Orcas,MLC;BBL,0,
+418,G Coetzee,1118,1610,73,2023,2026,South Africa,T20I;IPL;SA20;MLC,274,Gujarat Titans
+419,DW Lawrence,1117,1372,64,2016,2026,Surrey,T20 Blast;ILT20;BBL;SA20,0,
+420,MA Beer,1114,1209,39,2011,2019,Melbourne Stars,BBL,0,
+421,Mosaddek Hossain,1114,1400,46,2015,2025,Dhaka Capitals,BPL;T20I,0,
+422,MA Wood,1111,1448,77,2014,2025,England,T20I;T20 Blast;IPL,121,Lucknow Super Giants
+423,S Sreesanth,1108,1373,47,2006,2013,Rajasthan Royals,IPL;T20I,903,Rajasthan Royals
+424,Abu Jayed,1106,1513,67,2015,2026,Noakhali Express,BPL;T20I,0,
+425,Sunzamul Islam,1106,1397,41,2012,2025,Durbar Rajshahi,BPL,0,
+426,RK Kleinveldt,1105,1472,61,2008,2018,Northamptonshire,T20 Blast;T20I,0,
+427,E Malinga,1104,1648,70,2024,2026,Sri Lanka,IPL;T20I;LPL;SA20,486,Sunrisers Hyderabad
+428,Mukesh Kumar,1104,1770,60,2023,2026,Delhi Capitals,IPL;T20I,831,Delhi Capitals
+429,E Bosch,1099,1510,53,2023,2026,South Africa,SA20;T20 Blast;CPL;T20I,0,
+430,P Coughlin,1092,1693,69,2014,2026,Lancashire,T20 Blast,0,
+431,SB Jakati,1087,1422,46,2009,2017,Gujarat Lions,IPL,1087,Gujarat Lions
+432,EJ Nuttall,1086,1530,53,2017,2023,Canterbury,Super Smash,0,
+433,MB Bacon,1085,1497,59,2018,2026,Otago,Super Smash,0,
+434,S Snater,1084,1669,58,2018,2026,Essex,T20 Blast,0,
+435,W O'Rourke,1082,1447,60,2022,2025,New Zealand,Super Smash;T20 Blast;T20I;IPL,62,Lucknow Super Giants
+436,SG Borthwick,1081,1420,54,2011,2022,Durham,T20 Blast;T20I,0,
+437,AM Lilley,1070,1336,44,2014,2022,Leicestershire,T20 Blast,0,
+438,PWA Mulder,1063,1615,54,2021,2026,Texas Super Kings,SA20;T20 Blast;T20I;MLC;IPL,6,Sunrisers Hyderabad
+439,CP Tremain,1062,1377,44,2012,2021,Sydney Thunder,BBL;Super Smash,0,
+440,BWM Mike,1054,1640,61,2019,2026,Leicestershire,T20 Blast,0,
+441,C Rushworth,1052,1327,48,2014,2019,Durham,T20 Blast,0,
+442,GD Elliott,1046,1373,61,2009,2018,Birmingham Bears,T20 Blast;PSL;T20I;BPL;CPL,0,
+443,TD Astle,1042,1213,43,2016,2023,Canterbury,Super Smash;T20I,0,
+444,Umaid Asif,1040,1428,48,2018,2023,Quetta Gladiators,PSL,0,
+445,JNT Seales,1038,1511,54,2020,2026,Antigua and Barbuda Falcons,CPL;T20I;LPL,0,
+446,Yasir Shah,1037,1186,43,2011,2021,Trinbago Knight Riders,PSL;BPL;BBL;CPL;T20I,0,
+447,JA Chohan,1031,1378,55,2023,2026,Yorkshire,T20 Blast;BBL,0,
+448,LP Goldsworthy,1026,1381,55,2020,2026,Somerset,T20 Blast,0,
+449,Sufiyan Muqeem,1025,1202,73,2023,2026,Pakistan,PSL;T20I;T20 Blast;CPL;BPL,0,
+450,Abdur Razzak,1020,1161,55,2007,2017,Rangpur Riders,T20I;BPL;IPL,13,Royal Challengers Bangalore
+451,HJH Brookes,1015,1518,57,2018,2025,Middlesex,T20 Blast,0,
+452,AM Ghazanfar,1014,1276,53,2025,2026,Barbados Tridents,T20 Blast;ILT20;IPL;CPL,233,Mumbai Indians
+453,AL Phehlukwayo,1012,1443,65,2017,2025,Paarl Royals,T20I;SA20,0,
+454,Kamrul Islam Rabbi,1005,1464,59,2015,2025,Rangpur Riders,BPL,0,
+455,MR Quinn,1005,1397,54,2014,2023,Kent,T20 Blast;Super Smash,0,
+456,VR Aaron,1002,1401,44,2011,2022,Gujarat Titans,IPL,1002,Gujarat Titans
+457,RRS Cornwall,1000,1276,48,2013,2026,Antigua and Barbuda Falcons,CPL;BPL,0,
+458,Sohail Khan,1000,1416,42,2011,2024,Quetta Gladiators,PSL;T20I;BPL,0,
+459,J Edwards,998,1366,58,2023,2026,Washington Freedom,BBL;MLC;T20I,0,
+460,JS Paris,996,1378,49,2015,2026,Perth Scorchers,BBL,0,
+461,RJ Harris,995,1213,55,2009,2014,Brisbane Heat,IPL;BBL;T20I,833,Kings XI Punjab
+462,S Joseph,995,1461,60,2023,2026,West Indies,CPL;T20I;IPL,27,Lucknow Super Giants
+463,S Gopal,992,1340,52,2014,2024,Mumbai Indians,IPL,992,Mumbai Indians
+464,Nahidul Islam,988,1089,40,2016,2025,Sylhet Strikers,BPL,0,
+465,Shahnawaz Dhani,984,1437,59,2021,2026,Colombo Kaps,PSL;LPL;T20I,0,
+466,TM Dilshan,983,1193,28,2006,2016,Sri Lanka,IPL;T20I;T20 Blast;BPL;CPL;BBL,271,Royal Challengers Bangalore
+467,BJ Webster,981,1234,34,2017,2026,Warwickshire,BBL;T20 Blast,0,
+468,LB Williams,979,1461,71,2021,2026,Jaffna Kings,SA20;T20I;LPL;IPL,38,Delhi Capitals
+469,R Sharma,972,1134,43,2010,2014,Delhi Daredevils,IPL;T20I,928,Delhi Daredevils
+470,GT Griffiths,971,1383,52,2015,2021,Leicestershire,T20 Blast,0,
+471,A Kumble,970,1027,45,2008,2010,Royal Challengers Bangalore,IPL,970,Royal Challengers Bangalore
+472,N Pradeep,969,1446,66,2016,2024,Dambulla Sixers,LPL;T20I,0,
+473,J Shaw,968,1355,60,2015,2026,Somerset,T20 Blast,0,
+474,JL Pattinson,964,1322,51,2011,2022,Nottinghamshire,BBL;IPL;T20I;T20 Blast,213,Mumbai Indians
+475,SN Netravalkar,964,1307,61,2023,2026,St Kitts and Nevis Patriots,MLC;CPL;ILT20,0,
+476,V Viyaskanth,963,1223,46,2020,2026,Sri Lanka,LPL;BPL;ILT20;T20I;IPL,60,Sunrisers Hyderabad
+477,AK Markram,962,1304,38,2021,2026,Lucknow Super Giants,T20I;SA20;IPL,224,Lucknow Super Giants
+478,Zafar Gohar,957,1246,46,2016,2026,Middlesex,T20 Blast;PSL,0,
+479,BJ McCarthy,956,1362,43,2016,2026,Ireland,T20I;T20 Blast,0,
+480,GL van Buuren,953,1206,38,2016,2026,Gloucestershire,T20 Blast,0,
+481,CBRLS Kumara,952,1370,57,2019,2026,Trinbago Knight Riders,T20I;LPL;ILT20;CPL,0,
+482,TS Roland-Jones,952,1388,58,2014,2023,Middlesex,T20 Blast,0,
+483,NL Buck,951,1353,51,2014,2022,Northamptonshire,T20 Blast,0,
+484,B Doggett,950,1290,44,2017,2026,Melbourne Renegades,BBL,0,
+485,CA Rose,947,1289,28,2012,2020,Hobart Hurricanes,BBL,0,
+486,LWP Wells,944,1199,37,2021,2025,Lancashire,T20 Blast;ILT20,0,
+487,BL Couch,943,1356,46,2021,2026,San Francisco Unicorns,MLC;BBL,0,
+488,Mohammad Ali,943,1282,68,2024,2026,Nottinghamshire,PSL;T20 Blast;BPL;T20I,0,
+489,J Theron,940,1207,47,2010,2023,Texas Super Kings,CPL;IPL;T20I;MLC,218,Rajasthan Royals
+490,JD Shantry,936,1333,37,2014,2017,Worcestershire,T20 Blast,0,
+491,RJ Peterson,933,1099,52,2006,2016,Barbados Tridents,T20I;T20 Blast;CPL;IPL,48,Mumbai Indians
+492,Iqbal Abdulla,920,1083,40,2008,2017,Royal Challengers Bangalore,IPL,920,Royal Challengers Bangalore
+493,MD Rae,918,1313,60,2018,2026,Canterbury,Super Smash,0,
+494,MS Gony,917,1291,38,2008,2020,Colombo Kings,IPL;LPL,893,Gujarat Lions
+495,JR Lennox,906,1127,60,2021,2026,New Zealand,Super Smash;T20I,0,
+496,AR Nurse,901,1142,32,2011,2021,Barbados Royals,CPL;T20I,0,
+497,M Kelly,901,1209,60,2018,2025,Perth Scorchers,BBL;T20 Blast,0,
+498,CJ Anderson,895,1323,39,2012,2026,MI New York,T20I;IPL;MLC;Super Smash;BBL;T20 Blast,297,Royal Challengers Bangalore
+499,P Sisodiya,895,1199,40,2019,2023,Glamorgan,T20 Blast,0,
+500,Azeem Rafiq,894,1143,54,2014,2018,Yorkshire,T20 Blast,0,
+501,RA Reifer,889,1252,58,2014,2024,Guyana Amazon Warriors,CPL;BPL;T20I;ILT20,0,
+502,Harshit Rana,888,1374,55,2022,2026,India,IPL;T20I,653,Kolkata Knight Riders
+503,NA Saini,886,1200,36,2019,2026,Kolkata Knight Riders,IPL;T20I,688,Kolkata Knight Riders
+504,Aamer Jamal,885,1362,48,2022,2026,Peshawar Zalmi,PSL;BPL;T20I;LPL;T20 Blast,0,
+505,KD Mills,884,1185,42,2005,2014,New Zealand,T20I,0,
+506,RR Beaton,884,1198,36,2014,2025,Dhaka Capitals,CPL;BPL,0,
+507,Yash Dayal,881,1333,41,2022,2025,Royal Challengers Bengaluru,IPL,881,Royal Challengers Bengaluru
+508,JDP Oram,880,1148,34,2007,2013,Mumbai Indians,T20I;IPL;BPL,238,Mumbai Indians
+509,JM Coles,879,1233,41,2023,2026,Sussex,T20 Blast;SA20,0,
+510,R McLaren,879,1219,44,2009,2017,Lancashire,IPL;T20I;T20 Blast,357,Kolkata Knight Riders
+511,VG Arora,876,1340,47,2022,2026,Kolkata Knight Riders,IPL,876,Kolkata Knight Riders
+512,M Ashwin,873,1131,35,2016,2023,Rajasthan Royals,IPL,873,Rajasthan Royals
+513,BG Randell,871,1284,48,2017,2026,Central Districts,Super Smash,0,
+514,CAK Rajitha,869,1184,48,2016,2024,Kandy Falcons,LPL;T20I;BPL,0,
+515,SHA Rance,867,1205,52,2017,2022,Central Districts,Super Smash;T20I,0,
+516,Shohidul Islam,864,1152,55,2016,2026,Sylhet Titans,BPL;T20I,0,
+517,PJ Sangwan,862,1182,38,2008,2022,Gujarat Titans,IPL,862,Gujarat Titans
+518,WB Rankin,861,1167,38,2009,2019,Derbyshire,T20 Blast;T20I,0,
+519,Harpreet Brar,860,1122,37,2019,2026,Punjab Kings,IPL,860,Punjab Kings
+520,CS Delport,856,1118,39,2016,2021,Quetta Gladiators,T20 Blast;BPL;PSL,0,
+521,AJ Turner,851,1027,41,2014,2026,Leicestershire,BBL;T20 Blast;PSL;T20I,0,
+522,DJ Hussey,848,1046,38,2008,2016,Melbourne Stars,T20I;IPL;BBL,317,Chennai Super Kings
+523,AB Agarkar,847,1197,32,2006,2013,Delhi Daredevils,IPL;T20I,784,Delhi Daredevils
+524,BTJ Wheal,846,1223,54,2016,2025,Hampshire,T20 Blast;ILT20,0,
+525,R Tewatia,845,1088,31,2014,2023,Gujarat Titans,IPL,845,Gujarat Titans
+526,Nabil Samad,844,922,33,2012,2025,Chittagong Kings,BPL,0,
+527,PADLR Sandakan,839,1067,40,2017,2024,Kandy Falcons,T20I;LPL,0,
+528,BM Wheeler,837,1179,36,2017,2021,Central Districts,Super Smash;T20I,0,
+529,JM Anderson,836,1078,47,2007,2026,Lancashire,T20 Blast;T20I,0,
+530,XJ Doherty,834,1067,35,2011,2017,Melbourne Renegades,BBL;T20I,0,
+531,Azharullah,831,1203,43,2014,2017,Northamptonshire,T20 Blast,0,
+532,Mehedi Hasan Rana,830,1123,50,2017,2026,Noakhali Express,BPL,0,
+533,SMSM Senanayake,828,908,37,2012,2016,Rangpur Riders,T20I;IPL;BPL;T20 Blast;BBL,192,Kolkata Knight Riders
+534,Imran Qayyum,826,1102,40,2017,2020,Kent,T20 Blast,0,
+535,RM Hira,826,1073,45,2012,2020,Auckland,Super Smash;T20I,0,
+536,WP Masakadza,825,999,27,2016,2026,Zimbabwe,T20I,0,
+537,Al Islam,810,873,40,2019,2026,Bangladesh,BPL;T20I,0,
+538,MK Andersson,810,1307,45,2018,2026,Derbyshire,T20 Blast,0,
+539,PR Stirling,807,1113,32,2010,2025,Sylhet Strikers,T20 Blast;T20I;BPL;LPL;SA20;CPL;ILT20,0,
+540,MRJ Watt,806,1154,24,2018,2024,Sharjah Warriors,T20 Blast;ILT20,0,
+541,Suyash Sharma,804,1167,27,2023,2026,Royal Challengers Bengaluru,IPL,804,Royal Challengers Bengaluru
+542,AW Finch,802,1177,43,2020,2026,Worcestershire,T20 Blast,0,
+543,SK Springer,802,1225,53,2017,2026,West Indies,CPL;T20I,0,
+544,BNJ Lockrose,798,1011,34,2017,2026,Otago,Super Smash,0,
+545,MD Fisher,797,1164,45,2015,2023,Yorkshire,T20 Blast,0,
+546,NM Lyon,797,953,44,2011,2023,Sydney Sixers,BBL;T20I,0,
+547,NO Miller,796,922,27,2009,2018,Trinbago Knight Riders,CPL;T20I,0,
+548,CAJ Meschede,795,1106,38,2014,2018,Glamorgan,T20 Blast,0,
+549,U Arshad,795,1079,43,2014,2017,Durham,T20 Blast,0,
+550,MJ Waite,793,1161,52,2015,2026,Worcestershire,T20 Blast,0,
+551,WR Smith,789,929,40,2014,2018,Durham,T20 Blast,0,
+552,DM de Silva,787,922,37,2016,2026,Sri Lanka,LPL;T20I;ILT20,0,
+553,P Awana,787,1071,39,2012,2014,Kings XI Punjab,IPL;T20I,751,Kings XI Punjab
+554,DK Ferns,786,1164,49,2020,2026,Otago,Super Smash,0,
+555,GP Swann,786,815,47,2008,2012,England,T20I,0,
+556,WER Somerville,785,1047,37,2016,2022,Auckland,Super Smash;BBL,0,
+557,J Leach,784,1168,48,2014,2019,Worcestershire,T20 Blast,0,
+558,S Aravind,783,1051,46,2011,2017,Royal Challengers Bangalore,IPL;T20I,761,Royal Challengers Bangalore
+559,GR Napier,782,1135,42,2009,2016,Essex,T20 Blast;IPL,24,Mumbai Indians
+560,Soumya Sarkar,782,1155,36,2015,2026,Noakhali Express,BPL;T20I,0,
+561,Zahoor Khan,780,1085,39,2021,2026,Jaffna Kings,ILT20;LPL;PSL,0,
+562,Ebadat Hossain,777,1005,40,2017,2026,Sylhet Titans,BPL;T20I,0,
+563,SC Williams,777,958,28,2013,2025,Zimbabwe,T20I;BPL;ILT20;CPL,0,
+564,AK Kitchen,776,976,25,2017,2022,Otago,Super Smash;T20I,0,
+565,M Markande,775,1157,36,2018,2026,Mumbai Indians,IPL;T20I,751,Mumbai Indians
+566,TD Groenewald,772,1079,34,2014,2020,Kent,T20 Blast,0,
+567,AP Devcich,769,904,35,2013,2020,Northern Districts,Super Smash;CPL;T20I;BBL;PSL,0,
+568,FJ Hudson-Prentice,768,1238,40,2019,2026,Sussex,T20 Blast,0,
+569,SB Styris,768,856,34,2006,2014,Leicestershire,T20I;IPL;T20 Blast;BPL;BBL;Super Smash,216,Chennai Super Kings
+570,KJ O'Brien,767,940,45,2009,2018,Ireland,T20 Blast;T20I;BPL;CPL,0,
+571,KT Maphaka,767,1141,32,2024,2026,South Africa,T20I;SA20;IPL,66,Rajasthan Royals
+572,JMR Taylor,761,1027,29,2014,2026,Gloucestershire,T20 Blast,0,
+573,CJ Liddle,759,1050,35,2013,2019,Gloucestershire,T20 Blast;BPL,0,
+574,RP Burl,752,994,35,2018,2026,Zimbabwe,T20I;BPL;PSL,0,
+575,Abul Hasan,748,1041,43,2012,2017,Sylhet Sixers,BPL;T20I,0,
+576,AD Mascarenhas,747,896,42,2007,2014,Hobart Hurricanes,IPL;T20I;BBL;BPL,308,Kings XI Punjab
+577,N Wagner,747,1082,39,2014,2025,Northern Districts,Super Smash;T20 Blast,0,
+578,C Green,746,1127,31,2019,2026,Kolkata Knight Riders,IPL;T20I;BBL,573,Kolkata Knight Riders
+579,KAJ Roach,745,898,26,2008,2018,Jamaica Tallawahs,CPL;T20I;BBL;IPL,49,Deccan Chargers
+580,Mosharraf Hossain,745,800,45,2012,2019,Comilla Victorians,BPL,0,
+581,ASS Nijjar,741,1016,29,2018,2023,Essex,T20 Blast,0,
+582,Harmeet Singh [0bf15e],741,893,38,2013,2026,Seattle Orcas,MLC;ILT20;IPL,24,Rajasthan Royals
+583,Kartik Tyagi,740,1162,33,2020,2026,Kolkata Knight Riders,IPL,740,Kolkata Knight Riders
+584,Shivam Mavi,740,1020,37,2018,2023,India,IPL;T20I,655,Kolkata Knight Riders
+585,DA Cosker,739,966,32,2014,2016,Glamorgan,T20 Blast,0,
+586,RAJ Smith,737,1019,34,2015,2023,Glamorgan,T20 Blast,0,
+587,R Powell,736,1253,31,2016,2026,West Indies,CPL;T20I;ILT20;LPL;IPL;MLC;PSL,19,Delhi Capitals
+588,Mukidul Islam,735,1009,39,2019,2026,Chattogram Royals,BPL,0,
+589,Shuvagata Hom,734,950,32,2012,2024,Chattogram Challengers,BPL;T20I,0,
+590,SP Crook,728,1018,31,2014,2018,Northamptonshire,T20 Blast,0,
+591,MJ Fisher,727,1066,30,2019,2026,New Zealand,Super Smash;T20I,0,
+592,CA Ingram,725,947,29,2015,2024,Glamorgan,T20 Blast;BBL;SA20;CPL;PSL,0,
+593,LM Reece,725,1002,33,2016,2024,Derbyshire,T20 Blast;BPL,0,
+594,SA Patterson,723,930,37,2014,2019,Yorkshire,T20 Blast,0,
+595,JDF Vandersay,722,903,30,2015,2025,Sri Lanka,T20I;LPL,0,
+596,FJ Heldreich,718,1082,47,2021,2024,Northamptonshire,T20 Blast,0,
+597,HTRY Thornton,718,990,51,2017,2026,Adelaide Strikers,BBL,0,
+598,P Negi,716,922,34,2012,2019,Royal Challengers Bangalore,IPL,716,Royal Challengers Bangalore
+599,PC de Silva,716,855,31,2016,2025,Dhaka Capitals,LPL;BPL;T20I,0,
+600,Nahid Rana,715,835,38,2023,2026,Bangladesh,BPL;PSL;T20I,0,
+601,PV Tambe,714,869,30,2013,2020,Trinbago Knight Riders,IPL;CPL,660,Gujarat Lions
+602,A Symonds,713,928,28,2005,2011,Mumbai Indians,IPL;T20I,528,Mumbai Indians
+603,Prince Yadav,711,1045,31,2025,2026,India,IPL;T20I,449,Lucknow Super Giants
+604,WJ Weighell,711,1065,28,2017,2022,Glamorgan,T20 Blast,0,
+605,M Pretorius,704,1078,38,2021,2025,Somerset,CPL;SA20;T20 Blast,0,
+606,MH McKiernan,704,993,31,2018,2023,Derbyshire,T20 Blast,0,
+607,IG Holland,701,906,39,2017,2026,Washington Freedom,T20 Blast;MLC,0,
+608,GD Phillips,700,972,32,2020,2026,Guyana Amazon Warriors,Super Smash;T20I;T20 Blast;CPL;LPL;MLC;IPL,30,Sunrisers Hyderabad
+609,HB Shipley,700,936,45,2019,2025,Canterbury,Super Smash;T20I,0,
+610,MJ Owen,697,1127,42,2021,2026,Washington Freedom,MLC;BBL;SA20;T20I;PSL,0,
+611,JJ Bazley,692,982,33,2020,2025,Adelaide Strikers,BBL,0,
+612,Mir Hamza,691,960,36,2016,2026,Karachi Kings,PSL,0,
+613,ML Revis,690,1085,34,2022,2026,Yorkshire,T20 Blast,0,
+614,R Dhawan,689,892,26,2013,2024,Punjab Kings,IPL;T20I,665,Punjab Kings
+615,AG Cremer,679,814,35,2010,2026,Zimbabwe,T20I;BPL,0,
+616,AT Thomson,678,974,26,2018,2025,Derbyshire,T20 Blast,0,
+617,JA Brooks,673,911,33,2014,2023,Somerset,T20 Blast,0,
+618,LR Morris,672,876,40,2020,2025,Perth Scorchers,BBL,0,
+619,Ashar Zaidi,669,766,31,2014,2018,Essex,T20 Blast;BPL;PSL,0,
+620,BC Cullen,669,987,43,2021,2024,Middlesex,T20 Blast,0,
+621,Shahbaz Ahmed,669,1061,28,2020,2026,Lucknow Super Giants,IPL;T20I,657,Lucknow Super Giants
+622,S Dube,668,1085,37,2019,2026,India,T20I;IPL,154,Chennai Super Kings
+623,SM Solia,668,975,27,2018,2025,Auckland,Super Smash,0,
+624,ST Jayasuriya,665,833,33,2006,2012,Khulna Royal Bengals,T20I;IPL;BPL,294,Mumbai Indians
+625,OR Newton,663,908,38,2017,2023,Wellington,Super Smash,0,
+626,CA Young,660,892,39,2019,2025,Ireland,T20I,0,
+627,Mohsin Khan,654,888,38,2022,2026,Lucknow Super Giants,IPL,654,Lucknow Super Giants
+628,GK Berg,649,932,30,2015,2020,Northamptonshire,T20 Blast,0,
+629,K Noema-Barnett,644,923,28,2015,2021,Central Districts,T20 Blast;Super Smash,0,
+630,Hunain Shah,643,866,41,2024,2026,Jamaica Kingsmen,PSL;CPL,0,
+631,MW Pillans,642,926,31,2016,2020,Yorkshire,T20 Blast,0,
+632,Umran Malik,640,958,40,2021,2024,Sunrisers Hyderabad,IPL;T20I,497,Sunrisers Hyderabad
+633,A Ashok,635,824,31,2021,2026,Auckland,Super Smash,0,
+634,JP McIlroy,635,979,35,2022,2025,Glamorgan,T20 Blast,0,
+635,RAS Lakmal,633,877,31,2011,2022,Colombo Stars,LPL;T20I,0,
+636,LM Jongwe,631,890,43,2015,2024,Zimbabwe,T20I,0,
+637,RH Patel,630,809,24,2014,2018,Middlesex,T20 Blast,0,
+638,PA van Meekeren,628,890,24,2016,2024,Dubai Capitals,T20 Blast;CPL;BPL;LPL;ILT20,0,
+639,SE Bond,628,734,32,2005,2010,New Zealand,T20I;IPL,186,Kolkata Knight Riders
+640,SC van Schalkwyk,627,979,35,2023,2026,St Lucia Kings,MLC;CPL;LPL;ILT20,0,
+641,Aamer Yamin,625,851,26,2015,2023,Karachi Kings,PSL;T20I;BPL,0,
+642,STR Binny,625,794,23,2010,2019,Rajasthan Royals,IPL;T20I,595,Rajasthan Royals
+643,J Hull,622,896,32,2023,2026,Leicestershire,T20 Blast,0,
+644,Nayeem Hasan,619,756,25,2017,2026,Rangpur Riders,BPL,0,
+645,MF Maharoof,618,737,36,2006,2016,Sri Lanka,IPL;T20I;BPL,425,Delhi Daredevils
+646,Rahat Ali,614,774,34,2018,2020,Peshawar Zalmi,PSL,0,
+647,JKH Naik,612,702,29,2014,2016,Leicestershire,T20 Blast,0,
+648,Alok Kapali,606,799,35,2007,2022,Sylhet Sunrisers,BPL;T20I,0,
+649,M Labuschagne,606,869,41,2017,2026,Hyderabad Kingsmen,T20 Blast;BBL;PSL,0,
+650,Salman Mirza,603,820,37,2021,2026,Pakistan,T20I;PSL;BPL,0,
+651,BE Hendricks,602,896,35,2014,2024,MI Cape Town,T20I;IPL;SA20,151,Kings XI Punjab
+652,GJ Delany,602,799,29,2019,2026,Ireland,T20I;T20 Blast,0,
+653,PHKD Mendis,602,848,18,2018,2026,Sri Lanka,LPL;T20I;ILT20;IPL,42,Sunrisers Hyderabad
+654,BAD Manenti,597,718,22,2018,2026,Sydney Sixers,BBL,0,
+655,L Delport,596,759,35,2020,2025,Auckland,Super Smash,0,
+656,BR Hampton,592,858,38,2019,2026,Quetta Gladiators,Super Smash;PSL,0,
+657,JA Turner,590,778,42,2023,2025,Hampshire,T20 Blast;T20I;SA20,0,
+658,Nihaduzzaman,589,693,22,2017,2025,Sylhet Strikers,BPL,0,
+659,K Gowtham,588,797,20,2018,2024,Lucknow Super Giants,IPL,588,Lucknow Super Giants
+660,P Utseya,587,704,17,2007,2015,Zimbabwe,T20I,0,
+661,CAJ Morris,585,907,32,2014,2022,Worcestershire,T20 Blast,0,
+662,A Verma,582,783,39,2017,2022,Northern Districts,Super Smash,0,
+663,NB Cornwell,582,800,30,2024,2026,Middlesex,T20 Blast,0,
+664,S Muthusamy,582,696,32,2023,2026,Sunrisers Eastern Cape,SA20;T20I,0,
+665,DD Masters,579,696,17,2014,2016,Essex,T20 Blast,0,
+666,Afif Hossain,577,835,29,2016,2026,Sylhet Titans,BPL;T20I,0,
+667,AM Fernando,576,941,23,2020,2026,Kandy Royals,LPL;T20I,0,
+668,JAR Harris,574,892,24,2014,2022,Glamorgan,T20 Blast,0,
+669,LJ Wright,574,819,26,2008,2014,England,T20I;BBL;IPL;BPL,71,Pune Warriors
+670,BMJ Allison,573,933,36,2020,2026,Worcestershire,T20 Blast,0,
+671,Saqlain Sajib,572,677,22,2012,2017,Dhaka Dynamites,BPL;T20I,0,
+672,Abhishek Sharma,571,823,23,2019,2026,India,IPL;T20I,366,Sunrisers Hyderabad
+673,Zulfiqar Babar,570,640,26,2013,2017,Quetta Gladiators,PSL;T20I,0,
+674,HT Crocombe,568,924,32,2021,2026,Sussex,T20 Blast,0,
+675,MH Yardy,567,708,19,2006,2015,Sussex,T20 Blast;T20I,0,
+676,Mrittunjoy Chowdhury,566,792,37,2022,2026,Rangpur Riders,BPL;T20I,0,
+677,C Campher,565,828,16,2021,2025,Ireland,T20I;BPL;PSL,0,
+678,C Connolly,565,676,29,2023,2026,Australia,BBL;T20I,0,
+679,CRD Fernando,565,653,32,2006,2016,Sri Lanka,T20I;IPL,238,Mumbai Indians
+680,D Ferreira,565,707,24,2023,2026,Texas Super Kings,SA20;MLC;T20I;IPL,18,Rajasthan Royals
+681,WL Madsen,564,756,21,2016,2024,Derbyshire,T20 Blast,0,
+682,TL Chatara,562,709,24,2010,2024,Zimbabwe,T20I,0,
+683,NJ Dexter,560,651,23,2014,2019,Leicestershire,T20 Blast,0,
+684,R Frylinck,559,674,38,2017,2020,Khulna Tigers,BPL;T20I;CPL,0,
+685,D Jansen,558,731,41,2022,2026,South Africa,SA20;T20 Blast;CPL;T20I;IPL,24,Mumbai Indians
+686,KM Jarvis,553,757,34,2011,2019,Zimbabwe,T20I;T20 Blast,0,
+687,RD Pringle,553,804,18,2014,2018,Durham,T20 Blast,0,
+688,Ziaur Rahman [c27518],553,790,28,2012,2025,Khulna Tigers,BPL;T20I,0,
+689,C Munro,551,821,26,2014,2025,Trinbago Knight Riders,T20 Blast;Super Smash;T20I;PSL;CPL;IPL,12,Kolkata Knight Riders
+690,JE Poysden,550,717,23,2014,2021,Yorkshire,T20 Blast,0,
+691,M Montgomery,550,771,30,2023,2026,Derbyshire,T20 Blast,0,
+692,DS Rathi,548,807,19,2025,2026,Lucknow Super Giants,IPL,548,Lucknow Super Giants
+693,S Shillingford,546,632,23,2013,2017,St Lucia Stars,CPL,0,
+694,B Evans,544,803,36,2022,2026,Zimbabwe,T20I,0,
+695,TJG Pringle,543,705,29,2022,2026,Northern Districts,Super Smash,0,
+696,Arshad Iqbal,541,780,29,2020,2023,Pakistan,PSL;T20I,0,
+697,CJ Haggett,540,808,27,2015,2020,Kent,T20 Blast,0,
+698,JA Leaning,540,688,28,2014,2026,Sussex,T20 Blast,0,
+699,RO Gordon,540,724,36,2014,2016,Warwickshire,T20 Blast,0,
+700,AS Rajpoot,539,772,24,2013,2020,Rajasthan Royals,IPL,539,Rajasthan Royals
+701,L Sipamla,539,839,27,2019,2026,Seattle Orcas,T20I;SA20;MLC,0,
+702,WSA Williams,539,831,30,2017,2026,Gloucestershire,Super Smash;T20 Blast,0,
+703,A Javid,538,639,19,2014,2018,Leicestershire,T20 Blast,0,
+704,LA Patterson-White,536,681,34,2024,2026,Nottinghamshire,T20 Blast,0,
+705,BB Sran,535,754,24,2015,2019,Mumbai Indians,IPL;T20I,486,Mumbai Indians
+706,TE Bailey,533,773,31,2015,2023,Lancashire,T20 Blast,0,
+707,TL Best,531,709,20,2013,2017,Barbados Tridents,CPL;T20 Blast;T20I,0,
+708,Harmeet Singh [2a72fd],529,665,26,2009,2013,Kings XI Punjab,IPL,529,Kings XI Punjab
+709,JG Walker,528,619,33,2017,2023,Northern Districts,Super Smash,0,
+710,Jahandad Khan,528,833,28,2024,2026,Quetta Gladiators,PSL;BPL;T20I,0,
+711,CB Mpofu,527,769,21,2010,2020,Zimbabwe,T20I,0,
+712,Hussain Talat,525,766,29,2018,2026,Rajshahi Warriors,PSL;BPL;T20I,0,
+713,D Foxcroft,524,724,23,2018,2026,New Zealand,Super Smash;T20I,0,
+714,GH Dockrell,523,646,22,2010,2026,Ireland,T20I;T20 Blast,0,
+715,Basil Thampi,522,828,22,2017,2022,Mumbai Indians,IPL,522,Mumbai Indians
+716,JM Blatherwick,522,795,33,2023,2026,Lancashire,T20 Blast,0,
+717,RR Simmonds,522,732,27,2022,2026,Barbados Tridents,CPL;SA20,0,
+718,Vijaykumar Vyshak,522,871,26,2023,2026,Punjab Kings,IPL,522,Punjab Kings
+719,Yash Thakur,520,858,31,2023,2026,India,IPL;T20I,472,Punjab Kings
+720,RJ Sidebottom,516,638,34,2007,2014,Yorkshire,T20I;T20 Blast,0,
+721,J Allenby,515,678,14,2014,2017,Somerset,T20 Blast,0,
+722,Nithish Kumar Reddy,515,869,21,2023,2026,India,IPL;T20I,328,Sunrisers Hyderabad
+723,Amad Butt,514,800,26,2017,2026,Rawalpindiz,PSL;BPL,0,
+724,A Shahzad,513,649,27,2010,2016,Sussex,T20 Blast;T20I,0,
+725,AM Ellis,512,744,29,2012,2020,Canterbury,Super Smash;T20I,0,
+726,FL Walker,512,606,23,2021,2025,Northern Districts,Super Smash,0,
+727,LC Hatcher,511,674,27,2020,2026,Melbourne Stars,BBL,0,
+728,Muktar Ali,511,752,16,2012,2023,Dhaka Dominators,BPL;T20I,0,
+729,KK Jennings,510,614,22,2014,2018,Lancashire,T20 Blast,0,
+730,Nikhil Chaudhary,510,655,20,2023,2026,St Kitts and Nevis Patriots,BBL;MLC;T20I;CPL,0,
+731,Abdul Razzaq,504,626,25,2006,2013,Pakistan,T20I;BPL;BBL,0,
+732,Ahmed Daniyal,502,706,25,2021,2026,Pakistan,PSL;T20I;BBL,0,
+733,Mohammad Shahid,502,585,33,2015,2019,Comilla Victorians,BPL;T20I,0,
+734,MP Yadav,500,734,26,2024,2026,India,T20I;IPL,218,Lucknow Super Giants
+735,A Kamboj,498,794,31,2024,2026,Chennai Super Kings,IPL,498,Chennai Super Kings
+736,MADI Hemantha,498,639,33,2022,2026,Sri Lanka,LPL;T20I;BPL;ILT20,0,
+737,Monir Hossain,496,565,17,2012,2020,Sylhet Thunder,BPL,0,
+738,OP Rayner,496,626,12,2014,2016,Middlesex,T20 Blast,0,
+739,SM Pollock,495,570,25,2005,2008,Mumbai Indians,IPL;T20I,276,Mumbai Indians
+740,DM Dupavillon,493,710,31,2022,2025,Pretoria Capitals,SA20;CPL;T20 Blast,0,
+741,Sameen Gul,493,685,26,2018,2023,Multan Sultans,PSL,0,
+742,BMAJ Mendis,492,548,26,2011,2019,Sylhet Thunder,T20I;CPL;BBL;BPL;IPL,30,Delhi Daredevils
+743,Rasikh Salam,492,785,29,2019,2026,Royal Challengers Bengaluru,IPL,492,Royal Challengers Bengaluru
+744,R Sai Kishore,490,695,36,2022,2026,Gujarat Titans,IPL;T20I,465,Gujarat Titans
+745,S Baker,490,628,38,2024,2026,England,T20 Blast;T20I,0,
+746,SA Zaib,490,648,21,2017,2026,Northamptonshire,T20 Blast,0,
+747,TH David,490,679,12,2020,2026,Royal Challengers Bengaluru,BBL;T20 Blast;CPL;PSL;SA20;ILT20;MLC;IPL,6,Royal Challengers Bengaluru
+748,ATE Hazeldine,487,643,23,2017,2026,Otago,Super Smash,0,
+749,JE Root,486,642,27,2013,2026,Yorkshire,T20 Blast;SA20;T20I;IPL;BBL,12,Rajasthan Royals
+750,KTH Ratnayake,486,605,25,2021,2026,Sri Lanka,LPL;SA20;T20I,0,
+751,WJ Durston,486,621,21,2014,2016,Derbyshire,T20 Blast,0,
+752,Mohammad Imran [687e20],485,675,20,2021,2025,Fortune Barishal,PSL;BPL,0,
+753,Mukesh Choudhary,484,742,25,2022,2026,Chennai Super Kings,IPL,484,Chennai Super Kings
+754,SJ Thakor,484,647,26,2015,2016,Derbyshire,T20 Blast,0,
+755,HNA Conway,483,660,20,2019,2023,Adelaide Strikers,BBL,0,
+756,WMH Rhodes,483,698,36,2015,2021,Birmingham Bears,T20 Blast,0,
+757,RN ten Doeschate,481,645,26,2011,2019,Lahore Qalandars,T20 Blast;BPL;IPL;Super Smash;PSL,78,Kolkata Knight Riders
+758,SA Jacobs,481,583,17,2013,2019,Jamaica Tallawahs,CPL,0,
+759,AM Phangiso,480,608,30,2012,2024,Joburg Super Kings,T20I;SA20,0,
+760,KDC Clarke,480,710,25,2022,2026,Northern Districts,Super Smash;T20I,0,
+761,S Steel,476,560,17,2019,2022,Leicestershire,T20 Blast,0,
+762,A Singh,474,603,28,2009,2012,Rajasthan Royals,IPL,474,Rajasthan Royals
+763,Haider Ali [dd5726],474,493,19,2024,2026,Dubai Capitals,ILT20,0,
+764,JD Cook,474,596,24,2018,2021,Sydney Thunder,BBL,0,
+765,Rakibul Hasan,474,624,19,2023,2026,Rangpur Riders,BPL;T20I,0,
+766,Khurram Shahzad [27c571],473,595,33,2021,2026,Peshawar Zalmi,PSL;T20 Blast,0,
+767,C Sakariya,471,633,21,2021,2025,Kolkata Knight Riders,IPL;T20I,449,Kolkata Knight Riders
+768,A Lyth,470,584,22,2014,2025,Yorkshire,T20 Blast;PSL,0,
+769,AW O'Brien,468,554,21,2011,2014,Melbourne Renegades,BBL,0,
+770,DJ Hooda,468,604,14,2015,2025,Chennai Super Kings,IPL;T20I,379,Chennai Super Kings
+771,ZS Ansari,468,607,23,2014,2016,Surrey,T20 Blast,0,
+772,R Mondol,466,724,26,2023,2026,Colombo Kaps,BPL;T20I;LPL,0,
+773,AW Gorvin,465,655,23,2023,2026,Glamorgan,T20 Blast,0,
+774,I Khan,465,460,27,2015,2021,Jamaica Tallawahs,CPL,0,
+775,IC Pandey,464,584,18,2013,2015,Chennai Super Kings,IPL,464,Chennai Super Kings
+776,AJ Nair,462,584,22,2016,2021,Sydney Thunder,BBL,0,
+777,TM Head,462,644,23,2014,2026,Sunrisers Hyderabad,BBL;IPL;T20I;T20 Blast,64,Sunrisers Hyderabad
+778,JDM Evison,461,642,21,2022,2026,Leicestershire,T20 Blast,0,
+779,Mohammad Ilyas,459,692,28,2019,2023,Multan Sultans,PSL,0,
+780,LA Procter,458,676,22,2018,2026,Northamptonshire,T20 Blast,0,
+781,Ehsan Adil,457,672,19,2016,2026,MI New York,MLC;PSL,0,
+782,JFA Field,457,691,27,2020,2026,Central Districts,Super Smash,0,
+783,Rejaur Rahman,457,657,23,2022,2026,Noakhali Express,BPL,0,
+784,LN O'Connor,456,582,15,2016,2021,Adelaide Strikers,BBL,0,
+785,SL Rainbird,456,646,17,2015,2022,Melbourne Stars,BBL,0,
+786,AR Nedd,455,539,19,2020,2026,St Kitts and Nevis Patriots,CPL,0,
+787,PG Dooley,455,556,26,2022,2025,Brisbane Heat,BBL,0,
+788,Jasdeep Singh,454,670,27,2023,2026,Seattle Orcas,MLC,0,
+789,KIC Asalanka,450,564,18,2020,2026,St Lucia Kings,LPL;T20I;CPL;PSL,0,
+790,Muhammad Musa,450,688,22,2019,2023,Karachi Kings,PSL;T20I,0,
+791,J Bishop,449,534,18,2019,2026,St Lucia Kings,CPL,0,
+792,RTM Mendis,448,583,22,2020,2026,Dambulla Sixers,LPL;T20I,0,
+793,SPD Smith,446,591,27,2010,2026,Multan Sultans,T20I;BBL;CPL;BPL;PSL;IPL,2,Pune Warriors
+794,LL Tsotsobe,445,477,17,2009,2014,South Africa,T20I,0,
+795,DA Griffiths,443,655,23,2014,2016,Kent,T20 Blast,0,
+796,JD Ryder,443,562,19,2008,2015,Essex,IPL;T20 Blast;T20I;Super Smash,236,Pune Warriors
+797,Aaron Beard,442,652,25,2019,2024,Essex,T20 Blast,0,
+798,HW Podmore,439,640,23,2014,2023,Glamorgan,T20 Blast,0,
+799,AW McKenzie,438,593,28,2021,2025,Canterbury,Super Smash,0,
+800,IG Butler,437,568,27,2009,2014,Northamptonshire,T20I;T20 Blast;Super Smash,0,
+801,Kabir Ali,434,606,30,2012,2014,Lancashire,T20 Blast;BPL,0,
+802,Waqas Maqsood,434,605,29,2018,2022,Islamabad United,PSL;T20I,0,
+803,C McKerr,433,754,20,2021,2025,Nottinghamshire,T20 Blast,0,
+804,MP Dunn,433,633,31,2014,2024,Surrey,T20 Blast,0,
+805,R Ugarkar,431,611,23,2024,2026,MI New York,MLC,0,
+806,JL Jaggesar,429,533,19,2016,2025,Sylhet Strikers,CPL;BPL,0,
+807,Mohammad Asif,429,594,20,2006,2010,Pakistan,T20I;IPL,193,Delhi Daredevils
+808,RR Powar,427,501,12,2008,2012,Kings XI Punjab,IPL,427,Kings XI Punjab
+809,ST Gabriel,427,520,20,2013,2018,Trinbago Knight Riders,CPL;T20I,0,
+810,Bipul Sharma,426,557,16,2010,2017,Sunrisers Hyderabad,IPL,426,Sunrisers Hyderabad
+811,DMW Rawlins,426,520,21,2019,2022,Sussex,T20 Blast,0,
+812,JA Porter,423,627,19,2017,2021,Essex,T20 Blast,0,
+813,CJ Dala,422,641,33,2018,2025,Durban's Super Giants,SA20;T20I;IPL,18,Delhi Daredevils
+814,Mohammad Mohsin,421,611,19,2020,2026,Texas Super Kings,MLC;CPL;PSL,0,
+815,J Suchith,420,585,19,2015,2022,Sunrisers Hyderabad,IPL,420,Sunrisers Hyderabad
+816,Anureet Singh,419,601,18,2009,2018,Rajasthan Royals,IPL,419,Rajasthan Royals
+817,PM Liyanagamage,414,616,25,2022,2026,Galle Gallants,LPL;T20I,0,
+818,T Murphy,414,464,21,2022,2025,Sydney Sixers,BBL,0,
+819,BJ Small,413,547,27,2017,2024,Central Districts,Super Smash,0,
+820,Zahid Mahmood,413,582,18,2020,2026,Karachi Kings,PSL;T20I,0,
+821,Asif Afridi,412,504,22,2022,2026,Rawalpindiz,PSL,0,
+822,WS Davis,411,606,19,2019,2023,Leicestershire,T20 Blast,0,
+823,Ihsanullah,409,488,27,2022,2026,Karachi Kings,PSL;BPL;T20I,0,
+824,RS Primus,406,567,25,2017,2024,Antigua and Barbuda Falcons,CPL,0,
+825,M Ntini,404,529,13,2005,2011,South Africa,IPL;T20I,212,Chennai Super Kings
+826,V Kohli,404,548,7,2008,2016,Royal Challengers Bangalore,IPL;T20I,257,Royal Challengers Bangalore
+827,RM Pyrah,402,488,20,2014,2015,Yorkshire,T20 Blast,0,
+828,BI Kellaway,401,528,25,2023,2026,Glamorgan,T20 Blast,0,
+829,FK Cowdrey,401,541,19,2014,2016,Kent,T20 Blast,0,
+830,JM Gibson,401,544,18,2021,2026,Otago,Super Smash,0,
+831,RG Sharma,401,540,16,2008,2021,Mumbai Indians,IPL;T20I,339,Mumbai Indians
+832,BW Aitchison,400,723,26,2022,2026,Derbyshire,T20 Blast,0,
+833,Mohammad Asghar,400,488,21,2016,2018,Peshawar Zalmi,PSL;BPL,0,
+834,T Hinds,399,644,20,2018,2026,Trinbago Knight Riders,CPL;T20I;ILT20,0,
+835,NP Kenjige,398,498,22,2023,2026,MI New York,MLC,0,
+836,EMDY Munaweera,397,443,10,2013,2023,Dhaka Dominators,BPL;T20I;CPL,0,
+837,SSB Magala,397,594,21,2021,2023,Chennai Super Kings,SA20;T20I;IPL,36,Chennai Super Kings
+838,Ghulam Mudassar,395,607,22,2017,2026,San Francisco Unicorns,PSL;MLC;BPL,0,
+839,Karim Janat,394,574,21,2021,2026,MI Cape Town,BPL;LPL;ILT20;SA20;IPL,6,Gujarat Titans
+840,R Parag,394,580,13,2019,2026,Rajasthan Royals,IPL;T20I,319,Rajasthan Royals
+841,WPUJC Vaas,393,457,22,2006,2010,Deccan Chargers,IPL;T20I,284,Deccan Chargers
+842,EA Brookes,392,525,21,2024,2026,Worcestershire,T20 Blast;BPL,0,
+843,J Yadav,392,437,8,2015,2023,Gujarat Titans,IPL,392,Gujarat Titans
+844,NM Hauritz,390,517,13,2009,2015,Melbourne Renegades,BBL;T20I,0,
+845,RA Stevenson,390,602,14,2016,2021,Hampshire,T20 Blast,0,
+846,OJ Price,389,550,29,2023,2026,Gloucestershire,T20 Blast,0,
+847,Subashis Roy,389,533,13,2015,2019,Khulna Titans,BPL,0,
+848,E Chigumbura,388,595,25,2007,2016,Zimbabwe,T20I;BPL,0,
+849,JJG Sales,388,533,26,2022,2026,Northamptonshire,T20 Blast,0,
+850,Mohammad Irfan (4),387,570,22,2017,2019,Quetta Gladiators,PSL,0,
+851,V Shankar,386,522,15,2014,2026,Kandy Royals,IPL;T20I;LPL,243,Gujarat Titans
+852,B White,385,574,16,2021,2025,Ireland,T20I,0,
+853,RI Walker,382,543,24,2019,2025,Leicestershire,T20 Blast,0,
+854,D Klein,381,509,16,2017,2020,Leicestershire,T20 Blast,0,
+855,Zia-ul-Haq,380,496,17,2016,2025,Texas Super Kings,MLC;PSL,0,
+856,GE Mathurin,378,425,17,2011,2017,Jamaica Tallawahs,CPL;T20I,0,
+857,NW Bracken,378,423,19,2006,2009,Australia,T20I,0,
+858,Arshad Khan,377,652,18,2023,2026,Gujarat Titans,IPL,377,Gujarat Titans
+859,MET Salisbury,377,565,17,2014,2025,Leicestershire,T20 Blast,0,
+860,P Subrayen,377,461,21,2023,2026,South Africa,SA20;T20I,0,
+861,C le Roux,376,548,15,2023,2026,Los Angeles Knight Riders,MLC,0,
+862,Muhammad Jawadullah,375,494,19,2023,2026,Dubai Capitals,ILT20,0,
+863,GD McGrath,373,430,17,2005,2008,Delhi Daredevils,IPL;T20I,325,Delhi Daredevils
+864,MT Renshaw,373,465,17,2019,2026,Australia,BBL;T20I,0,
+865,Bilawal Bhatti,369,479,12,2013,2020,Multan Sultans,PSL;T20I;BPL,0,
+866,D Bishoo,369,423,21,2011,2019,West Indies,CPL;T20I,0,
+867,DAS Gunaratne,368,497,16,2016,2023,Jaffna Kings,LPL;T20I;BPL;PSL,0,
+868,Khuzaima Tanveer,368,463,24,2025,2026,Desert Vipers,ILT20,0,
+869,Ankit Sharma,367,436,12,2012,2018,Rajasthan Royals,IPL,367,Rajasthan Royals
+870,AC Lenham,366,498,14,2021,2024,Sussex,T20 Blast,0,
+871,JA Prestwidge,365,464,17,2019,2023,Melbourne Renegades,BBL,0,
+872,TH Aspinwall,365,521,23,2024,2026,Lancashire,T20 Blast,0,
+873,VRV Singh,364,531,12,2008,2010,Kings XI Punjab,IPL,364,Kings XI Punjab
+874,BJ Hodge,361,460,22,2007,2017,Adelaide Strikers,IPL;BPL;T20I;CPL;BBL,234,Rajasthan Royals
+875,CD Hinchliffe,360,476,19,2019,2023,Melbourne Stars,BBL,0,
+876,Akash Madhwal,359,562,23,2023,2025,Rajasthan Royals,IPL,359,Rajasthan Royals
+877,Elias Sunny,358,411,20,2012,2015,Chittagong Vikings,BPL;T20I,0,
+878,JT Smuts,358,457,9,2016,2025,Durban's Super Giants,SA20;T20I;CPL,0,
+879,Ubaid Shah,358,558,20,2024,2026,Lahore Qalandars,PSL,0,
+880,Alauddin Babu,357,548,22,2012,2025,Dhaka Capitals,BPL,0,
+881,LC Norwell,357,572,7,2014,2021,Birmingham Bears,T20 Blast,0,
+882,TE Lawes,355,588,18,2022,2026,Surrey,T20 Blast,0,
+883,Suhrawadi Shuvo,354,445,12,2010,2022,Khulna Tigers,BPL;T20I,0,
+884,AD Thomason,353,596,21,2016,2018,Birmingham Bears,T20 Blast,0,
+885,JA Clarkson,352,539,19,2020,2026,New Zealand,Super Smash;T20I;CPL,0,
+886,Naved-ul-Hasan,351,396,23,2006,2012,Dhaka Gladiators,BBL;BPL;T20I,0,
+887,Joginder Sharma,350,536,16,2007,2011,Chennai Super Kings,IPL;T20I,263,Chennai Super Kings
+888,A Flintoff,349,475,16,2005,2015,Brisbane Heat,T20I;BBL;IPL;T20 Blast,66,Chennai Super Kings
+889,AN Ahmed,349,467,12,2010,2015,Royal Challengers Bangalore,IPL,349,Royal Challengers Bangalore
+890,TAR Scriven,348,474,19,2018,2025,Leicestershire,T20 Blast,0,
+891,D Paterson,347,535,24,2017,2022,Nottinghamshire,T20I;T20 Blast,0,
+892,GA Edwards,347,479,27,2014,2016,Lancashire,T20 Blast,0,
+893,Imran Khan [195fb6],347,426,16,2015,2018,Lahore Qalandars,BPL;T20I;PSL,0,
+894,VY Mahesh,346,478,21,2008,2012,Chennai Super Kings,IPL,346,Chennai Super Kings
+895,EP Gulbis,345,484,12,2012,2019,Melbourne Stars,BBL,0,
+896,J Royal,345,427,19,2019,2026,Jamaica Kingsmen,CPL,0,
+897,MW Snedden,344,485,17,2020,2026,Wellington,Super Smash,0,
+898,NN Gilchrist,342,567,29,2024,2025,Kent,T20 Blast,0,
+899,LM Benkenstein,340,539,16,2024,2026,Essex,T20 Blast,0,
+900,A Carter,336,435,19,2014,2018,Worcestershire,T20 Blast,0,
+901,Aayan Afzal Khan,336,361,24,2023,2025,Gulf Giants,ILT20,0,
+902,Hasan Murad,336,431,17,2022,2026,Rajshahi Warriors,BPL;T20I,0,
+903,SE Rutherford,336,484,18,2018,2026,Barbados Tridents,CPL;BPL;IPL;T20I;SA20;ILT20;BBL,41,Delhi Capitals
+904,CK Langeveldt,332,391,27,2005,2011,Royal Challengers Bangalore,T20I;IPL,157,Royal Challengers Bangalore
+905,Ruyel Miah,331,464,16,2022,2026,Sylhet Titans,BPL,0,
+906,TD Andrews,330,426,13,2016,2026,Sydney Thunder,BBL,0,
+907,RML Taylor,328,529,11,2014,2016,Leicestershire,T20 Blast,0,
+908,Shoaib Akhtar,328,435,20,2006,2010,Pakistan,T20I;IPL,42,Kolkata Knight Riders
+909,D Olivier,327,505,21,2019,2020,Jaffna Stallions,T20 Blast;LPL,0,
+910,BM Edmondson,326,474,19,2011,2013,Duronto Rajshahi,BBL;BPL,0,
+911,HT Tector,326,356,16,2023,2026,Ireland,T20I;BPL,0,
+912,Agha Salman,325,425,12,2018,2026,Karachi Kings,PSL;T20I;LPL,0,
+913,AS Roy,323,450,14,2019,2026,Kolkata Knight Riders,IPL,323,Kolkata Knight Riders
+914,BD Glover,319,493,13,2020,2023,Durham,T20 Blast,0,
+915,JA Davies,318,363,19,2023,2026,Australia,BBL;T20I,0,
+916,SA Piolet,318,401,16,2014,2015,Sussex,T20 Blast,0,
+917,HMRKB Herath,317,324,14,2011,2016,Sri Lanka,T20I,0,
+918,LR Shukla,316,429,15,2008,2014,Delhi Daredevils,IPL,316,Delhi Daredevils
+919,Junaid Siddique [84dc72],315,414,16,2023,2025,Sharjah Warriorz,ILT20,0,
+920,JG Bethell,314,412,19,2021,2026,England,T20 Blast;T20I;BBL,0,
+921,T Muller,314,443,19,2019,2026,Canterbury,Super Smash,0,
+922,BD Cotton,313,450,19,2014,2017,Derbyshire,T20 Blast,0,
+923,TA Lammonby,313,464,14,2019,2026,Somerset,T20 Blast;BBL,0,
+924,AS Dale,311,487,18,2023,2025,Gloucestershire,T20 Blast,0,
+925,EO Leonard,311,401,24,2025,2026,Glamorgan,T20 Blast,0,
+926,MJ Humphreys,311,374,16,2023,2026,Ireland,T20I,0,
+927,B Swanepoel,309,452,15,2024,2026,Worcestershire,T20 Blast;SA20,0,
+928,Gulbadin Naib,309,450,16,2023,2026,Dambulla Sixers,ILT20;LPL;BPL;IPL,6,Delhi Capitals
+929,K Sinclair,309,353,13,2020,2024,Guyana Amazon Warriors,CPL;T20I,0,
+930,Ali Raza,308,453,22,2025,2026,Peshawar Zalmi,PSL,0,
+931,M Deyal,306,411,15,2019,2025,Durbar Rajshahi,CPL;BPL,0,
+932,Umer Khan,306,389,18,2019,2020,Karachi Kings,PSL,0,
+933,NRJ Young,305,425,14,2020,2025,Barbados Royals,CPL,0,
+934,Izharulhaq Naveed,302,406,10,2022,2023,St Kitts and Nevis Patriots,BBL;CPL;PSL,0,
+935,Bilal Khan,301,360,15,2024,2024,Chattogram Challengers,BPL,0,
+936,Kasey Aldridge,301,520,21,2023,2026,Durham,T20 Blast,0,
+937,Pankaj Singh,301,453,11,2008,2012,Rajasthan Royals,IPL,301,Rajasthan Royals
+938,Enamul Haque jnr,300,312,15,2012,2019,Chattogram Challengers,BPL,0,
+939,S Randiv,300,354,13,2010,2011,Sri Lanka,IPL;T20I,174,Chennai Super Kings
+940,A Mithun,297,448,7,2009,2013,Royal Challengers Bangalore,IPL,297,Royal Challengers Bangalore
+941,AL Olliver,297,426,21,2025,2026,Auckland,Super Smash,0,
+942,BA Bhatt,297,389,12,2011,2013,Kings XI Punjab,IPL,297,Kings XI Punjab
+943,Aminul Islam,296,369,16,2019,2021,Bangladesh,T20I;BPL,0,
+944,F Singh,296,375,16,2025,2026,Worcestershire,T20 Blast,0,
+945,JC Tongue,296,434,16,2017,2026,England,T20 Blast;T20I,0,
+946,JPR Scantlebury-Searles,296,487,16,2014,2019,Trinbago Knight Riders,CPL;IPL,42,Kolkata Knight Riders
+947,SM Ervine,295,463,11,2012,2015,Hampshire,BPL;T20 Blast,0,
+948,BJ Currie,294,416,16,2023,2026,Sussex,T20 Blast,0,
+949,BP Coburn,294,405,11,2017,2023,Canterbury,Super Smash,0,
+950,Shafiqul Islam,294,365,15,2022,2024,Sylhet Strikers,BPL,0,
+951,Simi Singh,294,388,12,2018,2022,Ireland,T20I,0,
+952,V Nigam,293,455,12,2025,2026,Delhi Capitals,IPL,293,Delhi Capitals
+953,E Jones,292,423,19,2023,2025,Joburg Super Kings,SA20,0,
+954,Arafat Minhas,291,385,15,2023,2026,Pakistan,PSL;T20I,0,
+955,Dilbar Hussain,291,390,19,2020,2023,Lahore Qalandars,PSL;BBL,0,
+956,RW Price,291,328,8,2010,2012,Zimbabwe,T20I;IPL,18,Mumbai Indians
+957,Lalit Yadav,289,419,10,2021,2024,Delhi Capitals,IPL,289,Delhi Capitals
+958,MS Chapman,288,364,12,2018,2024,Auckland,Super Smash;T20I;CPL,0,
+959,Akif Raja,287,403,14,2023,2025,Dubai Capitals,ILT20,0,
+960,WA White,285,410,15,2014,2015,Derbyshire,T20 Blast,0,
+961,CJC Wright,284,458,13,2014,2019,Leicestershire,T20 Blast,0,
+962,S Colombage,283,367,18,2020,2026,Galle Gallants,LPL,0,
+963,SJ Srivastava,283,409,14,2010,2011,Kings XI Punjab,IPL,283,Kings XI Punjab
+964,TC Bruce,283,391,15,2017,2025,Central Districts,Super Smash,0,
+965,ZN Gibson,283,362,15,2019,2026,Northern Districts,Super Smash,0,
+966,Akash Deep,282,520,10,2022,2025,Lucknow Super Giants,IPL,282,Lucknow Super Giants
+967,DE Bernard,282,281,12,2009,2014,Jamaica Tallawahs,CPL;T20I,0,
+968,JJ Carson,282,451,20,2024,2026,Sussex,T20 Blast,0,
+969,K Kartikeya,282,397,12,2022,2025,Rajasthan Royals,IPL,282,Rajasthan Royals
+970,RI Keogh,282,383,16,2015,2021,Northamptonshire,T20 Blast,0,
+971,Brijesh Sharma,277,425,14,2026,2026,Rajasthan Royals,IPL,277,Rajasthan Royals
+972,SC Ganguly,277,359,10,2008,2012,Pune Warriors,IPL,277,Pune Warriors
+973,AC McDermott,276,378,18,2011,2015,Brisbane Heat,BBL,0,
+974,AR Schaw,276,369,15,2023,2026,Central Districts,Super Smash,0,
+975,Mohammad Sharif,276,396,6,2013,2017,Sylhet Sixers,BPL,0,
+976,M Beardman,275,349,18,2025,2026,Australia,BBL;T20I,0,
+977,Abdul Gaffar Saqlain,273,314,13,2025,2026,Bangladesh,BPL;T20I,0,
+978,Ajay Kumar,271,333,18,2025,2026,Abu Dhabi Knight Riders,ILT20,0,
+979,JM Mennie,271,440,13,2012,2020,Melbourne Renegades,BBL;T20 Blast,0,
+980,Muhammad Rohid,270,332,22,2024,2026,MI Emirates,ILT20,0,
+981,TLW Cooper,270,351,10,2013,2022,Brisbane Heat,BBL;CPL,0,
+982,VD Philander,270,319,13,2007,2015,Nottinghamshire,CPL;T20I;T20 Blast,0,
+983,W Sahan,270,299,12,2024,2026,Sri Lanka,LPL;T20I,0,
+984,N Mokoena,269,378,16,2025,2026,South Africa,SA20;T20I,0,
+985,A Phillip,266,387,10,2016,2022,Trinbago Knight Riders,CPL,0,
+986,CT Steel,265,433,12,2017,2024,Surrey,T20 Blast,0,
+987,A Ashish Reddy,264,386,18,2012,2016,Sunrisers Hyderabad,IPL,264,Sunrisers Hyderabad
+988,AB McDonald,264,384,16,2009,2016,Sydney Thunder,IPL;BBL,186,Royal Challengers Bangalore
+989,AG Murtaza,264,304,9,2010,2013,Pune Warriors,IPL,264,Pune Warriors
+990,CD Nash,264,349,10,2014,2017,Sussex,T20 Blast;Super Smash,0,
+991,JM Holland,264,371,9,2014,2020,Melbourne Renegades,BBL,0,
+992,W Madhevere,264,340,10,2020,2026,Zimbabwe,T20I,0,
+993,Zaman Akhter,263,404,15,2023,2026,Essex,T20 Blast,0,
+994,JM De Caires,260,413,14,2023,2026,Middlesex,T20 Blast,0,
+995,PD Trego,260,403,13,2012,2021,Nottinghamshire,T20 Blast;BPL,0,
+996,D Lakshan,259,380,19,2020,2026,Dambulla Sixers,LPL,0,
+997,Mohammad Abbas,258,339,12,2018,2019,Multan Sultans,T20 Blast;PSL,0,
+998,N Peter,258,393,11,2024,2026,South Africa,T20I;SA20,0,
+999,Raza Hasan,258,259,10,2012,2018,Lahore Qalandars,T20I;PSL,0,
+1000,MT Stanley,257,397,18,2022,2026,Lancashire,T20 Blast,0,
+1001,LW Feldman,256,308,14,2012,2015,Brisbane Heat,BBL,0,
+1002,TJ Phillips,255,343,7,2014,2014,Essex,T20 Blast,0,
+1003,TS Nethula,254,375,17,2017,2019,Northern Districts,Super Smash,0,
+1004,JW Shutt,253,322,16,2019,2022,Yorkshire,T20 Blast,0,
+1005,L Scott,253,406,13,2020,2026,Gloucestershire,BBL;T20 Blast,0,
+1006,Sakib Hussain,253,371,15,2026,2026,Sunrisers Hyderabad,IPL,253,Sunrisers Hyderabad
+1007,YA Abdulla,252,335,17,2009,2010,Kings XI Punjab,IPL;T20I,210,Kings XI Punjab
+1008,LW James,251,396,11,2022,2025,Nottinghamshire,T20 Blast,0,
+1009,T Thushara,251,304,14,2008,2010,Sri Lanka,IPL;T20I,137,Chennai Super Kings
+1010,JH Plom,249,374,16,2020,2021,Essex,T20 Blast,0,
+1011,AA Chavan,248,318,8,2011,2013,Rajasthan Royals,IPL,248,Rajasthan Royals
+1012,DJ Grobbelaar,248,328,9,2014,2019,Auckland,Super Smash,0,
+1013,Akash Singh,247,393,13,2021,2026,Lucknow Super Giants,IPL,247,Lucknow Super Giants
+1014,TS Chisoro,247,255,9,2015,2020,Zimbabwe,T20I,0,
+1015,GSNFG Jayasuriya,246,373,7,2015,2023,Seattle Orcas,T20I;LPL;BPL;MLC,0,
+1016,NA Gordon,246,364,13,2022,2023,Jamaica Tallawahs,CPL,0,
+1017,TN Walallawita,246,339,12,2020,2023,Middlesex,T20 Blast,0,
+1018,KR Sen,243,372,14,2022,2024,Rajasthan Royals,IPL,243,Rajasthan Royals
+1019,TA Findlay,243,333,12,2025,2026,Central Districts,Super Smash,0,
+1020,CJ Chibhabha,242,308,10,2007,2018,Zimbabwe,T20I,0,
+1021,JJ van der Wath,242,328,10,2006,2011,Royal Challengers Bangalore,T20I;IPL,74,Royal Challengers Bangalore
+1022,KHD Barker,242,312,13,2014,2017,Warwickshire,T20 Blast,0,
+1023,Simarjeet Singh,242,380,11,2022,2025,Sunrisers Hyderabad,IPL,242,Sunrisers Hyderabad
+1024,AL Fekete,240,397,10,2013,2020,Melbourne Renegades,BBL,0,
+1025,BV Vitori,240,303,4,2012,2016,Zimbabwe,T20I,0,
+1026,TJ Lester,239,341,15,2018,2019,Lancashire,T20 Blast,0,
+1027,FW Sheat,237,297,11,2021,2026,Canterbury,Super Smash,0,
+1028,S Tyagi,237,323,6,2009,2020,Dambulla Viiking,IPL;LPL;T20I,212,Chennai Super Kings
+1029,Mohammad Imran [65a2ff],236,289,11,2020,2026,Pakistan,PSL;T20I;BPL,0,
+1030,SM Harwood,236,305,14,2007,2012,Barisal Burners,BBL;T20I;IPL;BPL,60,Rajasthan Royals
+1031,Abdur Rehman,235,290,11,2010,2016,Peshawar Zalmi,T20I;T20 Blast;PSL,0,
+1032,L Bowe,235,328,11,2017,2020,Sydney Thunder,BBL,0,
+1033,A Chandila,234,242,11,2012,2013,Rajasthan Royals,IPL,234,Rajasthan Royals
+1034,AEN Riley,234,332,13,2014,2015,Kent,T20 Blast,0,
+1035,Shivang Kumar,234,369,9,2026,2026,Sunrisers Hyderabad,IPL,234,Sunrisers Hyderabad
+1036,N Potts,232,387,16,2025,2026,Derbyshire,T20 Blast,0,
+1037,F O'Neill,231,295,10,2024,2025,Melbourne Renegades,BBL,0,
+1038,AM Nayar,229,311,9,2008,2013,Pune Warriors,IPL,229,Pune Warriors
+1039,AR Cusack,229,293,17,2009,2014,Ireland,T20I,0,
+1040,C Hemraj,229,267,11,2018,2022,Guyana Amazon Warriors,CPL,0,
+1041,Robiul Haque,229,355,9,2019,2023,Rangpur Riders,BPL,0,
+1042,DP Sibley,228,332,5,2016,2019,Birmingham Bears,T20 Blast,0,
+1043,LJ Woodcock,228,286,10,2010,2019,Wellington,Super Smash;T20I,0,
+1044,RK Gulati,228,265,9,2025,2026,Auckland,Super Smash,0,
+1045,VO Lawes,228,370,10,2026,2026,Jamaica Kingsmen,CPL,0,
+1046,DE Johnson,225,310,18,2013,2016,St Lucia Zouks,CPL,0,
+1047,J McKenzie,225,336,17,2024,2025,Auckland,Super Smash,0,
+1048,RJ Nicol,225,319,6,2010,2018,Otago,T20I;Super Smash,0,
+1049,SJ Coyte,225,250,7,2011,2014,Sydney Thunder,BBL,0,
+1050,S Conners,223,385,13,2020,2022,Derbyshire,T20 Blast,0,
+1051,AJ Finch,222,341,7,2010,2022,Melbourne Renegades,BBL;IPL;T20 Blast;T20I,43,Pune Warriors
+1052,JM Muirhead,222,277,12,2012,2018,Perth Scorchers,BBL;T20I,0,
+1053,MJ Clarke,222,283,8,2005,2012,Pune Warriors,T20I;IPL,66,Pune Warriors
+1054,Parvez Rasool,222,300,5,2013,2017,India,IPL;T20I,198,Royal Challengers Bangalore
+1055,CJ Russell,221,316,17,2014,2016,Worcestershire,T20 Blast,0,
+1056,Dayyaan Galiem,221,331,11,2024,2025,Paarl Royals,SA20;T20I,0,
+1057,IG McPeake,221,347,9,2017,2025,Wellington,Super Smash,0,
+1058,SR Clark,219,226,13,2006,2007,Australia,T20I,0,
+1059,BFW de Leede,218,366,10,2023,2024,Durham,T20 Blast;ILT20,0,
+1060,KC Cariappa,218,340,8,2015,2019,Kolkata Knight Riders,IPL,218,Kolkata Knight Riders
+1061,IAA Thomas,217,295,9,2015,2018,Kent,T20 Blast,0,
+1062,LPJ Kimber,217,318,8,2023,2026,Northamptonshire,T20 Blast,0,
+1063,MJ Leach,217,301,17,2021,2026,Somerset,T20 Blast,0,
+1064,Sumon Khan,217,326,5,2019,2025,Sylhet Strikers,BPL,0,
+1065,Amir Hamza,216,243,7,2023,2025,Dhaka Capitals,BPL,0,
+1066,Ariful Haque,216,381,4,2016,2025,Sylhet Strikers,BPL,0,
+1067,Imran Khan [2b0f2a],216,302,12,2021,2022,Multan Sultans,PSL,0,
+1068,JP Morley,216,303,10,2024,2026,Derbyshire,T20 Blast,0,
+1069,KP Appanna,216,278,9,2009,2012,Royal Challengers Bangalore,IPL,216,Royal Challengers Bangalore
+1070,KP Pietersen,216,278,8,2009,2015,Melbourne Stars,IPL;T20I;BBL,174,Delhi Daredevils
+1071,N Rana,216,318,10,2016,2026,Delhi Capitals,IPL,216,Delhi Capitals
+1072,NJ Maddinson,216,273,13,2017,2026,Sydney Thunder,BBL,0,
+1073,SC Meaker,216,281,12,2012,2017,Surrey,T20 Blast;T20I,0,
+1074,T Westley,216,252,7,2014,2022,Essex,T20 Blast,0,
+1075,TJ Murtagh,216,247,9,2014,2021,Middlesex,T20 Blast;T20I,0,
+1076,Y Venugopal Rao,216,329,6,2008,2014,Sunrisers Hyderabad,IPL,216,Sunrisers Hyderabad
+1077,GCH Hill,215,297,8,2020,2026,Yorkshire,T20 Blast,0,
+1078,SM Meherob,214,250,11,2024,2026,Rajshahi Warriors,BPL,0,
+1079,Amshi de Silva,213,298,13,2026,2026,Texas Super Kings,MLC,0,
+1080,DJ Malan,213,296,6,2015,2020,Yorkshire,T20 Blast;BPL;T20I,0,
+1081,RD Harrison,213,305,12,2020,2026,Auckland,Super Smash,0,
+1082,D Potgieter,212,320,16,2025,2026,Hampshire,SA20;CPL;T20 Blast;MLC,0,
+1083,CA Dry,211,328,9,2023,2025,Los Angeles Knight Riders,MLC,0,
+1084,C Valente,210,314,8,2018,2021,Adelaide Strikers,BBL,0,
+1085,Mohammad Umar,210,327,10,2021,2023,Karachi Kings,PSL,0,
+1086,Naeem Islam [02e83a],210,238,14,2008,2025,Chittagong Kings,BPL;T20I,0,
+1087,Naeem Islam [185cbd],210,256,8,2013,2017,Rajshahi Kings,BPL,0,
+1088,AJ Ireland,209,301,17,2014,2014,Leicestershire,T20 Blast,0,
+1089,TT Maposa,209,316,10,2024,2026,Zimbabwe,T20I,0,
+1090,Aizaz Cheema,207,241,14,2011,2019,Lahore Qalandars,PSL;T20I,0,
+1091,VS Malik,207,254,6,2009,2014,Rajasthan Royals,IPL,207,Rajasthan Royals
+1092,GR Breese,206,211,12,2014,2014,Durham,T20 Blast,0,
+1093,HR Shokeen,206,301,5,2022,2023,Mumbai Indians,IPL,206,Mumbai Indians
+1094,GJ McCarter,205,302,15,2014,2014,Gloucestershire,T20 Blast,0,
+1095,JA Sinclair,205,264,9,2022,2024,Guyana Amazon Warriors,CPL,0,
+1096,S Kaushik,205,291,6,2016,2017,Gujarat Lions,IPL,205,Gujarat Lions
+1097,AP Palladino,204,259,6,2014,2015,Derbyshire,T20 Blast,0,
+1098,CE Bennett,204,345,16,2025,2026,Essex,T20 Blast,0,
+1099,Karanveer Singh,204,312,12,2014,2015,Kings XI Punjab,IPL,204,Kings XI Punjab
+1100,V Pratap Singh,204,289,10,2012,2012,Deccan Chargers,IPL,204,Deccan Chargers
+1101,Zeeshan Ansari,204,327,6,2025,2025,Sunrisers Hyderabad,IPL,204,Sunrisers Hyderabad
+1102,RM ter Braak,203,278,13,2019,2023,Auckland,Super Smash,0,
+1103,J Blades,202,330,10,2025,2026,Jamaica Kingsmen,CPL;T20I,0,
+1104,MK O'Riordan,202,271,9,2019,2024,Kent,T20 Blast,0,
+1105,GG Peters,201,271,13,2025,2026,Pretoria Capitals,SA20,0,
+1106,MD Gunathilaka,201,257,7,2016,2024,Durdanto Dhaka,T20I;BPL;LPL,0,
+1107,SSD Arachchige,201,259,14,2020,2026,Sri Lanka,LPL;T20I,0,
+1108,Shiraz Ahmed,200,299,7,2021,2023,Desert Vipers,LPL;ILT20;BPL,0,
+1109,BO Coad,199,301,12,2015,2020,Yorkshire,T20 Blast,0,
+1110,CD Barnwell,199,317,8,2011,2019,St Lucia Zouks,CPL;T20I,0,
+1111,N Madziva,199,259,10,2015,2019,Zimbabwe,T20I,0,
+1112,JA Warrican,198,291,6,2015,2025,Barbados Royals,CPL,0,
+1113,SMA Priyanjan,198,269,7,2020,2023,Galle Titans,LPL,0,
+1114,Shahadat Hossain [090f92],198,339,3,2008,2019,Dhaka Dynamites,BPL;T20I,0,
+1115,T Mathew,198,319,9,2025,2026,Jaffna Kings,LPL;ILT20,0,
+1116,ORT Sale,197,328,13,2016,2020,Somerset,T20 Blast,0,
+1117,Saad Masood,196,271,7,2023,2026,Pakistan,PSL;T20I,0,
+1118,MR Gillespie,195,234,6,2006,2008,New Zealand,T20I,0,
+1119,T Panyangara,194,248,15,2013,2015,Zimbabwe,T20I,0,
+1120,TG Johnston,193,229,8,2017,2018,Canterbury,Super Smash,0,
+1121,Harsh Dubey,192,317,13,2025,2026,Sunrisers Hyderabad,IPL,192,Sunrisers Hyderabad
+1122,J Syed Mohammad,192,279,8,2011,2013,Royal Challengers Bangalore,IPL,192,Royal Challengers Bangalore
+1123,LA Doran,192,241,8,2011,2014,Sydney Sixers,BBL,0,
+1124,MJ North,192,251,10,2011,2014,Derbyshire,T20 Blast;BBL,0,
+1125,N Bidaisee,192,245,9,2025,2026,St Kitts and Nevis Patriots,CPL;ILT20,0,
+1126,RL Toole,192,342,12,2022,2026,Central Districts,Super Smash,0,
+1127,Sunny Patel,192,304,5,2024,2026,MI New York,MLC,0,
+1128,TE Barber,192,334,11,2017,2019,Middlesex,T20 Blast,0,
+1129,KS Williamson,190,235,10,2012,2020,Sunrisers Hyderabad,T20I;T20 Blast;Super Smash;IPL,18,Sunrisers Hyderabad
+1130,AJ Ball,189,300,5,2014,2016,Kent,T20 Blast,0,
+1131,B Akhil,189,235,6,2008,2011,Kochi Tuskers Kerala,IPL,189,Kochi Tuskers Kerala
+1132,M Siddharth,189,273,9,2024,2026,Lucknow Super Giants,IPL,189,Lucknow Super Giants
+1133,TJ Price,189,277,5,2022,2026,Sussex,T20 Blast,0,
+1134,DJ Wainwright,188,264,4,2014,2015,Derbyshire,T20 Blast,0,
+1135,S Sandeep Warrier,188,267,8,2019,2024,Gujarat Titans,IPL;T20I,170,Gujarat Titans
+1136,H Johal,187,245,15,2025,2026,Auckland,Super Smash,0,
+1137,Mohammad Ashraful,186,284,10,2007,2013,Dhaka Gladiators,T20I;BPL,0,
+1138,Ashwani Kumar,185,321,17,2025,2026,Mumbai Indians,IPL,185,Mumbai Indians
+1139,Shapoor Zadran,185,187,10,2013,2013,Khulna Royal Bengals,BPL,0,
+1140,M Tharupathi,184,263,8,2024,2026,Colombo Kaps,LPL,0,
+1141,ML Cummins,184,289,4,2013,2025,Durbar Rajshahi,T20 Blast;CPL;BPL,0,
+1142,Musfik Hasan,184,287,15,2024,2026,Noakhali Express,BPL,0,
+1143,Mohor Sheikh,182,264,10,2019,2025,Durbar Rajshahi,BPL,0,
+1144,RA Whiteley,182,290,8,2014,2026,Derbyshire,T20 Blast;BBL;BPL;PSL,0,
+1145,DT Johnston,181,216,7,2009,2012,Ireland,T20I,0,
+1146,DT Tiripano,181,220,8,2016,2021,Zimbabwe,T20I,0,
+1147,JS Floros,181,254,3,2014,2018,Brisbane Heat,BBL,0,
+1148,Arif Yaqoob,180,230,14,2024,2025,Peshawar Zalmi,PSL,0,
+1149,KL Nagarkoti,180,280,5,2020,2022,Delhi Capitals,IPL,180,Delhi Capitals
+1150,MDK Perera,180,213,6,2011,2020,Kandy Tuskers,LPL;T20I,0,
+1151,ML Turner,180,297,9,2014,2014,Derbyshire,T20 Blast,0,
+1152,Rohan Mustafa,180,221,7,2023,2025,Sharjah Warriorz,ILT20,0,
+1153,Yash Raj Punja,180,273,9,2026,2026,Rajasthan Royals,IPL,180,Rajasthan Royals
+1154,James Middlebrook,178,223,10,2014,2015,Yorkshire,T20 Blast,0,
+1155,LI Georgeson,177,242,11,2024,2026,Otago,Super Smash,0,
+1156,Shamim Hossain,177,237,4,2021,2026,Dhaka Capitals,T20I;BPL,0,
+1157,Ashok Sharma,175,263,7,2026,2026,India,IPL;T20I,127,Gujarat Titans
+1158,JRMVB Sanjaya,175,240,9,2017,2017,Sri Lanka,T20I,0,
+1159,Syed Rasel,175,218,4,2007,2012,Duronto Rajshahi,T20I;BPL,0,
+1160,BA Hutton,174,247,5,2016,2018,Northamptonshire,T20 Blast,0,
+1161,JJ Krejza,174,219,10,2011,2012,Hobart Hurricanes,BBL,0,
+1162,M Shiraz,173,244,11,2020,2026,Jaffna Kings,LPL,0,
+1163,WT Owen,172,276,9,2014,2014,Glamorgan,T20 Blast,0,
+1164,WD Sheridan,171,235,8,2012,2013,Melbourne Renegades,BBL,0,
+1165,KJ Dudgeon,170,227,8,2025,2026,Kent,T20 Blast;SA20,0,
+1166,DL Piedt,169,181,7,2023,2026,MI Cape Town,SA20;MLC,0,
+1167,Imran Khalid,169,189,10,2016,2017,Islamabad United,PSL,0,
+1168,Zuhaib Zubair,169,225,12,2024,2025,Gulf Giants,ILT20,0,
+1169,AC Voges,168,194,5,2008,2018,Perth Scorchers,BBL;IPL;CPL;T20I,54,Rajasthan Royals
+1170,BJ Arnel,168,302,5,2017,2018,Northern Districts,Super Smash,0,
+1171,Z Evans,168,278,13,2020,2022,Melbourne Renegades,BBL,0,
+1172,Codi Yusuf,167,265,5,2023,2025,Pretoria Capitals,SA20;T20 Blast,0,
+1173,GTG Cork,167,261,8,2014,2015,Derbyshire,T20 Blast,0,
+1174,LJ Hatchett,167,237,11,2014,2014,Sussex,T20 Blast,0,
+1175,PE Kruger,167,219,12,2024,2024,South Africa,T20I;SA20,0,
+1176,DJM Moody,166,223,9,2019,2023,Melbourne Renegades,BBL,0,
+1177,Saif Hassan,166,198,6,2021,2026,Bangladesh,T20I;BPL,0,
+1178,GI Hume,165,250,11,2023,2025,Ireland,T20I,0,
+1179,Faisal Akram,164,237,9,2024,2026,Multan Sultans,PSL,0,
+1180,JM James,163,204,14,2022,2026,Antigua and Barbuda Falcons,CPL,0,
+1181,PM Pushpakumara,163,207,12,2020,2023,Chattogram Challengers,LPL;BPL,0,
+1182,SB Davey,163,241,6,2018,2026,Canterbury,Super Smash,0,
+1183,Swapnil Singh,163,238,7,2016,2024,Royal Challengers Bengaluru,IPL,163,Royal Challengers Bengaluru
+1184,WJ Lubbe,163,212,4,2023,2026,Pretoria Capitals,SA20,0,
+1185,DYA Davis,162,196,10,2015,2016,St Lucia Zouks,CPL,0,
+1186,JK Reed,162,259,12,2015,2017,Hobart Hurricanes,BBL,0,
+1187,Pulina Tharanga,162,217,8,2020,2022,Galle Gladiators,LPL,0,
+1188,Kamran Khan,161,214,9,2009,2011,Pune Warriors,IPL,161,Pune Warriors
+1189,SF Hunt,160,217,8,2026,2026,Sussex,T20 Blast,0,
+1190,JS Louis,159,240,8,2016,2026,St Kitts and Nevis Patriots,CPL,0,
+1191,PP Hinge,159,293,14,2026,2026,Sunrisers Hyderabad,IPL,159,Sunrisers Hyderabad
+1192,S Ladda,159,261,6,2010,2023,MI New York,IPL;MLC,139,Gujarat Lions
+1193,SB Wood,157,246,6,2024,2026,Leicestershire,T20 Blast,0,
+1194,T Luus,157,226,9,2025,2026,MI New York,MLC;SA20,0,
+1195,AR Lamba,156,174,7,2026,2026,Texas Super Kings,MLC,0,
+1196,C Viljoen,156,210,12,2018,2019,Otago,Super Smash,0,
+1197,CF Hughes,156,243,5,2014,2015,Derbyshire,T20 Blast,0,
+1198,GH Worker,156,243,8,2015,2021,Central Districts,Super Smash;CPL;T20I,0,
+1199,Jishan Alam,156,203,5,2024,2025,Durbar Rajshahi,BPL,0,
+1200,MHA Footitt,156,226,8,2014,2015,Derbyshire,T20 Blast,0,
+1201,N Vimukthi,156,167,11,2021,2024,Dambulla Sixers,LPL,0,
+1202,SC Getkate,156,198,10,2019,2021,Ireland,T20I,0,
+1203,TAM Siriwardana,156,234,8,2015,2020,Galle Gladiators,T20I;BPL;LPL,0,
+1204,D Forrester,155,203,9,2025,2026,Texas Super Kings,MLC;PSL;T20 Blast;SA20;T20I,0,
+1205,K Khejroliya,155,265,6,2018,2026,Gujarat Titans,IPL,155,Gujarat Titans
+1206,P Parameswaran,155,219,9,2011,2012,Royal Challengers Bangalore,IPL,155,Royal Challengers Bangalore
+1207,DP Vijaykumar,154,192,4,2008,2008,Deccan Chargers,IPL,154,Deccan Chargers
+1208,T Gwandu,154,235,6,2023,2025,Zimbabwe,T20I,0,
+1209,A Simelane,153,261,6,2024,2025,South Africa,T20I;SA20,0,
+1210,AM Green,152,207,7,2026,2026,Leicestershire,T20 Blast,0,
+1211,DJ Harris,152,181,6,2012,2013,Khulna Royal Bengals,BPL;IPL;BBL,18,Deccan Chargers
+1212,JR Coleman,152,168,11,2018,2020,Melbourne Stars,BBL,0,
+1213,L Guthrie,152,258,6,2021,2025,Northamptonshire,BBL;T20 Blast,0,
+1214,P Jayawickrama,152,194,5,2021,2023,Dambulla Aura,T20I;LPL,0,
+1215,TL Suman,152,195,6,2009,2013,Pune Warriors,IPL,152,Pune Warriors
+1216,C Wickramasinghe,151,235,8,2022,2025,Sri Lanka,LPL;T20I,0,
+1217,Gurjapneet Singh,151,221,4,2026,2026,Chennai Super Kings,IPL,151,Chennai Super Kings
+1218,MG Finan,151,239,7,2023,2023,Leicestershire,T20 Blast,0,
+1219,MW Dixon,151,215,7,2014,2017,Essex,T20 Blast;BBL,0,
+1220,PC Valthaty,151,199,7,2011,2012,Kings XI Punjab,IPL,151,Kings XI Punjab
+1221,Tanbir Hayder,151,223,4,2016,2017,Chittagong Vikings,BPL,0,
+1222,AM Salvi,150,190,7,2009,2011,Delhi Daredevils,IPL,150,Delhi Daredevils
+1223,Anand Rajan,150,188,8,2011,2013,Sunrisers Hyderabad,IPL,150,Sunrisers Hyderabad
+1224,DL Lloyd,150,210,7,2015,2025,Derbyshire,T20 Blast,0,
+1225,KAR Hodge,150,212,3,2018,2019,St Lucia Zouks,CPL,0,
+1226,SB Bangar,150,212,4,2008,2008,Deccan Chargers,IPL,150,Deccan Chargers
+1227,SCG MacGill,150,162,7,2011,2012,Sydney Sixers,BBL,0,
+1228,Samiullah Shenwari,150,206,7,2013,2025,Sylhet Strikers,BPL;LPL,0,
+1229,TC Smith,150,204,7,2014,2016,Lancashire,T20 Blast,0,
+1230,JE Burke,149,211,10,2015,2016,Surrey,T20 Blast,0,
+1231,LLB Harper,148,203,8,2026,2026,Canterbury,Super Smash,0,
+1232,Qazi Onik,148,227,10,2017,2023,Fortune Barishal,BPL,0,
+1233,A Sheikh,146,172,6,2014,2015,Leicestershire,T20 Blast,0,
+1234,BJ Bennett,145,195,7,2023,2026,Zimbabwe,T20I,0,
+1235,CJ White,145,198,12,2024,2025,Yorkshire,T20 Blast,0,
+1236,Mohammad Amir Khan,145,233,4,2020,2026,Rawalpindiz,PSL,0,
+1237,DJ Pattinson,144,176,6,2012,2013,Melbourne Renegades,BBL,0,
+1238,Ibtisam Sheikh,144,177,9,2018,2019,Peshawar Zalmi,PSL,0,
+1239,JA Rudolph,144,184,3,2014,2016,Glamorgan,T20 Blast,0,
+1240,JM Tashkoff,144,222,4,2024,2026,Wellington,Super Smash,0,
+1241,N Sharma,144,207,7,2025,2026,Middlesex,T20 Blast,0,
+1242,Saud Shakeel,144,189,10,2024,2026,Quetta Gladiators,PSL,0,
+1243,V Sehwag,144,252,6,2007,2013,Delhi Daredevils,IPL;T20I,137,Delhi Daredevils
+1244,BG Charlesworth,143,229,7,2023,2025,Gloucestershire,T20 Blast,0,
+1245,CE Shreck,143,178,7,2014,2014,Leicestershire,T20 Blast,0,
+1246,JL Carter,143,222,4,2016,2019,Barbados Tridents,CPL,0,
+1247,Nazmul Hossain Shanto,143,172,7,2016,2026,Rajshahi Warriors,BPL;T20I,0,
+1248,RA Weatherall,141,264,11,2024,2026,Northamptonshire,T20 Blast,0,
+1249,RR Raje,140,200,6,2008,2009,Mumbai Indians,IPL,140,Mumbai Indians
+1250,A Karvelas,139,222,10,2023,2024,Sussex,T20 Blast,0,
+1251,GP Balderson,139,209,11,2024,2026,Lancashire,T20 Blast,0,
+1252,LJ Carey,139,201,4,2017,2019,Glamorgan,T20 Blast,0,
+1253,N Edward,139,235,10,2024,2026,Trinbago Knight Riders,CPL,0,
+1254,R Sathish,139,227,3,2010,2016,Kolkata Knight Riders,IPL,139,Kolkata Knight Riders
+1255,TJ Wells,139,224,3,2015,2017,Leicestershire,T20 Blast,0,
+1256,Y Majid,139,214,8,2025,2026,Surrey,T20 Blast,0,
+1257,Yudhvir Singh,139,242,8,2023,2025,Rajasthan Royals,IPL,139,Rajasthan Royals
+1258,Zohaib Khan,139,191,3,2016,2017,Islamabad United,PSL,0,
+1259,Farhan Ahmed,138,186,8,2025,2026,Nottinghamshire,T20 Blast,0,
+1260,JW Hartshorn,138,191,13,2025,2026,Wellington,Super Smash,0,
+1261,K Gaston,138,282,5,2025,2026,St Lucia Kings,CPL,0,
+1262,MA Aponso,138,209,5,2018,2026,Washington Freedom,MLC;T20I;LPL,0,
+1263,SM Sharma,138,193,7,2023,2023,Gulf Giants,ILT20,0,
+1264,Tajinder Singh,138,185,1,2024,2026,MI New York,MLC;ILT20,0,
+1265,LJ Hurt,137,204,7,2019,2022,Lancashire,T20 Blast,0,
+1266,LMP Simmons,137,218,8,2009,2022,Sylhet Sunrisers,CPL;T20I;BPL;IPL,18,Mumbai Indians
+1267,Mayank Dagar,137,198,2,2023,2024,Royal Challengers Bengaluru,IPL,137,Royal Challengers Bengaluru
+1268,VR Iyer,137,214,8,2021,2024,Kolkata Knight Riders,IPL;T20I,82,Kolkata Knight Riders
+1269,GD Putland,135,179,3,2012,2016,Adelaide Strikers,BBL,0,
+1270,KM Asif,135,219,7,2018,2023,Rajasthan Royals,IPL,135,Rajasthan Royals
+1271,EV Jack,133,230,8,2024,2026,Hampshire,T20 Blast,0,
+1272,Mohammad Basit,133,168,10,2026,2026,Peshawar Zalmi,PSL,0,
+1273,CB Paul,132,194,8,2025,2026,Canterbury,Super Smash,0,
+1274,GC Tonge,132,165,9,2009,2014,Antigua Hawksbills,CPL;T20I,0,
+1275,JO Baker,132,205,3,2022,2022,Worcestershire,T20 Blast,0,
+1276,JU Goolie,132,171,7,2025,2026,Trinbago Knight Riders,CPL,0,
+1277,MA Ashraf,132,162,7,2016,2016,Northamptonshire,T20 Blast,0,
+1278,P Amarnath,132,236,7,2008,2008,Chennai Super Kings,IPL,132,Chennai Super Kings
+1279,S Descarte,132,169,4,2023,2026,Barbados Tridents,CPL,0,
+1280,T Muzarabani,132,213,5,2015,2016,Zimbabwe,T20I,0,
+1281,Y Cariah,132,199,4,2013,2024,Fortune Barishal,CPL;T20I;BPL,0,
+1282,CK Holder,129,201,6,2018,2020,St Lucia Zouks,CPL,0,
+1283,Mubasir Khan,129,191,3,2022,2026,Rawalpindiz,PSL,0,
+1284,Ziaur Rahman [66272d],128,188,7,2025,2026,Dhaka Capitals,BPL,0,
+1285,RM Duffield,127,186,5,2014,2015,Brisbane Heat,BBL,0,
+1286,SB Keene,127,166,5,2024,2025,Auckland,Super Smash,0,
+1287,FD Adams,126,190,6,2023,2023,Paarl Royals,SA20,0,
+1288,MG Erasmus,126,146,3,2023,2025,Gulf Giants,ILT20,0,
+1289,SMLD Samarakoon,126,235,5,2021,2024,Durbar Rajshahi,LPL;BPL,0,
+1290,SR Taylor,126,169,1,2018,2024,MI New York,MLC;CPL,0,
+1291,Naman Dhir,124,209,5,2024,2026,India,T20I;IPL,52,Mumbai Indians
+1292,S Milenko,124,205,9,2016,2020,Brisbane Heat,BBL,0,
+1293,R Shukla,123,198,5,2012,2014,Delhi Daredevils,IPL,123,Delhi Daredevils
+1294,CB Sole,122,223,7,2023,2024,Glamorgan,CPL;T20 Blast;ILT20,0,
+1295,JC Wainman,122,181,3,2016,2019,Birmingham Bears,T20 Blast,0,
+1296,BG Whitehead,121,140,5,2018,2018,Durham,T20 Blast,0,
+1297,CP Savage,121,157,4,2023,2024,Texas Super Kings,MLC,0,
+1298,GM Andrew,121,165,8,2016,2016,Hampshire,T20 Blast,0,
+1299,DJ Thornely,120,140,6,2008,2012,Sydney Sixers,BBL;IPL,42,Mumbai Indians
+1300,JTA Benton,120,157,6,2017,2019,Canterbury,Super Smash,0,
+1301,K Nadeeshan,120,167,5,2020,2024,Galle Marvels,LPL,0,
+1302,KI Simmonds,120,148,7,2023,2025,Pretoria Capitals,SA20,0,
+1303,M Matthew,120,157,4,2014,2014,St Lucia Zouks,CPL,0,
+1304,Mehran Mumtaz,120,128,5,2024,2026,Islamabad United,PSL,0,
+1305,Mohammad Saddam,120,173,5,2016,2019,Khulna Titans,BPL,0,
+1306,ND Stewart,120,181,5,2014,2016,Barbados Tridents,CPL,0,
+1307,TP Kaber,120,159,10,2024,2025,MI Cape Town,SA20,0,
+1308,C Stow,119,146,6,2025,2026,Melbourne Renegades,BBL,0,
+1309,SKW Wood,119,179,5,2014,2016,Nottinghamshire,T20 Blast,0,
+1310,F Hand,118,201,2,2022,2025,Ireland,T20I,0,
+1311,SW Masakadza,118,204,4,2010,2013,Zimbabwe,T20I,0,
+1312,W Prestwidge,118,189,8,2022,2026,Hobart Hurricanes,BBL,0,
+1313,WK McCallan,117,136,8,2009,2009,Ireland,T20I,0,
+1314,Arab Gul,116,118,6,2025,2026,MI Emirates,ILT20,0,
+1315,Asif Ahmed,116,153,4,2013,2015,Chittagong Vikings,BPL,0,
+1316,MA Cohen,116,181,5,2020,2021,Derbyshire,T20 Blast,0,
+1317,CS Martin,115,177,5,2007,2008,New Zealand,T20I,0,
+1318,E Leie,115,128,6,2015,2017,St Lucia Stars,CPL;T20I,0,
+1319,Farmanullah,115,172,5,2024,2025,Dhaka Capitals,BPL,0,
+1320,Al-Amin,114,182,3,2015,2023,Chattogram Challengers,BPL,0,
+1321,B Mavuta,114,131,4,2018,2024,Zimbabwe,T20I,0,
+1322,GH Rhodes,114,158,10,2016,2019,Worcestershire,T20 Blast,0,
+1323,J Broad,114,166,6,2023,2025,Northamptonshire,T20 Blast,0,
+1324,MA Abbas,114,167,2,2024,2025,Wellington,Super Smash,0,
+1325,Maaz Sadaqat,114,127,4,2025,2026,Jamaica Kingsmen,BPL;PSL;CPL,0,
+1326,RM West,114,137,3,2009,2009,Ireland,T20I,0,
+1327,Shivam Sharma,114,165,4,2014,2015,Kings XI Punjab,IPL,114,Kings XI Punjab
+1328,DJ Bell-Drummond,113,184,5,2018,2022,Kent,T20 Blast;Super Smash,0,
+1329,Matiullah Khan,112,181,5,2023,2025,Desert Vipers,ILT20,0,
+1330,DJ Leech,111,128,8,2022,2024,Yorkshire,T20 Blast,0,
+1331,Ibrar Ahmad,111,191,4,2025,2025,Abu Dhabi Knight Riders,ILT20,0,
+1332,SHB Morgan,111,187,6,2025,2026,Middlesex,T20 Blast,0,
+1333,Sanjit Saha,111,132,5,2019,2019,Rangpur Rangers,BPL,0,
+1334,AL Menaria,110,140,3,2011,2012,Rajasthan Royals,IPL,110,Rajasthan Royals
+1335,Ankit Soni,109,141,2,2017,2017,Gujarat Lions,IPL,109,Gujarat Lions
+1336,H McKenzie,109,137,3,2023,2024,Melbourne Stars,BBL,0,
+1337,AJ Neal,108,135,6,2026,2026,Hampshire,T20 Blast,0,
+1338,AR McBrine,108,158,5,2014,2022,Ireland,T20I,0,
+1339,CJ Rocchiccioli,108,151,6,2023,2023,Melbourne Stars,BBL,0,
+1340,JL Finnie,108,164,3,2018,2023,Otago,Super Smash,0,
+1341,K Carver,108,177,6,2015,2017,Yorkshire,T20 Blast,0,
+1342,Mahmudul Hasan,108,191,0,2013,2019,Dhaka Dynamites,BPL,0,
+1343,N Deonarine,108,158,2,2010,2015,Jamaica Tallawahs,CPL;T20I,0,
+1344,RJ Sayer,108,182,6,2015,2016,Leicestershire,T20 Blast,0,
+1345,W Parker,108,180,1,2020,2023,Hobart Hurricanes,BBL,0,
+1346,WD Barnes,108,163,7,2017,2018,Otago,Super Smash,0,
+1347,WRS Gidman,108,147,5,2014,2016,Kent,T20 Blast,0,
+1348,WT O'Donnell,108,152,4,2024,2025,Auckland,Super Smash,0,
+1349,LAS Sebastien,107,146,1,2013,2015,St Lucia Zouks,CPL,0,
+1350,Sabbir Hossain,107,173,5,2024,2026,Noakhali Express,BPL,0,
+1351,Jaskaran Singh [d7b3a4],106,162,6,2009,2010,Deccan Chargers,IPL,106,Deccan Chargers
+1352,Muhammad Ismail,106,177,10,2026,2026,Multan Sultans,PSL,0,
+1353,S Dixit,106,134,8,2026,2026,Auckland,Super Smash,0,
+1354,S Narwal,106,195,5,2010,2013,Kolkata Knight Riders,IPL,106,Kolkata Knight Riders
+1355,Fakhar Zaman,105,103,3,2017,2025,Desert Vipers,PSL;T20 Blast;T20I;ILT20,0,
+1356,GS Sandhu [137b58],105,128,4,2014,2015,Middlesex,T20 Blast,0,
+1357,P Sahu,105,144,3,2016,2016,Kings XI Punjab,IPL,105,Kings XI Punjab
+1358,RD John,105,201,3,2024,2024,St Kitts and Nevis Patriots,CPL,0,
+1359,BJ Taylor,104,128,4,2014,2019,Hampshire,T20 Blast,0,
+1360,G Onions,104,135,7,2014,2018,Lancashire,T20 Blast,0,
+1361,M Faraz Akram,104,153,1,2020,2024,Zimbabwe,T20I,0,
+1362,Shykat Ali,104,148,3,2015,2024,Chattogram Challengers,BPL,0,
+1363,RMMP Rathnayake,103,163,6,2026,2026,Colombo Kaps,LPL,0,
+1364,Sabbir Rahman,103,126,6,2012,2023,Khulna Tigers,BPL;T20I,0,
+1365,A Choudhary,102,137,5,2017,2017,Royal Challengers Bangalore,IPL,102,Royal Challengers Bangalore
+1366,AR Adams,102,138,3,2005,2012,Khulna Royal Bengals,T20I;BPL,0,
+1367,CL White,102,151,3,2007,2014,Australia,T20I;IPL;BBL,42,Sunrisers Hyderabad
+1368,DBL Powell,102,118,2,2007,2007,West Indies,T20I,0,
+1369,Hazrat Luqman,102,143,5,2023,2023,Dubai Capitals,ILT20,0,
+1370,M Lumsden,102,162,5,2026,2026,Hampshire,T20 Blast,0,
+1371,MD Wagstaff,102,134,1,2024,2024,Derbyshire,T20 Blast,0,
+1372,NT Nyamhuri,102,167,5,2026,2026,Zimbabwe,T20I,0,
+1373,S Jayathilake,102,129,1,2021,2023,Dambulla Aura,LPL,0,
+1374,SB Wagh,102,131,5,2010,2011,Pune Warriors,IPL,102,Pune Warriors
+1375,Salauddin Sakil,102,133,7,2019,2024,Chattogram Challengers,BPL,0,
+1376,Shoaib Ahmed,102,151,5,2009,2009,Deccan Chargers,IPL,102,Deccan Chargers
+1377,Shoaib Bashir,102,139,6,2023,2024,Worcestershire,T20 Blast,0,
+1378,J Drysdale,100,149,3,2024,2025,San Francisco Unicorns,MLC,0,
+1379,P Suyal,100,140,2,2013,2015,Mumbai Indians,IPL,100,Mumbai Indians
+1380,T Stubbs,100,165,3,2022,2026,Hampshire,T20 Blast;IPL;SA20;T20I,36,Delhi Capitals
+1381,Arjun Tendulkar,98,140,4,2023,2026,Lucknow Super Giants,IPL,98,Lucknow Super Giants
+1382,Farhan Khan,98,142,4,2025,2025,Dubai Capitals,ILT20,0,
+1383,Hamid Hassan,98,91,7,2013,2013,Barisal Burners,BPL,0,
+1384,ER Bamber,97,154,4,2021,2023,Middlesex,T20 Blast,0,
+1385,J Liyanage,97,197,1,2023,2026,Colombo Kaps,LPL;T20I,0,
+1386,JJ Pollard,97,119,4,2026,2026,Barbados Tridents,CPL,0,
+1387,Khurram Shahzad [1daf3f],97,142,6,2023,2024,Peshawar Zalmi,PSL,0,
+1388,NA McSweeney,97,124,6,2022,2026,Northamptonshire,BBL;T20 Blast,0,
+1389,BM Cliff,96,146,8,2024,2024,Yorkshire,T20 Blast,0,
+1390,Bishawnath Halder,96,105,2,2013,2013,Sylhet Royals,BPL,0,
+1391,G Sanketh,96,184,0,2024,2026,Kandy Royals,LPL,0,
+1392,KJ Cottoy,96,97,8,2015,2019,St Kitts and Nevis Patriots,CPL,0,
+1393,KS Lokuarachchi,96,128,7,2012,2013,Dhaka Gladiators,BPL;T20I,0,
+1394,L Haskett,96,205,3,2025,2025,Brisbane Heat,BBL,0,
+1395,MWT Boyle,96,128,3,2022,2026,Middlesex,T20 Blast;Super Smash,0,
+1396,Noor Hossain,96,111,4,2012,2013,Khulna Royal Bengals,BPL,0,
+1397,RA Lewis,96,120,5,2019,2020,Jamaica Tallawahs,CPL,0,
+1398,RV Gomez,96,128,5,2011,2013,Pune Warriors,IPL,96,Pune Warriors
+1399,SM Elliott,96,122,5,2021,2026,Melbourne Renegades,BBL,0,
+1400,TL O'Connell,96,135,5,2019,2024,Chittagong Kings,BBL;BPL,0,
+1401,Ahmed Shehzad,95,148,3,2012,2015,Pakistan,BPL;T20I,0,
+1402,SS Pathirana,95,112,5,2016,2017,Sri Lanka,T20I,0,
+1403,NP Winter,92,110,5,2014,2021,Hobart Hurricanes,BBL,0,
+1404,BW Harmison,91,165,7,2014,2014,Kent,T20 Blast,0,
+1405,N Dutta,91,102,5,2015,2015,Barisal Bulls,CPL;BPL,0,
+1406,TL Lawford,91,139,1,2014,2017,Melbourne Renegades,BBL,0,
+1407,WC Ludick,91,133,2,2019,2020,Central Districts,Super Smash,0,
+1408,Aimal Khan,90,175,3,2023,2024,Peshawar Zalmi,PSL,0,
+1409,Ali Sheikh,90,125,3,2024,2026,Seattle Orcas,MLC,0,
+1410,F Behardien,90,127,5,2015,2016,Leicestershire,T20 Blast;T20I,0,
+1411,Khalid Usman,90,112,3,2018,2022,Peshawar Zalmi,PSL,0,
+1412,MJ Johnston,90,114,3,2011,2012,Adelaide Strikers,BBL,0,
+1413,MK Lomror,90,123,1,2018,2024,Royal Challengers Bengaluru,IPL,90,Royal Challengers Bengaluru
+1414,MNW Spriegel,90,129,4,2014,2014,Northamptonshire,T20 Blast,0,
+1415,RM Yates,90,119,5,2021,2026,Warwickshire,T20 Blast,0,
+1416,Raghu Sharma,90,130,1,2026,2026,Mumbai Indians,IPL,90,Mumbai Indians
+1417,SJ Magoffin,90,136,4,2014,2015,Sussex,T20 Blast,0,
+1418,Shashank Singh,90,137,5,2022,2026,Punjab Kings,IPL,90,Punjab Kings
+1419,V Lahiru,90,121,3,2026,2026,Dambulla Sixers,LPL,0,
+1420,JJS Sangha,89,129,5,2018,2024,Sydney Thunder,BBL,0,
+1421,SI Mahmood,89,146,3,2006,2009,England,T20I,0,
+1422,HWR Cartwright,88,170,4,2012,2021,Melbourne Stars,BBL;T20 Blast,0,
+1423,Yahya Zeb,88,141,6,2025,2026,Wellington,Super Smash,0,
+1424,JC Carmichael,87,137,2,2022,2023,Trinbago Knight Riders,CPL,0,
+1425,Mohammad Irfan [32885b],87,137,2,2017,2019,Multan Sultans,BPL;PSL,0,
+1426,Wasim Akram,86,113,5,2025,2025,Sharjah Warriorz,ILT20,0,
+1427,AA Jhunjhunwala,85,126,1,2010,2012,Deccan Chargers,IPL,85,Deccan Chargers
+1428,Aks Swadhin,85,126,3,2022,2022,Sylhet Sunrisers,BPL,0,
+1429,C Lamont,85,125,3,2018,2019,Jamaica Tallawahs,CPL,0,
+1430,DG Nalkande,85,143,6,2022,2024,Gujarat Titans,IPL,85,Gujarat Titans
+1431,Delwar Hossain,85,120,4,2019,2020,Sylhet Thunder,BPL,0,
+1432,OH Freckingham,85,119,4,2015,2015,Leicestershire,T20 Blast,0,
+1433,Thomas Balkin,85,113,6,2025,2026,Brisbane Heat,BBL,0,
+1434,Asif Hasan,84,89,2,2015,2019,Dhaka Dynamites,BPL,0,
+1435,Asif Mehmood,84,175,5,2026,2026,Washington Freedom,MLC;PSL,0,
+1436,BE Young,84,103,5,2012,2013,Adelaide Strikers,BBL,0,
+1437,CJ Simmons,84,87,3,2014,2015,Adelaide Strikers,BBL,0,
+1438,DJ Muthuswami,84,101,4,2015,2015,Delhi Daredevils,IPL,84,Delhi Daredevils
+1439,Gagandeep Singh,84,141,3,2008,2008,Kings XI Punjab,IPL,84,Kings XI Punjab
+1440,HMCM Bandara,84,94,4,2006,2009,Sri Lanka,T20I,0,
+1441,Hossain Ali,84,131,4,2017,2017,Rajshahi Kings,BPL,0,
+1442,LD Madushanka,84,120,4,2019,2023,B-Love Kandy,LPL;T20I,0,
+1443,Shubham Ranjane,83,142,3,2024,2026,Texas Super Kings,BPL;MLC,0,
+1444,Auqib Nabi,81,143,0,2026,2026,Delhi Capitals,IPL,81,Delhi Capitals
+1445,Mohammad Zeeshan,80,128,1,2024,2025,Quetta Gladiators,PSL,0,
+1446,DR Melton,79,117,4,2020,2020,Derbyshire,T20 Blast,0,
+1447,M Perry,79,133,4,2021,2025,Sydney Sixers,BBL,0,
+1448,Tilak Varma,79,82,5,2022,2026,India,T20I;IPL,22,Mumbai Indians
+1449,AJ Blake,78,94,1,2019,2021,Kent,T20 Blast,0,
+1450,CT Mutombodzi,78,96,3,2013,2019,Zimbabwe,T20I,0,
+1451,Callum Taylor,78,115,5,2019,2023,Glamorgan,T20 Blast,0,
+1452,E Barnes,78,157,2,2020,2023,Leicestershire,T20 Blast,0,
+1453,Gurkeerat Singh,78,93,5,2015,2016,Kings XI Punjab,IPL,78,Kings XI Punjab
+1454,HR Cooper,78,92,5,2021,2026,Northern Districts,Super Smash,0,
+1455,KHM James,78,118,2,2023,2025,Barbados Royals,CPL,0,
+1456,M Clarke [7ea214],78,105,4,2024,2025,Otago,Super Smash,0,
+1457,MB Harris,78,117,6,2022,2023,Middlesex,T20 Blast,0,
+1458,MD Bates [1b3acd],78,109,5,2012,2014,Auckland,T20I;Super Smash,0,
+1459,MVT Fernando,78,102,4,2017,2023,Galle Titans,LPL;T20I,0,
+1460,N Fernandes,78,139,4,2023,2023,Middlesex,T20 Blast,0,
+1461,NGRP Jayasuriya,78,114,4,2024,2024,Galle Marvels,LPL,0,
+1462,Nazmul Hossain,78,114,5,2009,2013,Sylhet Royals,BPL;T20I,0,
+1463,P Dubey,78,110,2,2020,2025,Punjab Kings,IPL,78,Punjab Kings
+1464,Razaullah,78,136,4,2026,2026,Pakistan,PSL;T20I,0,
+1465,SF Mire,78,115,2,2017,2019,Zimbabwe,T20I;BPL,0,
+1466,TC Ali,78,127,5,2026,2026,Warwickshire,T20 Blast,0,
+1467,WG Bosisto,78,83,3,2018,2025,Khulna Tigers,BPL;BBL,0,
+1468,Ali Shafiq,77,88,4,2019,2020,Multan Sultans,PSL,0,
+1469,CP Schofield,77,91,4,2007,2007,England,T20I,0,
+1470,RR Hendricks,77,95,2,2021,2026,MI Cape Town,SA20;T20I,0,
+1471,SR Dubey,77,92,5,2026,2026,Kolkata Knight Riders,IPL,77,Kolkata Knight Riders
+1472,BR Dunk,76,117,3,2015,2020,St Kitts and Nevis Patriots,BBL;CPL,0,
+1473,Ramandeep Singh,76,123,8,2022,2026,Kolkata Knight Riders,IPL;T20I,56,Kolkata Knight Riders
+1474,A Hepburn,75,107,6,2017,2017,Worcestershire,T20 Blast,0,
+1475,DC Green,75,116,3,2019,2019,Jamaica Tallawahs,CPL,0,
+1476,Jubair Hossain,75,112,2,2015,2023,Dhaka Dominators,BPL;T20I,0,
+1477,Faisal Khan Ahmadzai,74,111,3,2026,2026,MI New York,MLC,0,
+1478,Fawad Ali,74,102,2,2025,2025,Karachi Kings,PSL,0,
+1479,GFB Scott,74,123,3,2017,2021,Gloucestershire,T20 Blast,0,
+1480,GA Lamb,73,78,4,2010,2010,Zimbabwe,T20I,0,
+1481,GS Drissell,73,100,2,2022,2024,Durham,T20 Blast,0,
+1482,HP Kingston,73,130,4,2015,2017,Hobart Hurricanes,BBL,0,
+1483,JG Dill,73,98,5,2023,2024,Washington Freedom,MLC,0,
+1484,O Peters,73,116,1,2013,2016,Guyana Amazon Warriors,CPL,0,
+1485,ROO Jordan,73,106,5,2014,2014,St Lucia Zouks,CPL,0,
+1486,S Lakshan,73,107,3,2021,2022,Jaffna Kings,LPL,0,
+1487,WA Mota,73,94,4,2008,2009,Kings XI Punjab,IPL,73,Kings XI Punjab
+1488,AK Heal,72,86,3,2011,2012,Melbourne Renegades,BBL,0,
+1489,AM Ali,72,92,4,2017,2017,Leicestershire,T20 Blast,0,
+1490,Aftab Alam,72,90,4,2020,2025,Durbar Rajshahi,BPL;LPL,0,
+1491,Enamul Haque,72,63,3,2016,2024,Comilla Victorians,BPL,0,
+1492,Farhad Hossain,72,84,4,2012,2013,Duronto Rajshahi,BPL,0,
+1493,Haider Razzaq,72,103,2,2025,2025,Gulf Giants,ILT20,0,
+1494,IE O'Brien,72,100,6,2009,2009,New Zealand,T20I,0,
+1495,J Wadia,72,89,2,2025,2026,Adelaide Strikers,BBL,0,
+1496,JF Thomas,72,90,7,2025,2026,Somerset,T20 Blast,0,
+1497,JS Hunter,72,133,3,2017,2019,Otago,Super Smash,0,
+1498,K Weeraratne,72,95,4,2008,2009,Sri Lanka,T20I,0,
+1499,MC Sorensen,72,96,3,2012,2014,Ireland,T20I,0,
+1500,MG Gale,72,100,1,2014,2014,Melbourne Renegades,BBL,0,
+1501,MJ Nofal,72,108,3,2018,2020,Wellington,Super Smash,0,
+1502,Maruf Mridha,72,109,1,2025,2026,Dhaka Capitals,BPL,0,
+1503,Momin Qamar,72,106,4,2026,2026,Multan Sultans,PSL,0,
+1504,Mominul Haque,72,89,4,2013,2022,Comilla Victorians,BPL;T20I,0,
+1505,NB Beard,72,77,2,2013,2014,Otago,Super Smash,0,
+1506,ND Buchanan,72,124,4,2011,2017,Brisbane Heat,BBL,0,
+1507,RJ McCone,72,129,3,2017,2019,Central Districts,Super Smash,0,
+1508,Shahid Aziz,72,97,5,2025,2026,Karachi Kings,PSL,0,
+1509,V Puthur,72,108,6,2025,2025,Mumbai Indians,IPL,72,Mumbai Indians
+1510,TP Sudhindra,71,132,1,2012,2012,Deccan Chargers,IPL,71,Deccan Chargers
+1511,MJ Gibson,70,86,3,2023,2023,Auckland,Super Smash,0,
+1512,Y Nagar,70,117,4,2009,2012,Delhi Daredevils,IPL,70,Delhi Daredevils
+1513,AA Noffke,69,75,5,2007,2008,Royal Challengers Bangalore,T20I;IPL,24,Royal Challengers Bangalore
+1514,B Geeves,69,124,3,2008,2009,Australia,IPL;T20I,48,Delhi Daredevils
+1515,R Hadley,69,141,2,2025,2026,Sydney Thunder,BBL,0,
+1516,AW Summers,68,85,0,2017,2019,Karachi Kings,PSL;BBL,0,
+1517,B Parsons,68,108,7,2025,2026,Pretoria Capitals,SA20,0,
+1518,DNT Zoysa,68,96,2,2008,2008,Deccan Chargers,IPL,68,Deccan Chargers
+1519,Jaskaran Singh [ec178b],68,118,5,2022,2024,Kent,T20 Blast,0,
+1520,Rahatul Ferdous,68,80,3,2025,2026,Sylhet Titans,BPL,0,
+1521,SJ Pearce,68,117,0,2021,2021,Glamorgan,T20 Blast,0,
+1522,Sajedul Islam,68,80,4,2013,2015,Barisal Bulls,BPL;T20I,0,
+1523,AP Dole,67,105,5,2010,2010,Rajasthan Royals,IPL,67,Rajasthan Royals
+1524,Hassan Nawaz,67,100,5,2025,2026,Quetta Gladiators,PSL;BPL,0,
+1525,J Layne,67,117,3,2023,2026,Barbados Tridents,CPL,0,
+1526,Nauman Ali,67,85,2,2019,2019,Multan Sultans,PSL,0,
+1527,A Desai,66,111,5,2024,2025,Seattle Orcas,MLC,0,
+1528,A Nel,66,73,3,2005,2008,Mumbai Indians,T20I;IPL,18,Mumbai Indians
+1529,AM Tribe,66,83,0,2025,2026,Glamorgan,SA20;T20 Blast,0,
+1530,Arif Ahmed,66,106,1,2024,2024,Khulna Tigers,BPL,0,
+1531,D Myers,66,131,0,2021,2026,Zimbabwe,T20I,0,
+1532,Dolar Mahmud,66,111,4,2012,2013,Khulna Royal Bengals,BPL,0,
+1533,HC Darley,66,94,4,2024,2024,Worcestershire,T20 Blast,0,
+1534,HD Rutherford,66,77,2,2021,2023,Otago,Super Smash,0,
+1535,I Wijesundera,66,67,4,2024,2024,Colombo Strikers,LPL,0,
+1536,J Lewis,66,91,4,2005,2014,Sussex,T20I;T20 Blast,0,
+1537,K Goel,66,92,0,2008,2010,Kings XI Punjab,IPL,66,Kings XI Punjab
+1538,L McCarthy,66,128,1,2025,2026,Ireland,T20I,0,
+1539,M Higginbottom,66,124,2,2014,2014,Derbyshire,T20 Blast,0,
+1540,M Spoors,66,107,2,2024,2026,Melbourne Renegades,BBL,0,
+1541,M Tiwari,66,92,4,2025,2026,Delhi Capitals,IPL,66,Delhi Capitals
+1542,Md Rubel,66,80,4,2026,2026,Rajshahi Warriors,BPL,0,
+1543,PHT Kaushal,66,99,1,2020,2020,Colombo Kings,LPL,0,
+1544,RMS Eranga,66,85,3,2012,2013,Sri Lanka,T20I,0,
+1545,TI Hinley,66,92,3,2025,2025,Worcestershire,T20 Blast,0,
+1546,TM Johnson,66,75,3,2026,2026,Otago,Super Smash,0,
+1547,ADS Fletcher,65,97,4,2015,2024,Kandy Falcons,BPL;LPL;CPL;BBL;ILT20,0,
+1548,LR Butterworth,65,78,4,2011,2012,Sydney Thunder,BBL,0,
+1549,JPH Hayes,64,109,6,2026,2026,Gloucestershire,T20 Blast,0,
+1550,RJ Watson,64,97,6,2019,2020,Central Districts,Super Smash,0,
+1551,RA Jones,63,103,7,2014,2016,Leicestershire,T20 Blast,0,
+1552,SH Choudhry,63,86,3,2014,2014,Worcestershire,T20 Blast,0,
+1553,Suryansh Shedge,63,114,0,2025,2026,India,T20I;IPL,19,Punjab Kings
+1554,GM Smith,62,122,1,2014,2015,Essex,T20 Blast,0,
+1555,JM Kemp,62,87,3,2010,2013,Antigua Hawksbills,IPL;CPL,44,Chennai Super Kings
+1556,Shahid Bhutta,62,114,2,2025,2025,Abu Dhabi Knight Riders,ILT20,0,
+1557,TB Abell,62,95,2,2018,2020,Somerset,BPL;T20 Blast,0,
+1558,AT Nidamanuru,61,104,2,2017,2018,Auckland,Super Smash,0,
+1559,Hammad Azam,61,109,0,2015,2023,MI New York,PSL;BPL;MLC,0,
+1560,K Gore,61,95,3,2025,2026,Antigua and Barbuda Falcons,MLC;CPL,0,
+1561,Khalil Ahmed,61,95,2,2026,2026,Quetta Gladiators,PSL,0,
+1562,M Clarke [a4ff36],61,126,0,2023,2026,St Lucia Kings,CPL,0,
+1563,N M'shangwe,61,93,3,2013,2013,Zimbabwe,T20I,0,
+1564,TL Greatwood,61,112,1,2022,2023,Middlesex,T20 Blast,0,
+1565,BE McGain,60,113,2,2011,2012,Adelaide Strikers,BBL,0,
+1566,DR Tuffey,60,92,3,2005,2010,New Zealand,T20I,0,
+1567,Fawad Alam,60,88,5,2007,2012,Duronto Rajshahi,T20I;BPL,0,
+1568,J Glen,60,59,7,2020,2020,St Lucia Zouks,CPL,0,
+1569,JE Anyon,60,63,4,2014,2014,Sussex,T20 Blast,0,
+1570,JS Buckingham,60,93,2,2025,2025,Adelaide Strikers,BBL,0,
+1571,JS Sykes,60,79,1,2014,2015,Leicestershire,T20 Blast,0,
+1572,Kamran Ghulam,60,82,1,2016,2026,Rawalpindiz,PSL,0,
+1573,Murad Khan,60,95,2,2013,2013,Rangpur Riders,BPL,0,
+1574,NRM Thain,60,96,4,2025,2026,Essex,T20 Blast,0,
+1575,RP Kellepotha,60,75,3,2023,2024,Melbourne Renegades,BBL,0,
+1576,Sabir Ali,60,95,4,2023,2024,Abu Dhabi Knight Riders,ILT20,0,
+1577,Sharifullah,60,80,4,2017,2023,Sylhet Strikers,BPL,0,
+1578,T Henderson,60,71,1,2006,2009,Rajasthan Royals,IPL;T20I,36,Rajasthan Royals
+1579,Abhinandan Singh,58,120,3,2026,2026,Royal Challengers Bengaluru,IPL,58,Royal Challengers Bengaluru
+1580,Ashiqur Zaman,58,94,0,2023,2024,Rangpur Riders,BPL,0,
+1581,O Patterson,58,84,4,2025,2026,Brisbane Heat,BBL,0,
+1582,Abdul Samad [8e514b],57,120,2,2020,2026,Lucknow Super Giants,IPL,57,Lucknow Super Giants
+1583,D Warren,56,80,2,2024,2025,Melbourne Stars,BBL,0,
+1584,DC Thomas,56,95,4,2013,2022,Barbados Royals,CPL,0,
+1585,ND Doshi,56,78,2,2010,2011,Rajasthan Royals,IPL,56,Rajasthan Royals
+1586,MJ Mason,55,61,2,2006,2008,New Zealand,T20I,0,
+1587,MS Panesar,55,96,2,2007,2014,Essex,T20 Blast;T20I,0,
+1588,SB Joshi,55,82,1,2008,2008,Royal Challengers Bangalore,IPL,55,Royal Challengers Bangalore
+1589,CM Barnard,54,63,4,2025,2025,Lancashire,T20 Blast,0,
+1590,FW McCann,54,56,1,2025,2026,Nottinghamshire,T20 Blast,0,
+1591,H Masakadza,54,85,2,2007,2014,Zimbabwe,T20I,0,
+1592,JD Libby,54,77,1,2019,2021,Worcestershire,T20 Blast,0,
+1593,JN Mohammed,54,70,0,2014,2018,West Indies,CPL;T20I,0,
+1594,K Upadhyay,54,79,0,2012,2013,Pune Warriors,IPL,54,Pune Warriors
+1595,K Yadav,54,84,2,2021,2023,Rajasthan Royals,IPL,54,Rajasthan Royals
+1596,LS Robinson,54,108,2,2023,2026,Durham,T20 Blast,0,
+1597,M Govia,54,80,2,2024,2024,St Lucia Kings,CPL,0,
+1598,MW Edwards,54,82,2,2018,2021,Sydney Sixers,BBL,0,
+1599,MW Jones,54,105,4,2025,2026,Essex,T20 Blast,0,
+1600,Taposh Ghosh,54,78,2,2013,2013,Rangpur Riders,BPL,0,
+1601,ZAJ Cumming,54,74,2,2026,2026,Otago,Super Smash,0,
+1602,Zain-ul-Hassan,54,112,0,2023,2023,Glamorgan,T20 Blast,0,
+1603,Mirza Baig,52,65,3,2025,2026,Chattogram Royals,BPL,0,
+1604,OMR Pringle,52,89,2,2020,2020,Auckland,Super Smash,0,
+1605,SR Tendulkar,51,69,1,2006,2009,Mumbai Indians,IPL;T20I,36,Mumbai Indians
+1606,CT Tremlett,50,65,4,2007,2014,Surrey,T20I;T20 Blast;BBL,0,
+1607,Akeem Jordan,49,76,5,2019,2023,Barbados Royals,CPL,0,
+1608,BG Drew,49,61,2,2012,2012,Adelaide Strikers,BBL,0,
+1609,LS Baker,49,56,2,2008,2009,West Indies,T20I,0,
+1610,MK Hollard,49,50,6,2026,2026,Ireland,T20I,0,
+1611,SM Sharif,49,49,2,2018,2021,Kent,T20 Blast,0,
+1612,W Clark,49,76,4,2023,2025,Central Districts,Super Smash,0,
+1613,ACR Birch,48,72,3,2019,2019,Dhaka Dynamites,BPL,0,
+1614,AJ Hall,48,59,3,2006,2006,South Africa,T20I,0,
+1615,AK Russell,48,54,2,2022,2023,Northamptonshire,T20 Blast,0,
+1616,AR Beadle,48,61,1,2015,2015,Sydney Thunder,BBL,0,
+1617,Ahmed Safi Abdullah,48,65,4,2020,2020,Islamabad United,PSL,0,
+1618,Ahsan Hafeez,48,78,3,2023,2024,Lahore Qalandars,PSL,0,
+1619,Ali Majid,48,60,2,2022,2025,Quetta Gladiators,PSL,0,
+1620,Athar Mahmood,48,49,0,2022,2022,Islamabad United,PSL,0,
+1621,Bilal Sami,48,69,2,2025,2026,Noakhali Express,BPL,0,
+1622,C Nanda,48,55,2,2009,2009,Mumbai Indians,IPL,48,Mumbai Indians
+1623,CA Lynn,48,52,3,2011,2013,Brisbane Heat,BBL,0,
+1624,CAH Stevenson,48,81,2,2015,2024,Texas Super Kings,BBL;MLC,0,
+1625,CDJ Dent,48,70,3,2014,2016,Gloucestershire,T20 Blast,0,
+1626,CL Cairns,48,52,1,2005,2006,New Zealand,T20I,0,
+1627,D Kalyankrishna,48,85,2,2008,2008,Deccan Chargers,IPL,48,Deccan Chargers
+1628,D Salunkhe,48,70,1,2008,2008,Rajasthan Royals,IPL,48,Rajasthan Royals
+1629,DMK Grant,48,48,3,2022,2022,Brisbane Heat,BBL,0,
+1630,DP Hyatt,48,68,2,2013,2013,Rangpur Riders,BPL,0,
+1631,DR Salpietro,48,65,1,2012,2012,Adelaide Strikers,BBL,0,
+1632,DS Thilakaratne,48,68,4,2022,2022,Dambulla Aura,LPL,0,
+1633,EO Hooper,48,44,4,2021,2021,Kent,T20 Blast,0,
+1634,FS Organ,48,52,3,2020,2020,Hampshire,T20 Blast,0,
+1635,G Wijekoon,48,81,1,2007,2007,Sri Lanka,T20I,0,
+1636,Iftikhar Anjum,48,67,1,2007,2009,Pakistan,T20I,0,
+1637,J Moondra,48,55,5,2026,2026,Ireland,T20I,0,
+1638,JA Burns,48,56,3,2017,2018,Brisbane Heat,BBL,0,
+1639,JA Pocklington,48,70,0,2026,2026,Nottinghamshire,T20 Blast,0,
+1640,JJ Tasman-Jones,48,76,1,2019,2019,Otago,Super Smash,0,
+1641,JM McMillan,48,47,3,2014,2014,Otago,Super Smash,0,
+1642,M Bean,48,73,2,2025,2025,Hobart Hurricanes,BBL,0,
+1643,M Vijay,48,57,0,2014,2016,Kings XI Punjab,IPL;T20I,36,Kings XI Punjab
+1644,MD Craig,48,64,0,2013,2017,Otago,Super Smash,0,
+1645,MJ Ackerman,48,70,2,2026,2026,Dambulla Sixers,LPL,0,
+1646,MJ Suthar,48,92,2,2024,2026,Gujarat Titans,IPL,48,Gujarat Titans
+1647,PKD Chase,48,73,5,2018,2018,Ireland,T20I,0,
+1648,R Telemachus,48,64,1,2006,2006,South Africa,T20I,0,
+1649,Robiul Islam Robi,48,82,1,2019,2019,Cumilla Warriors,BPL,0,
+1650,S Dhawan,48,65,4,2011,2012,Deccan Chargers,IPL,48,Deccan Chargers
+1651,Saju Datta,48,60,5,2013,2013,Rangpur Riders,BPL,0,
+1652,TB Sole,48,61,0,2018,2019,Northamptonshire,T20 Blast,0,
+1653,Danish Aziz,47,82,2,2018,2025,Quetta Gladiators,PSL;T20I,0,
+1654,JP Greaves,46,81,2,2022,2026,Trinbago Knight Riders,CPL,0,
+1655,KTGD Prasad,46,92,1,2011,2020,Colombo Kings,LPL;T20I,0,
+1656,D Brevis,45,64,5,2022,2025,MI Cape Town,SA20;IPL,3,Mumbai Indians
+1657,JM Herrick,45,58,0,2012,2013,Melbourne Renegades,BBL,0,
+1658,K Alleyne,45,81,3,2021,2025,Sylhet Strikers,CPL;BPL,0,
+1659,K Pitman,45,72,3,2023,2024,Antigua and Barbuda Falcons,CPL,0,
+1660,ML Lewis,45,49,4,2006,2006,Australia,T20I,0,
+1661,ST de Silva,45,80,3,2017,2021,Colombo Stars,LPL;T20I,0,
+1662,J Mubarak,44,71,3,2007,2013,Khulna Royal Bengals,BPL;T20I,0,
+1663,Saif Badar,44,67,1,2018,2026,Los Angeles Knight Riders,MLC;PSL,0,
+1664,Shehzad Gul,44,75,0,2026,2026,Multan Sultans,PSL,0,
+1665,Aftab Ibrahim,43,60,3,2024,2024,Multan Sultans,PSL,0,
+1666,D du Preez,43,55,4,2009,2009,Royal Challengers Bangalore,IPL,43,Royal Challengers Bangalore
+1667,FF Lellman,43,58,2,2025,2026,Northern Districts,Super Smash,0,
+1668,GS Dinusha,43,71,4,2023,2026,Dambulla Sixers,LPL,0,
+1669,J Louw,43,49,2,2008,2009,South Africa,T20I,0,
+1670,RS Fernando,43,74,2,2023,2026,Colombo Kaps,LPL,0,
+1671,Wahidullah Zadran,43,55,2,2025,2025,Gulf Giants,ILT20,0,
+1672,A Martin,42,46,1,2011,2013,Antigua Hawksbills,CPL;T20I,0,
+1673,A Ndlovu,42,71,1,2019,2024,Zimbabwe,T20I,0,
+1674,Abdul Nasir,42,41,1,2020,2021,Quetta Gladiators,PSL,0,
+1675,Ahsan Bhatti,42,57,1,2025,2025,Sylhet Strikers,BPL,0,
+1676,Arish Ali,42,63,4,2021,2022,Peshawar Zalmi,PSL,0,
+1677,Ashir Qureshi,42,61,1,2022,2022,Quetta Gladiators,PSL,0,
+1678,BM Johnson,42,65,1,2022,2022,Central Districts,Super Smash,0,
+1679,D Gough,42,47,3,2005,2006,England,T20I,0,
+1680,FJM Murray,42,49,1,2018,2018,Central Districts,Super Smash,0,
+1681,GA West,42,80,2,2016,2018,Sydney Sixers,BBL,0,
+1682,GB Brent,42,51,2,2007,2007,Zimbabwe,T20I,0,
+1683,GH Vihari,42,46,1,2013,2019,Delhi Capitals,IPL,42,Delhi Capitals
+1684,Harry Singh,42,68,1,2026,2026,Lancashire,T20 Blast,0,
+1685,IA Moran,42,65,2,2012,2015,Sydney Thunder,BBL,0,
+1686,JG Myburgh,42,49,1,2014,2018,Somerset,T20 Blast,0,
+1687,JH Brown,42,67,2,2025,2026,Northern Districts,Super Smash,0,
+1688,JM Vince,42,56,2,2014,2020,Hampshire,T20 Blast,0,
+1689,K Anjula,42,88,0,2020,2020,Kandy Tuskers,LPL,0,
+1690,KO Meth,42,59,0,2012,2012,Zimbabwe,T20I,0,
+1691,KS Gattepalli,42,58,3,2025,2026,Los Angeles Knight Riders,MLC,0,
+1692,L Ablish,42,72,3,2010,2011,Kings XI Punjab,IPL,42,Kings XI Punjab
+1693,M Manhas,42,42,0,2011,2011,Pune Warriors,IPL,42,Pune Warriors
+1694,MD Hunn,42,65,4,2015,2016,Kent,T20 Blast,0,
+1695,MK Tiwary,42,78,1,2009,2018,Kings XI Punjab,IPL,42,Kings XI Punjab
+1696,MS Kasprowicz,42,56,5,2005,2005,Australia,T20I,0,
+1697,Maaz Khan,42,71,2,2020,2020,Lahore Qalandars,PSL,0,
+1698,Mohammad Hamza,42,76,0,2026,2026,Karachi Kings,PSL,0,
+1699,Muhammad Faizan,42,71,3,2020,2020,Lahore Qalandars,PSL,0,
+1700,ND Paranavithana,42,48,1,2022,2022,Colombo Stars,LPL,0,
+1701,PDRL Perera,42,71,0,2006,2006,Sri Lanka,T20I,0,
+1702,SA Lewis,42,53,1,2022,2022,Trinbago Knight Riders,CPL,0,
+1703,TP Allen,42,84,2,2016,2016,Jamaica Tallawahs,CPL,0,
+1704,A Badoni,41,63,4,2022,2026,Lucknow Super Giants,IPL,41,Lucknow Super Giants
+1705,CK Kapugedera,41,77,0,2008,2013,Duronto Rajshahi,BPL;IPL,17,Chennai Super Kings
+1706,DN Phillips,41,80,1,2020,2026,Auckland,Super Smash,0,
+1707,NJ Astle,41,50,4,2005,2006,New Zealand,T20I,0,
+1708,JL du Plooy,40,80,1,2020,2025,Middlesex,T20 Blast;PSL,0,
+1709,Rizwanullah,40,68,3,2026,2026,Karachi Kings,PSL,0,
+1710,SJ Harmison,40,39,1,2005,2006,England,T20I,0,
+1711,AUK Pathan,39,57,0,2011,2012,Royal Challengers Bangalore,IPL,39,Royal Challengers Bangalore
+1712,RLB Rambukwella,39,46,1,2013,2016,Sri Lanka,T20I,0,
+1713,SS Mishra,38,58,2,2026,2026,Rajasthan Royals,IPL,38,Rajasthan Royals
+1714,Salman Fayyaz,38,58,2,2024,2024,Lahore Qalandars,PSL,0,
+1715,ARJ Ogborne,37,62,1,2026,2026,Somerset,T20 Blast,0,
+1716,Abdullah Al Mamun [ea36b0],37,42,3,2026,2026,Dhaka Capitals,BPL,0,
+1717,EC Rainsford,37,66,0,2010,2010,Zimbabwe,T20I,0,
+1718,OT Jackson,37,42,3,2026,2026,Wellington,Super Smash,0,
+1719,RS Hangargekar,37,53,3,2023,2023,Chennai Super Kings,IPL,37,Chennai Super Kings
+1720,UWMBCA Welegedara,37,58,1,2010,2010,Sri Lanka,T20I,0,
+1721,A Uniyal,36,64,2,2010,2010,Rajasthan Royals,IPL,36,Rajasthan Royals
+1722,AC Botha,36,35,3,2010,2010,Ireland,T20I,0,
+1723,ASIH Toppin,36,69,1,2026,2026,Trinbago Knight Riders,CPL,0,
+1724,Adnan Rasool,36,62,0,2016,2016,Lahore Qalandars,PSL,0,
+1725,Ali Naseer,36,47,1,2024,2025,Desert Vipers,ILT20,0,
+1726,Amit Kumar,36,56,1,2013,2013,Rangpur Riders,BPL,0,
+1727,CS Sandri,36,53,2,2013,2013,Sydney Thunder,BBL,0,
+1728,DJ Ahmed,36,62,2,2026,2026,Gloucestershire,T20 Blast,0,
+1729,DJ Redfern,36,38,0,2014,2014,Leicestershire,T20 Blast,0,
+1730,FOE van den Bergh,36,67,0,2018,2018,Surrey,T20 Blast,0,
+1731,GD Pope,36,32,2,2016,2016,St Lucia Zouks,CPL,0,
+1732,Habibur Rahman,36,67,1,2016,2023,Khulna Tigers,BPL,0,
+1733,J Nyumbu,36,76,0,2018,2018,Zimbabwe,T20I,0,
+1734,JD Gibson,36,47,2,2021,2021,Wellington,Super Smash,0,
+1735,JL Ontong,36,82,1,2008,2015,South Africa,T20I,0,
+1736,K Campbell,36,84,1,2024,2026,St Lucia Kings,CPL,0,
+1737,KJ Coetzer,36,67,0,2014,2018,Northamptonshire,T20 Blast,0,
+1738,Kashif Bhatti,36,60,1,2017,2026,Quetta Gladiators,PSL,0,
+1739,Krish Bhagat,36,63,0,2026,2026,Mumbai Indians,IPL,36,Mumbai Indians
+1740,M Shumba,36,62,2,2020,2026,Zimbabwe,T20I,0,
+1741,MW Machan,36,49,2,2015,2015,Sussex,T20 Blast,0,
+1742,NF Kelly,36,47,3,2017,2023,Wellington,Super Smash,0,
+1743,PH Solanki,36,38,2,2022,2022,Chennai Super Kings,IPL,36,Chennai Super Kings
+1744,Qasim Akram,36,51,1,2021,2022,Karachi Kings,PSL,0,
+1745,R Ninan,36,65,3,2011,2011,Royal Challengers Bangalore,IPL,36,Royal Challengers Bangalore
+1746,RJG Lockyear,36,55,1,2011,2012,Sydney Thunder,BBL,0,
+1747,Raja Farzan,36,29,2,2020,2020,Lahore Qalandars,PSL,0,
+1748,S van Zyl,36,75,2,2017,2020,Cumilla Warriors,BPL,0,
+1749,SD Chitnis,36,54,2,2008,2008,Mumbai Indians,IPL,36,Mumbai Indians
+1750,SL Elstone,36,64,0,2014,2015,Derbyshire,T20 Blast,0,
+1751,T Whitney,36,53,2,2024,2024,Brisbane Heat,BBL,0,
+1752,TA Wood,36,56,1,2023,2023,Derbyshire,T20 Blast,0,
+1753,TJ Prest,36,42,2,2022,2022,Hampshire,T20 Blast,0,
+1754,Tillakaratne Sampath,36,61,0,2021,2021,Kandy Warriors,LPL,0,
+1755,Z Motara,36,65,1,2025,2025,Barbados Royals,CPL,0,
+1756,AJ McKay,35,30,2,2010,2010,New Zealand,T20I,0,
+1757,D Mohammed,35,45,1,2013,2013,Antigua Hawksbills,CPL,0,
+1758,RG More,35,57,1,2015,2015,Chennai Super Kings,IPL,35,Chennai Super Kings
+1759,D Parashar,34,38,1,2025,2025,Desert Vipers,ILT20,0,
+1760,NS Perera,34,54,1,2023,2024,Auckland,Super Smash,0,
+1761,RR Rossouw,34,30,3,2017,2023,Pretoria Capitals,PSL;BPL;SA20,0,
+1762,KS Carlson,33,55,2,2023,2023,Glamorgan,T20 Blast,0,
+1763,C Wijesinghe,32,42,5,2022,2022,Kandy Falcons,LPL,0,
+1764,C Olphert,31,58,0,2022,2022,Ireland,T20I,0,
+1765,DSK Madushanka,31,57,2,2018,2018,Sri Lanka,T20I,0,
+1766,MN Waller,31,48,0,2013,2018,Zimbabwe,T20I;BPL,0,
+1767,NT Pascal,31,58,1,2013,2013,St Lucia Zouks,CPL,0,
+1768,Nazmul Hossain Milon,31,58,1,2012,2019,Sylhet Thunder,BPL,0,
+1769,Saqib Khan,31,43,1,2026,2026,Quetta Gladiators,PSL,0,
+1770,TC Knight,31,41,0,2014,2014,Derbyshire,T20 Blast,0,
+1771,AA Rao,30,52,1,2025,2025,Gloucestershire,T20 Blast,0,
+1772,AO Morgan,30,37,0,2019,2019,Glamorgan,T20 Blast,0,
+1773,AS Raut,30,44,0,2009,2011,Rajasthan Royals,IPL,30,Rajasthan Royals
+1774,Azhar Ali,30,30,0,2016,2016,Lahore Qalandars,PSL,0,
+1775,B Wheeler-Greenall,30,41,2,2021,2022,Otago,Super Smash,0,
+1776,BRM Taylor,30,17,1,2010,2010,Zimbabwe,T20I,0,
+1777,CT Mumba,30,49,0,2020,2020,Zimbabwe,T20I,0,
+1778,D Fallins,30,42,0,2018,2018,Melbourne Stars,BBL,0,
+1779,H Sharma,30,57,0,2023,2024,Royal Challengers Bengaluru,IPL,30,Royal Challengers Bengaluru
+1780,HM Crawshaw,30,46,0,2021,2021,Durham,T20 Blast,0,
+1781,J Kann,30,76,1,2021,2022,Hobart Hurricanes,BBL,0,
+1782,J Merlo,30,40,0,2020,2024,Melbourne Stars,BBL,0,
+1783,J Seymour,30,28,0,2022,2022,Melbourne Renegades,BBL,0,
+1784,JJ Athanaze,30,40,2,2014,2014,Antigua Hawksbills,CPL,0,
+1785,JJ Boult,30,49,2,2014,2014,Northern Districts,Super Smash,0,
+1786,JWM Dalrymple,30,37,2,2006,2007,England,T20I,0,
+1787,L Croospulle,30,43,1,2023,2026,Sri Lanka,T20I;LPL,0,
+1788,L Holt,30,52,1,2026,2026,Perth Scorchers,BBL,0,
+1789,LR Dudding,30,49,1,2023,2025,Wellington,Super Smash,0,
+1790,MA Khote,30,51,2,2008,2008,Mumbai Indians,IPL,30,Mumbai Indians
+1791,MNK Fernando,30,45,1,2021,2026,Sri Lanka,LPL;T20I,0,
+1792,NR Kumar,30,52,1,2016,2025,Los Angeles Knight Riders,CPL;MLC,0,
+1793,NRT Gubbins,30,29,1,2020,2021,Middlesex,T20 Blast,0,
+1794,PG Wintz,30,37,0,2015,2016,Guyana Amazon Warriors,CPL,0,
+1795,PM Sarvesh Kumar,30,41,1,2008,2008,Deccan Chargers,IPL,30,Deccan Chargers
+1796,RR O'Donnell,30,43,1,2020,2020,Auckland,Super Smash,0,
+1797,Rahmat Ali,30,36,1,2025,2026,Noakhali Express,BPL,0,
+1798,SZ Mulani,30,54,0,2024,2024,Mumbai Indians,IPL,30,Mumbai Indians
+1799,T Mupariwa,30,42,1,2007,2007,Zimbabwe,T20I,0,
+1800,TE Linley,30,59,5,2015,2015,Surrey,T20 Blast,0,
+1801,VS Yeligati,30,53,0,2008,2008,Mumbai Indians,IPL,30,Mumbai Indians
+1802,XA Crone,30,51,0,2022,2025,Melbourne Renegades,BBL,0,
+1803,Y Prithvi Raj,30,54,1,2019,2019,Kolkata Knight Riders,IPL,30,Kolkata Knight Riders
+1804,TL Chivanga,28,43,0,2022,2022,Zimbabwe,T20I,0,
+1805,AM McCarthy,27,40,0,2017,2018,West Indies,CPL;T20I,0,
+1806,Zeeshan Zameer,27,42,1,2022,2023,Islamabad United,PSL,0,
+1807,C Archibald,26,35,0,2020,2021,St Kitts and Nevis Patriots,CPL,0,
+1808,G Clark,26,66,0,2015,2021,Durham,T20 Blast,0,
+1809,GC Smith,26,53,0,2005,2007,South Africa,T20I,0,
+1810,N van Heerden,26,32,1,2024,2024,MI Cape Town,SA20,0,
+1811,PAS McSween,26,48,1,2020,2022,St Lucia Kings,CPL,0,
+1812,Asad Ali,25,29,0,2013,2013,Pakistan,T20I,0,
+1813,BJ Horne,25,45,2,2017,2017,Auckland,Super Smash,0,
+1814,J Charles,25,44,2,2020,2023,Comilla Victorians,BPL,0,
+1815,JS Lehmann,25,41,1,2016,2019,Adelaide Strikers,BBL,0,
+1816,LHD Dilhara,25,28,2,2013,2013,Chittagong Kings,BPL,0,
+1817,LN Stackpole,25,27,1,2025,2025,Auckland,Super Smash,0,
+1818,N Smith,25,46,0,2021,2021,Guyana Amazon Warriors,CPL,0,
+1819,O Davies,25,31,0,2022,2024,Sydney Thunder,BBL,0,
+1820,RA Bawa,25,41,2,2026,2026,Mumbai Indians,IPL,25,Mumbai Indians
+1821,SJC Keen,25,37,1,2013,2015,Sydney Sixers,BBL,0,
+1822,SS Sarkar,25,34,1,2009,2009,Kolkata Knight Riders,IPL,25,Kolkata Knight Riders
+1823,A Daniel,24,31,1,2022,2022,Kandy Falcons,LPL,0,
+1824,A Khan,24,32,2,2009,2009,England,T20I,0,
+1825,AR Sylvester,24,66,0,2025,2025,Birmingham Bears,T20 Blast,0,
+1826,Adeel Malik,24,42,1,2015,2015,Essex,T20 Blast,0,
+1827,Akbar-ur-Rehman,24,29,0,2016,2016,Quetta Gladiators,PSL,0,
+1828,C Kellaway,24,33,0,2023,2026,Melbourne Stars,BBL,0,
+1829,CR Swan,24,16,1,2012,2012,Brisbane Heat,BBL,0,
+1830,GA Garrett,24,38,1,2019,2019,Birmingham Bears,T20 Blast,0,
+1831,GJP Kruger,24,27,0,2006,2006,South Africa,T20I,0,
+1832,GW Aldridge,24,45,1,2011,2011,New Zealand,T20I,0,
+1833,IC Porel,24,37,1,2021,2021,Punjab Kings,IPL,24,Punjab Kings
+1834,IDR Bradshaw,24,21,0,2006,2006,West Indies,T20I,0,
+1835,J Harrison,24,47,2,2016,2016,Durham,T20 Blast,0,
+1836,JA Freeman,24,37,1,2019,2019,Hobart Hurricanes,BBL,0,
+1837,JE Home,24,32,1,2024,2024,Worcestershire,T20 Blast,0,
+1838,JEG Logan,24,18,2,2021,2021,Kent,T20 Blast,0,
+1839,JJ Feldman,24,39,2,2025,2025,Middlesex,T20 Blast,0,
+1840,JL Clare,24,41,1,2014,2014,Derbyshire,T20 Blast,0,
+1841,JN Gillespie,24,48,1,2005,2005,Australia,T20I,0,
+1842,JP Wood,24,41,2,2020,2022,Brisbane Heat,BBL,0,
+1843,JW Wilson,24,43,0,2005,2005,New Zealand,T20I,0,
+1844,Janco Smit,24,37,1,2025,2025,Joburg Super Kings,SA20,0,
+1845,K Matigimu,24,61,0,2026,2026,Zimbabwe,T20I,0,
+1846,K Ramsaran,24,44,0,2016,2016,St Lucia Zouks,CPL,0,
+1847,KM Dabengwa,24,54,0,2007,2010,Zimbabwe,T20I,0,
+1848,KP Meiyappan,24,41,0,2023,2023,Sharjah Warriors,ILT20,0,
+1849,LM Edward,24,36,0,2022,2022,St Lucia Kings,CPL,0,
+1850,M Lakshan,24,53,0,2022,2022,Colombo Stars,LPL,0,
+1851,MJ Tugaga,24,22,0,2013,2013,Wellington,Super Smash,0,
+1852,MV Houghton,24,30,2,2013,2013,Wellington,Super Smash,0,
+1853,Mohammad Taha,24,31,0,2022,2022,Karachi Kings,PSL,0,
+1854,N Boje,24,27,1,2005,2005,South Africa,T20I,0,
+1855,N Brand,24,35,0,2023,2023,Joburg Super Kings,SA20,0,
+1856,NA Greenwood,24,31,3,2025,2025,Wellington,Super Smash,0,
+1857,NB Singh,24,14,1,2017,2017,Gujarat Lions,IPL,24,Gujarat Lions
+1858,ND Bills,24,44,2,2012,2012,Sydney Thunder,BBL,0,
+1859,P Ray Barman,24,56,0,2019,2019,Royal Challengers Bangalore,IPL,24,Royal Challengers Bangalore
+1860,PM Best,24,29,0,2014,2014,Warwickshire,T20 Blast,0,
+1861,PVSN Raju,24,48,1,2025,2025,Mumbai Indians,IPL,24,Mumbai Indians
+1862,Qaisar Abbas,24,42,0,2012,2012,Duronto Rajshahi,BPL,0,
+1863,R Goyal,24,33,0,2023,2023,Mumbai Indians,IPL,24,Mumbai Indians
+1864,R Lord,24,46,1,2025,2025,Nottinghamshire,T20 Blast,0,
+1865,R de Swardt,24,43,0,2026,2026,Leicestershire,T20 Blast,0,
+1866,RN Sidebottom,24,33,1,2021,2021,Birmingham Bears,T20 Blast,0,
+1867,Rohanat Doullah Borson,24,35,1,2024,2024,Comilla Victorians,BPL,0,
+1868,SA Wisniewski,24,32,0,2020,2020,Yorkshire,T20 Blast,0,
+1869,SG Budinger,24,20,2,2022,2022,Nottinghamshire,T20 Blast,0,
+1870,SR Thompson,24,52,1,2014,2018,Ireland,T20I,0,
+1871,SS Agarwal,24,42,1,2017,2017,Gujarat Lions,IPL,24,Gujarat Lions
+1872,Shafiqullah Ghafari,24,21,1,2023,2023,Sylhet Strikers,BPL,0,
+1873,Syed Faridoun,24,36,0,2021,2021,Melbourne Stars,BBL,0,
+1874,T Taibu,24,41,0,2007,2007,Zimbabwe,T20I,0,
+1875,T van Vuuren,24,51,0,2025,2025,Pretoria Capitals,SA20,0,
+1876,TR Bevan,24,50,1,2023,2024,Glamorgan,T20 Blast,0,
+1877,Tayyab Abbas [9cdc8c],24,33,2,2024,2024,Lahore Qalandars,PSL,0,
+1878,Tipu Sultan,24,20,2,2025,2025,Sylhet Strikers,BPL,0,
+1879,Tofael Ahmed,24,43,1,2026,2026,Dhaka Capitals,BPL,0,
+1880,V Kaverappa,24,36,2,2024,2024,Punjab Kings,IPL,24,Punjab Kings
+1881,VM Nyauchi,24,29,3,2022,2022,Zimbabwe,T20I,0,
+1882,Zia-ur-Rehman,24,26,0,2023,2023,Chattogram Challengers,BPL,0,
+1883,A Goodridge,23,51,0,2026,2026,St Lucia Kings,CPL,0,
+1884,Ekansh Singh,23,32,1,2026,2026,Kent,T20 Blast,0,
+1885,Mehrab Hossain jnr,23,30,0,2009,2013,Chittagong Kings,T20I;BPL,0,
+1886,Minhajul Abedin Afridi,21,20,1,2019,2019,Rajshahi Royals,BPL,0,
+1887,Muhammad Shahzad,21,43,1,2025,2025,Islamabad United,PSL,0,
+1888,RS Patel,21,35,0,2019,2019,Surrey,T20 Blast,0,
+1889,Tejas Baroka,21,33,0,2017,2017,Gujarat Lions,IPL,21,Gujarat Lions
+1890,Gurnoor Brar,20,39,0,2023,2023,Punjab Kings,IPL,20,Punjab Kings
+1891,Mahmudul Hasan Joy,20,46,1,2023,2025,Chattogram Royals,BPL;T20I,0,
+1892,Sumit Kumar,20,36,0,2024,2024,Delhi Capitals,IPL,20,Delhi Capitals
+1893,Towhid Hridoy,20,20,0,2022,2025,Bangladesh,BPL;T20I,0,
+1894,A Immanuel,19,29,1,2026,2026,San Francisco Unicorns,MLC,0,
+1895,Iqbal Hossain Emon,19,38,2,2025,2025,Fortune Barishal,BPL,0,
+1896,KNA Bandara,19,20,1,2021,2022,Kandy Falcons,LPL;T20I,0,
+1897,LI Meriwala,19,31,1,2021,2021,Delhi Capitals,IPL,19,Delhi Capitals
+1898,Mahbubul Alam,19,42,1,2013,2013,Dhaka Gladiators,BPL,0,
+1899,RJ Montgomery,19,46,0,2014,2014,Gloucestershire,T20 Blast,0,
+1900,Tanvir Ahmed,19,10,1,2010,2010,Pakistan,T20I,0,
+1901,Vivrant Sharma,19,34,0,2023,2023,Sunrisers Hyderabad,IPL,19,Sunrisers Hyderabad
+1902,A Kapil,18,25,1,2015,2015,Surrey,T20 Blast,0,
+1903,AA Paradkar,18,30,1,2025,2025,Washington Freedom,MLC,0,
+1904,ACF Wyatt,18,23,0,2014,2014,Leicestershire,T20 Blast,0,
+1905,AJ Hickey,18,11,1,2017,2017,Durham,T20 Blast,0,
+1906,AP Richardson,18,18,1,2013,2013,Jamaica Tallawahs,CPL,0,
+1907,Aaron Jones,18,50,0,2023,2025,Sylhet Strikers,BPL,0,
+1908,Anamul Haque [9fd99c],18,30,0,2024,2024,Durdanto Dhaka,BPL,0,
+1909,Asif Ali,18,27,2,2022,2022,Islamabad United,PSL,0,
+1910,BG McDonald,18,28,1,2012,2012,Melbourne Renegades,BBL,0,
+1911,C Gomez,18,38,0,2024,2024,Kandy Falcons,LPL,0,
+1912,CH Stobo,18,25,2,2024,2025,Sydney Sixers,BBL;T20 Blast,0,
+1913,CJ King,18,17,1,2025,2025,Durban's Super Giants,SA20,0,
+1914,CK Leopard,18,22,3,2020,2021,Central Districts,Super Smash,0,
+1915,CP Simpson,18,23,1,2011,2011,Melbourne Stars,BBL,0,
+1916,Chaitanya Bishnoi,18,25,1,2023,2023,San Francisco Unicorns,MLC,0,
+1917,D Elgar,18,20,1,2015,2015,Surrey,T20 Blast,0,
+1918,DB Ravi Teja,18,28,1,2008,2011,Deccan Chargers,IPL,18,Deccan Chargers
+1919,DK Butler,18,21,0,2006,2006,West Indies,T20I,0,
+1920,DL Maddy,18,26,3,2007,2007,England,T20I,0,
+1921,EP Thompson,18,17,1,2008,2008,New Zealand,T20I,0,
+1922,GJ Harte,18,20,1,2019,2019,Durham,T20 Blast,0,
+1923,GJ Snyman,18,28,0,2021,2026,MI Cape Town,SA20;T20I,0,
+1924,GL Walker,18,45,0,2015,2015,Melbourne Renegades,BBL,0,
+1925,HDJ Sixton,18,30,0,2026,2026,Otago,Super Smash,0,
+1926,HH Ramanayake,18,36,0,2020,2020,Colombo Kings,LPL,0,
+1927,Ifran Hossain,18,38,1,2020,2020,Cumilla Warriors,BPL,0,
+1928,Ishan Jayaratne,18,22,0,2021,2021,Kandy Warriors,LPL,0,
+1929,JK Denly,18,21,1,2026,2026,Kent,T20 Blast,0,
+1930,Jalaj S Saxena,18,27,0,2021,2021,Punjab Kings,IPL,18,Punjab Kings
+1931,Jalat Khan,18,38,1,2026,2026,Rawalpindiz,PSL,0,
+1932,KKV Perera,18,27,2,2022,2022,Dambulla Aura,LPL,0,
+1933,L Embuldeniya,18,15,0,2020,2020,Kandy Tuskers,LPL,0,
+1934,M Pushpakumara,18,27,1,2009,2009,Sri Lanka,T20I,0,
+1935,M Shahrukh Khan,18,28,1,2024,2025,Gujarat Titans,IPL,18,Gujarat Titans
+1936,M Zondeki,18,37,1,2006,2006,South Africa,T20I,0,
+1937,MA Leask,18,22,0,2017,2017,Somerset,T20 Blast,0,
+1938,MB Parmar,18,32,0,2010,2010,Kolkata Knight Riders,IPL,18,Kolkata Knight Riders
+1939,MJ Cosgrove,18,24,2,2013,2016,Leicestershire,T20 Blast;BBL,0,
+1940,MJ Guptill,18,27,0,2010,2019,Worcestershire,T20 Blast;T20I,0,
+1941,Muhammad Naeem,18,14,1,2025,2025,Lahore Qalandars,PSL,0,
+1942,PA Hitchcock,18,42,2,2008,2008,New Zealand,T20I,0,
+1943,PBB Rajapaksa,18,32,0,2020,2020,Galle Gladiators,LPL,0,
+1944,PTM Dabare,18,22,0,2022,2023,B-Love Kandy,LPL,0,
+1945,R Gibson,18,27,0,2015,2015,Yorkshire,T20 Blast,0,
+1946,RJ Hamilton-Brown,18,19,1,2014,2014,Sussex,T20 Blast,0,
+1947,RS Ghosh,18,24,1,2026,2026,Chennai Super Kings,IPL,18,Chennai Super Kings
+1948,RV Patel,18,20,0,2021,2021,Delhi Capitals,IPL,18,Delhi Capitals
+1949,Raunaq Kapur,18,41,1,2026,2026,Canterbury,Super Smash,0,
+1950,S Hicks,18,36,0,2018,2019,Otago,Super Smash,0,
+1951,S Pahal,18,15,0,2025,2025,Desert Vipers,ILT20,0,
+1952,S Sriram,18,49,0,2010,2011,Delhi Daredevils,IPL,18,Delhi Daredevils
+1953,SV Wiig,18,25,2,2025,2025,Texas Super Kings,MLC,0,
+1954,Saad Bin Zafar,18,31,0,2020,2020,St Lucia Zouks,CPL,0,
+1955,Saghir Khan,18,19,0,2025,2025,Sharjah Warriorz,ILT20,0,
+1956,Shamsur Rahman,18,30,1,2019,2020,Khulna Tigers,BPL,0,
+1957,Sohaibullah,18,25,0,2021,2021,Multan Sultans,PSL,0,
+1958,Sunny Gupta,18,45,0,2012,2012,Delhi Daredevils,IPL,18,Delhi Daredevils
+1959,TJ Bishop,18,25,1,2022,2022,Barbados Royals,CPL,0,
+1960,TK Patel,18,28,1,2017,2017,St Lucia Stars,CPL,0,
+1961,TP Milnes,18,29,0,2016,2016,Derbyshire,T20 Blast,0,
+1962,WT Root,18,37,0,2017,2018,Nottinghamshire,T20 Blast,0,
+1963,AJ Redmond,17,23,2,2009,2009,New Zealand,T20I,0,
+1964,N Wadhera,17,22,0,2024,2025,Punjab Kings,IPL,17,Punjab Kings
+1965,J Brown,16,44,0,2025,2025,Melbourne Renegades,BBL,0,
+1966,RK Singh,16,19,3,2024,2026,India,T20I,0,
+1967,S Rana,16,18,0,2011,2014,Royal Challengers Bangalore,IPL,16,Royal Challengers Bangalore
+1968,AK Perera,14,35,0,2013,2021,Kandy Warriors,LPL;T20I,0,
+1969,BS Dean,14,19,1,2013,2013,Sydney Thunder,BBL,0,
+1970,F du Plessis,14,19,0,2012,2012,South Africa,T20I;IPL,6,Chennai Super Kings
+1971,Mohammad Azab,14,21,0,2025,2025,Lahore Qalandars,PSL,0,
+1972,NE Bonner,14,16,0,2011,2011,West Indies,T20I,0,
+1973,HC Brook,13,24,1,2018,2020,Yorkshire,T20 Blast,0,
+1974,HD Ward,13,15,1,2022,2023,Sussex,T20 Blast,0,
+1975,LJ Evans,13,16,0,2014,2014,Warwickshire,T20 Blast,0,
+1976,MP Siboto,13,35,1,2023,2023,Joburg Super Kings,SA20,0,
+1977,Monu Kumar,13,16,0,2020,2020,Chennai Super Kings,IPL,13,Chennai Super Kings
+1978,RR Pawson,13,31,0,2023,2023,Sydney Thunder,BBL,0,
+1979,Sohaib Maqsood,13,19,0,2014,2019,Peshawar Zalmi,T20I;PSL,0,
+1980,Yasir Ali Chowdhury,13,22,0,2022,2023,Khulna Tigers,BPL,0,
+1981,AA Kazi,12,20,0,2011,2011,Royal Challengers Bangalore,IPL,12,Royal Challengers Bangalore
+1982,AH Miller,12,29,0,2024,2026,Northamptonshire,T20 Blast,0,
+1983,AM Foreman,12,24,1,2026,2026,Kent,T20 Blast,0,
+1984,AP O'Connor,12,16,1,2026,2026,Sydney Thunder,BBL,0,
+1985,Abu Hasim,12,8,0,2026,2026,Noakhali Express,BPL,0,
+1986,BJ Diamanti,12,19,0,2009,2009,New Zealand,T20I,0,
+1987,BJ Gibbon,12,24,0,2025,2025,Worcestershire,T20 Blast,0,
+1988,Bilal Asif,12,19,0,2018,2018,Lahore Qalandars,PSL,0,
+1989,CJ Borgas,12,33,0,2011,2013,Rangpur Riders,BBL;BPL,0,
+1990,DK Jacobs,12,34,0,2017,2017,Barbados Tridents,CPL,0,
+1991,FY Fazal,12,20,0,2010,2010,Rajasthan Royals,IPL,12,Rajasthan Royals
+1992,Fazle Mahmud,12,17,0,2016,2016,Barisal Bulls,BPL,0,
+1993,GA Stuurman,12,26,0,2021,2021,South Africa,T20I,0,
+1994,H Davids,12,10,1,2013,2013,South Africa,T20I,0,
+1995,I Manack,12,15,0,2023,2023,Paarl Royals,SA20,0,
+1996,J Minto,12,19,0,2026,2026,Durham,T20 Blast,0,
+1997,JCT Boyle,12,18,1,2025,2025,Central Districts,Super Smash,0,
+1998,JJ Bushnell,12,16,1,2023,2024,Durham,T20 Blast,0,
+1999,JJNP Bhula,12,17,0,2022,2022,Wellington,Super Smash,0,
+2000,JOI Campbell,12,20,1,2021,2021,Durham,T20 Blast,0,
+2001,JPA Taylor,12,34,1,2020,2020,Surrey,T20 Blast,0,
+2002,JW Wells,12,16,0,2013,2024,Melbourne Renegades,BBL,0,
+2003,L Doneathy,12,19,1,2021,2021,Durham,T20 Blast,0,
+2004,LPC Silva,12,25,1,2006,2008,Deccan Chargers,T20I;IPL,6,Deccan Chargers
+2005,LRPL Taylor,12,23,0,2009,2011,Rajasthan Royals,IPL,12,Rajasthan Royals
+2006,M Boast,12,34,0,2025,2025,Pretoria Capitals,SA20,0,
+2007,M Subasingha,12,27,0,2026,2026,Colombo Kaps,LPL,0,
+2008,MA Chambers,12,21,0,2014,2014,Northamptonshire,T20 Blast,0,
+2009,ME Hobden,12,36,0,2014,2014,Sussex,T20 Blast,0,
+2010,MR Day,12,23,0,2012,2012,Sydney Thunder,BBL,0,
+2011,MW Archer,12,15,0,2026,2026,Melbourne Renegades,BBL,0,
+2012,Mandeep Singh,12,26,0,2019,2019,Kings XI Punjab,IPL,12,Kings XI Punjab
+2013,Mohit Rathee,12,29,0,2023,2023,Punjab Kings,IPL,12,Punjab Kings
+2014,Musheer Khan,12,27,1,2025,2025,Punjab Kings,IPL,12,Punjab Kings
+2015,ND Pinner,12,21,0,2015,2015,Leicestershire,T20 Blast,0,
+2016,NJ Reardon,12,28,0,2013,2014,Adelaide Strikers,BBL,0,
+2017,OJ Newby,12,11,1,2014,2014,Essex,T20 Blast,0,
+2018,P Maneesha,12,35,0,2026,2026,Jaffna Kings,LPL,0,
+2019,P Rathnayake,12,11,2,2025,2025,Sri Lanka,T20I,0,
+2020,PR Veer,12,25,0,2026,2026,Chennai Super Kings,IPL,12,Chennai Super Kings
+2021,R Clinton,12,21,1,2024,2024,Otago,Super Smash,0,
+2022,R Sanjay Yadav,12,21,0,2022,2022,Mumbai Indians,IPL,12,Mumbai Indians
+2023,RH McDonald,12,20,1,2022,2022,Brisbane Heat,BBL,0,
+2024,RK Patel,12,19,1,2025,2026,Leicestershire,T20 Blast,0,
+2025,RR Bhatkal,12,35,0,2012,2012,Royal Challengers Bangalore,IPL,12,Royal Challengers Bangalore
+2026,RR Bose,12,24,0,2009,2009,Kings XI Punjab,IPL,12,Kings XI Punjab
+2027,RR Sarwan,12,10,2,2007,2007,West Indies,T20I,0,
+2028,S McGiffin,12,22,0,2022,2022,Brisbane Heat,BBL,0,
+2029,S Midhun,12,26,0,2019,2019,Rajasthan Royals,IPL,12,Rajasthan Royals
+2030,S Vidyut,12,21,1,2008,2008,Chennai Super Kings,IPL,12,Chennai Super Kings
+2031,SA Yadav,12,13,2,2014,2024,India,T20I;IPL,6,Kolkata Knight Riders
+2032,Saad Nasim,12,21,0,2014,2017,Quetta Gladiators,PSL;T20I,0,
+2033,T Kamungozi,12,17,0,2014,2014,Zimbabwe,T20I,0,
+2034,T Vijay,12,29,0,2026,2026,Delhi Capitals,IPL,12,Delhi Capitals
+2035,TA Copeland,12,16,0,2014,2014,Sydney Sixers,BBL,0,
+2036,TE Kane,12,17,0,2019,2019,Ireland,T20I,0,
+2037,TP Doropoulos,12,24,0,2012,2013,Wellington,BBL;Super Smash,0,
+2038,TW Gray,12,18,1,2024,2024,Sydney Thunder,BBL,0,
+2039,Taibur Rahman,12,12,1,2016,2016,Khulna Titans,BPL,0,
+2040,Tanveer Sikandar,12,29,0,2014,2014,Essex,T20 Blast,0,
+2041,Tapash Baisya,12,31,0,2013,2013,Rangpur Riders,BPL,0,
+2042,Tayyab Abbas [6b972d],12,14,0,2024,2024,Lahore Qalandars,PSL,0,
+2043,Uzair Khan,12,23,1,2025,2025,Gulf Giants,ILT20,0,
+2044,W Sanders,12,25,0,2022,2022,Hobart Hurricanes,BBL,0,
+2045,Waseem Muhammad,12,30,0,2023,2023,MI Emirates,ILT20,0,
+2046,Zia Shahzad,12,10,0,2024,2024,Texas Super Kings,MLC,0,
+2047,Zubaid Akbari,12,14,0,2026,2026,Dhaka Capitals,BPL,0,
+2048,Milind Kumar,11,22,0,2023,2026,Texas Super Kings,MLC,0,
+2049,H Richards,10,24,0,2025,2025,MI New York,MLC,0,
+2050,S Matsikenyeri,10,13,0,2010,2012,Zimbabwe,T20I,0,
+2051,Sachin Baby,10,8,2,2016,2016,Royal Challengers Bangalore,IPL,10,Royal Challengers Bangalore
+2052,Aftab Ahmed,8,22,0,2010,2013,Chittagong Kings,BPL;T20I,0,
+2053,Raza Ali Dar,8,18,0,2012,2012,Sylhet Royals,BPL,0,
+2054,SS Iyer,8,9,0,2022,2022,India,IPL;T20I,6,Kolkata Knight Riders
+2055,A Athanaze,7,15,0,2025,2025,West Indies,T20I,0,
+2056,Mansoor Amjad,7,2,3,2008,2008,Pakistan,T20I,0,
+2057,RA Wiggins,7,20,0,2017,2017,Barbados Tridents,CPL,0,
+2058,Sameer Minhas,7,8,0,2026,2026,Islamabad United,PSL,0,
+2059,YBK Jaiswal,7,17,0,2022,2023,India,T20I;IPL,1,Rajasthan Royals
+2060,A Gqamane,6,12,0,2023,2023,Sunrisers Eastern Cape,SA20,0,
+2061,AJ Pienaar,6,22,0,2023,2023,Washington Freedom,MLC,0,
+2062,AM Rahane,6,5,1,2009,2009,Mumbai Indians,IPL,6,Mumbai Indians
+2063,AMA Dewar,6,10,0,2013,2013,Jamaica Tallawahs,CPL,0,
+2064,AR Keath,6,27,0,2013,2013,Melbourne Stars,BBL,0,
+2065,Aamer Azmat,6,2,0,2022,2022,Multan Sultans,PSL,0,
+2066,Ahsan Ali,6,9,1,2019,2019,Quetta Gladiators,PSL,0,
+2067,Aman Hakim Khan,6,13,0,2022,2022,Kolkata Knight Riders,IPL,6,Kolkata Knight Riders
+2068,Anuj Dal,6,8,0,2020,2020,Derbyshire,T20 Blast,0,
+2069,B Chipli,6,20,0,2011,2011,Deccan Chargers,IPL,6,Deccan Chargers
+2070,BB McCullum,6,12,0,2017,2017,Lahore Qalandars,PSL,0,
+2071,BJ Rohrer,6,11,0,2013,2013,Delhi Daredevils,IPL,6,Delhi Daredevils
+2072,BS Makhanya,6,9,0,2025,2025,Joburg Super Kings,SA20,0,
+2073,C Ganapathy,6,13,0,2010,2010,Chennai Super Kings,IPL,6,Chennai Super Kings
+2074,CAK Walton,6,6,0,2023,2023,Trinbago Knight Riders,CPL,0,
+2075,CJ Taylor,6,19,0,2016,2016,Essex,T20 Blast,0,
+2076,CJM Sabburg,6,5,0,2014,2014,Brisbane Heat,BBL,0,
+2077,CK Tshuma,6,9,0,2020,2020,Zimbabwe,T20I,0,
+2078,CS MacLeod,6,6,0,2015,2015,Durham,T20 Blast,0,
+2079,DPMD Jayawardene,6,8,0,2006,2006,Sri Lanka,T20I,0,
+2080,DR Flynn,6,7,0,2008,2008,New Zealand,T20I,0,
+2081,FH Allen,6,8,0,2021,2021,Wellington,Super Smash,0,
+2082,H Klaasen,6,14,0,2020,2020,South Africa,T20I,0,
+2083,Hamidullah Qadri,6,11,0,2017,2017,Derbyshire,T20 Blast,0,
+2084,I Kaia,6,4,0,2023,2023,Zimbabwe,T20I,0,
+2085,I Malhotra,6,23,0,2011,2011,Deccan Chargers,IPL,6,Deccan Chargers
+2086,J Banton,6,6,1,2022,2022,Worcestershire,T20 Blast,0,
+2087,J Fraser-McGurk,6,10,0,2021,2021,Melbourne Renegades,BBL,0,
+2088,J McAllister,6,4,1,2023,2023,St Lucia Kings,CPL,0,
+2089,JA Foo,6,16,0,2017,2017,Jamaica Tallawahs,CPL,0,
+2090,JD Campbell,6,1,0,2019,2019,West Indies,T20I,0,
+2091,JF Mooney,6,14,0,2012,2012,Ireland,T20I,0,
+2092,JJ Roy,6,16,0,2014,2014,Surrey,T20 Blast,0,
+2093,JJ Weatherley,6,8,0,2016,2016,Hampshire,T20 Blast,0,
+2094,JK Masara,6,5,0,2022,2022,Zimbabwe,T20I,0,
+2095,JN Snape,6,12,0,2007,2007,England,T20I,0,
+2096,K Magram,6,12,0,2020,2020,Guyana Amazon Warriors,CPL,0,
+2097,K Mishara,6,10,0,2025,2025,Sri Lanka,T20I,0,
+2098,KJ Harding,6,10,0,2020,2020,Barbados Tridents,CPL,0,
+2099,KMC Bandara,6,11,0,2016,2016,Sri Lanka,T20I,0,
+2100,KR Smith,6,7,0,2017,2017,Adelaide Strikers,BBL,0,
+2101,LA Carseldine,6,5,1,2009,2009,Rajasthan Royals,IPL,6,Rajasthan Royals
+2102,LN Malinga,6,5,0,2022,2022,Galle Gladiators,LPL,0,
+2103,MB McEwan,6,17,0,2017,2017,Auckland,Super Smash,0,
+2104,MDE Holden,6,12,0,2018,2018,Middlesex,T20 Blast,0,
+2105,MEK Hussey,6,5,0,2009,2009,Australia,T20I,0,
+2106,MG Booth,6,10,1,2024,2024,Birmingham Bears,T20 Blast,0,
+2107,MJ Lamb,6,9,0,2021,2021,Birmingham Bears,T20 Blast,0,
+2108,MW Tromp,6,18,0,2025,2025,Los Angeles Knight Riders,MLC,0,
+2109,Mahfuzur Rahman Rabby,6,27,0,2025,2025,Khulna Tigers,BPL,0,
+2110,OJ White,6,14,0,2026,2026,Northern Districts,Super Smash,0,
+2111,P Prasanth,6,18,0,2011,2011,Kochi Tuskers Kerala,IPL,6,Kochi Tuskers Kerala
+2112,PC Connell,6,14,0,2009,2009,Ireland,T20I,0,
+2113,RA Clarke,6,16,0,2026,2026,Barbados Tridents,CPL,0,
+2114,RA Shaikh,6,11,0,2009,2009,Mumbai Indians,IPL,6,Mumbai Indians
+2115,RA Tripathi,6,12,0,2017,2017,Rising Pune Supergiant,IPL,6,Rising Pune Supergiant
+2116,RJ Gibson,6,10,0,2021,2021,Adelaide Strikers,BBL,0,
+2117,RJ Kirtley,6,17,0,2007,2007,England,T20I,0,
+2118,RN Lewis,6,9,0,2008,2008,West Indies,T20I,0,
+2119,RP Jones,6,8,0,2021,2021,Lancashire,T20 Blast,0,
+2120,RS Gavaskar,6,8,0,2010,2010,Kolkata Knight Riders,IPL,6,Kolkata Knight Riders
+2121,Robiul Islam,6,13,0,2013,2013,Bangladesh,T20I,0,
+2122,S Dadswell,6,8,0,2023,2023,Lahore Qalandars,PSL,0,
+2123,SD Heazlett,6,15,0,2022,2022,Brisbane Heat,BBL,0,
+2124,SM Katich,6,15,0,2013,2013,Duronto Rajshahi,BPL,0,
+2125,SP Krishnamurthi,6,9,0,2025,2025,MI Emirates,ILT20,0,
+2126,SS Mundhe,6,5,1,2011,2011,Pune Warriors,IPL,6,Pune Warriors
+2127,Salman Hossain,6,8,0,2023,2023,Fortune Barishal,BPL,0,
+2128,Sammu Ashan,6,5,0,2021,2021,Jaffna Kings,LPL,0,
+2129,T Webster,6,9,0,2020,2020,Trinbago Knight Riders,CPL,0,
+2130,TA Willett,6,11,0,2014,2014,St Lucia Zouks,CPL,0,
+2131,TC Moore,6,10,0,2014,2014,Essex,T20 Blast,0,
+2132,TF van Woerkom,6,9,0,2023,2023,Ireland,T20I,0,
+2133,TP Alsop,6,8,0,2026,2026,Sussex,T20 Blast,0,
+2134,Talha Jubair,6,16,0,2012,2012,Sylhet Royals,BPL,0,
+2135,Y Gnaneswara Rao,6,7,0,2011,2011,Kochi Tuskers Kerala,IPL,6,Kochi Tuskers Kerala
+2136,Yasir Mohammad,6,20,0,2025,2025,Washington Freedom,MLC,0,
+2137,Zawar Farid,6,11,0,2023,2023,Abu Dhabi Knight Riders,ILT20,0,
+2138,Nabi Gul,5,4,0,2019,2019,Peshawar Zalmi,PSL,0,
+2139,Nilansh Keswani,5,9,0,2024,2024,Sharjah Warriors,ILT20,0,
+2140,RJ Alimohamed,5,12,0,2026,2026,Guyana Amazon Warriors,CPL,0,
+2141,LG Pretorius,4,11,0,2026,2026,Paarl Royals,SA20,0,
+2142,Sarfraz Ahmed,4,6,0,2018,2018,Quetta Gladiators,PSL,0,
+2143,G Wade,3,5,0,2018,2018,Northamptonshire,T20 Blast,0,
+2144,Aryan Lakra,2,8,0,2024,2024,Desert Vipers,ILT20,0,
+2145,SN Khan,2,6,0,2019,2019,Kings XI Punjab,IPL,2,Kings XI Punjab
+2146,AC Gilchrist,1,0,1,2013,2013,Kings XI Punjab,IPL,1,Kings XI Punjab
+2147,Atharva Taide,1,4,0,2024,2024,Punjab Kings,IPL,1,Punjab Kings
+2148,Awais Zia,1,4,0,2019,2019,Karachi Kings,PSL,0,
+2149,BKG Mendis,1,0,0,2020,2020,Kandy Tuskers,LPL,0,
+2150,D Kalupahana,1,6,0,2026,2026,Galle Gallants,LPL,0,
+2151,DA Warner,1,1,0,2020,2020,Sunrisers Hyderabad,IPL,1,Sunrisers Hyderabad
+2152,Ishan Kishan,1,4,0,2025,2025,Sunrisers Hyderabad,IPL,1,Sunrisers Hyderabad
+2153,JTA Burnham,1,0,0,2017,2017,Durham,T20 Blast,0,
+2154,KA Anderson,1,2,0,2026,2026,Barbados Tridents,CPL,0,
+2155,Sohail Akhtar,1,0,0,2019,2019,Lahore Qalandars,PSL,0,
+2156,TGR Clark,1,4,0,2025,2025,Sussex,T20 Blast,0,
