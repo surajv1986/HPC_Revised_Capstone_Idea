@@ -132,7 +132,7 @@ c.push(P("Each configuration of the core study ran one warm-up and five timed tr
 
 // ------------------------------------------------------------------ 4
 c.push(H1("4. Core results"));
-c.push(P("Sections 4.1 to 4.3 report the frozen campaign on the Kaggle host with two Tesla T4s. Section 4.4 repeats the single-GPU part on the workstation."));
+c.push(P("Sections 4.1 to 4.3 report the frozen campaign of 13 November on the Kaggle host with two Tesla T4s. Section 4.4 compares it with two earlier Kaggle sessions. Section 4.5 repeats the single-GPU part on the workstation."));
 c.push(P("At N = 2048 the serial loop took 68.73 s. One T4 running the tiled kernel returned the same product in 30.8 ms including copies, 2,229 times faster than this serial loop. At N = 256 the same ratio was 88. The ratio grows with N because the serial loop slows down faster than N³: its throughput falls from 1.27 GFLOP/s at N = 256 to 0.25 GFLOP/s at N = 2048 as B stops fitting in cache."));
 c.push(...FIGURE("fig01_core_runtime.png", "Figure 1. Median time per product on the Kaggle host. CPU lines measure compute only. GPU lines include both input copies and the output copy. Bars span the first and third quartiles. Both axes are logarithmic."));
 c.push(H2("4.1 OpenMP on four logical CPUs"));
@@ -142,7 +142,7 @@ c.push(...TABLE([10, 18, 18, 18, 18, 18], ["N", "Serial", "2 threads", "4 thread
   ["1024", "3,067.44 ms", "1,288.90 ms", "4,583.02 ms", "0.67×", "16.7%"],
   ["2048", "68,730.66 ms", "42,641.32 ms", "41,244.24 ms", "1.67×", "41.7%"],
 ], "Table 3. Median CPU compute time on the Kaggle host. The configured 8-thread run exceeded the 4 CPUs allowed and was dropped."));
-c.push(P("Threads helped most at N = 512. At N = 1024 two threads were fastest and four threads were slower than serial. The IQR of that four-thread run was 91 ms against a 3,294 ms gap to the two-thread median, so the slowdown is not noise. This session collected no CPU counters, so we cannot say whether cache conflicts, memory bandwidth or the scheduling of four threads on shared virtual CPUs caused it. Section 5 shows that the loop order of this baseline limits it far more than the thread count does."));
+c.push(P("Threads helped most at N = 512. At N = 1024 two threads were fastest and four threads were slower than serial. The IQR of that four-thread run was 91 ms against a 3,294 ms gap to the two-thread median, so the slowdown is not noise, and it recurred in two earlier sessions (Section 4.4). This session collected no CPU counters, so we cannot say whether cache conflicts, memory bandwidth or the scheduling of four threads on shared virtual CPUs caused it. Section 5 shows that the loop order of this baseline limits it far more than the thread count does."));
 c.push(H2("4.2 Shared-memory tiling on one T4"));
 c.push(...TABLE([10, 22, 22, 22, 24], ["N", "Basic kernel", "Tiled kernel", "Basic / tiled", "Tiled throughput"], [
   ["256", "0.150 ms", "0.067 ms", "2.25×", "503 GFLOP/s"],
@@ -151,7 +151,7 @@ c.push(...TABLE([10, 22, 22, 22, 24], ["N", "Basic kernel", "Tiled kernel", "Bas
   ["2048", "31.706 ms", "18.875 ms", "1.68×", "910 GFLOP/s"],
 ], "Table 4. Median resident kernel time over five CUDA-event measurements."));
 c.push(P("The two kernels ran on the same GPU with the same inputs and acceptance test. The only change was staging operands in shared memory. Tiling won at every size and saved 12.8 ms per product at N = 2048. With copies included the gain at that size was 1.49× (46.05 ms to 30.84 ms), because the copies cost the same for both kernels."));
-c.push(P("In a simple load-count model the basic kernel performs 0.25 FLOP per byte loaded from global memory, and the tiled kernel 3.98 at N = 2048, sixteen times more. The measured gain is 1.5–2.3×, far below sixteen. Caches already absorb part of the basic kernel's repeated reads, and the tiled kernel pays for two synchronisations per tile step. Kaggle denied the hardware-counter access that Nsight Compute needs, so physical memory traffic was not measured on the T4. Section 4.5 measures it on another GPU."));
+c.push(P("In a simple load-count model the basic kernel performs 0.25 FLOP per byte loaded from global memory, and the tiled kernel 3.98 at N = 2048, sixteen times more. The measured gain is 1.5–2.3×, far below sixteen. Caches already absorb part of the basic kernel's repeated reads, and the tiled kernel pays for two synchronisations per tile step. Kaggle denied the hardware-counter access that Nsight Compute needs, so physical memory traffic was not measured on the T4. Section 4.6 measures it on another GPU."));
 c.push(...FIGURE("fig02_core_speedups.png", "Figure 2. Speed-ups within the Kaggle session. Left: serial time divided by OpenMP time. Middle: basic kernel time divided by tiled kernel time. Right: one-T4 time divided by two-T4 time, for resident inputs and with copies. Values above 1 favour the optimisation."));
 c.push(H2("4.3 When a second GPU helps"));
 c.push(...TABLE([10, 26, 14, 30, 14], ["N", "Resident, 1 T4 / 2 T4s", "Speed-up", "With copies, 1 T4 / 2 T4s", "Speed-up"], [
@@ -160,24 +160,43 @@ c.push(...TABLE([10, 26, 14, 30, 14], ["N", "Resident, 1 T4 / 2 T4s", "Speed-up"
   ["1024", "3.945 / 2.144 ms", "1.84×", "6.541 / 4.035 ms", "1.62×"],
   ["2048", "18.888 / 22.340 ms", "0.85×", "30.838 / 29.753 ms", "1.04×"],
 ], "Table 5. Host time from dispatch until all output rows are complete."));
-c.push(P("Two T4s reached 1.84× at N = 1024, which is 92% efficiency. At N = 256 the work is too small to repay the coordination. At N = 2048 the two devices finished their halves in 8.9 ms and 22.2 ms, and the slower one had an IQR of 7.3 ms against 0.4 ms for a single T4. The host has to wait for the slower device, so an equal split of rows did not give an equal split of time. The timings identify the slow device and do not explain it."));
+c.push(P("Two T4s reached 1.84× at N = 1024, which is 92% efficiency. At N = 256 the work is too small to repay the coordination. At N = 2048 the two devices finished their halves in 8.9 ms and 22.2 ms, and the slower one had an IQR of 7.3 ms against 0.4 ms for a single T4. The host has to wait for the slower device, so an equal split of rows did not give an equal split of time. The timings identify the slow device and do not explain it. An earlier session gave a different result at this size (Section 4.4)."));
 c.push(P("Nsight Systems traced one two-GPU operation at N = 256. Each T4 received two input copies and returned one output copy, 1 MiB in total, of which 256 KiB is the second copy of B. The two kernels took 45 µs and 61 µs and did not overlap: the second started 584 µs after the first ended. At this size the devices effectively ran in sequence. No trace was captured at N = 1024, so overlap at the size where two devices helped remains unmeasured. A separate acceptance job on the same source passed 21 Compute Sanitizer checks."));
 
-c.push(H2("4.4 The core study repeated on the workstation"));
+c.push(H2("4.4 Consistency across three Kaggle sessions"));
+c.push(P("The same configurations had been run in two earlier Kaggle sessions on 7 November, one with a single T4 and one with two. Only their summary tables were kept; the raw trials, validation records and profiler captures are not available, so they are not verified evidence. They are still useful as a check on which results repeat (Table 6)."));
+c.push(...TABLE([40, 20, 20, 20], ["Result", "7 Nov, one T4", "7 Nov, two T4s", "13 Nov (reported)"], [
+  ["Serial, N = 1024", "3,063 ms", "3,047 ms", "3,067 ms"],
+  ["OpenMP 4 threads, N = 1024", "4,413 ms", "4,598 ms", "4,583 ms"],
+  ["Serial, N = 2048", "67.3 s", "88.3 s", "68.7 s"],
+  ["Basic kernel, N = 1024", "9.255 ms", "7.854 ms", "6.352 ms"],
+  ["Tiled kernel, N = 1024", "4.299 ms", "3.687 ms", "3.934 ms"],
+  ["Basic / tiled kernel, N = 256", "2.55×", "2.32×", "2.25×"],
+  ["Basic / tiled kernel, N = 512", "2.19×", "2.00×", "1.51×"],
+  ["Basic / tiled kernel, N = 1024", "2.15×", "2.13×", "1.61×"],
+  ["Basic / tiled kernel, N = 2048", "1.68×", "1.78×", "1.68×"],
+  ["Two T4s vs one, with copies, N = 1024", "not run", "1.35×", "1.62×"],
+  ["Two T4s vs one, with copies, N = 2048", "not run", "1.33×", "1.04×"],
+], "Table 6. Medians from three Kaggle sessions with the same configuration. The 7 November columns come from retained summaries in docs/figures_1gpu and docs/figures_2gpu without raw evidence."));
+c.push(P("Three things follow. First, the four-thread slowdown at N = 1024 appeared in every session, at 4.4 to 4.6 s against a serial time near 3.05 s. It is a property of this loop on that host and not an accident of one run."));
+c.push(P("Second, the size of the tiling gain depends on the session. The tiled kernel won in every case, but the ratio ranged from 1.5× to 2.5×. The tiled kernel itself varied by up to 17% between sessions at N = 1024, while the basic kernel varied by 46%. A ratio taken from one session should be read with that spread in mind."));
+c.push(P("Third, the two-GPU result at N = 2048 did not repeat: 1.33× in the earlier session and 1.04× in the reported one. Absolute times also moved, with the serial loop at N = 2048 taking 88 s in one session against 67 to 69 s in the others. Kaggle assigns hardware per session, and these differences set a floor on how finely its timings can be compared."));
+
+c.push(H2("4.5 The core study repeated on the workstation"));
 c.push(P("On 3 December the same source and configuration were run on the Ryzen 9 7900X and RTX 5060 Ti that host the applications. All 36 independent checks and all 140 trials of 28 configurations passed, with the same numerical errors as on Kaggle. The two-GPU variant was excluded because the machine has one GPU. Here the full thread sweep of 1 to 8 was available."));
 c.push(...TABLE([9, 15, 15, 15, 15, 15, 16], ["N", "Serial", "8 threads", "8-thread speed-up", "Basic kernel", "Tiled kernel", "Tiled with copies"], [
   ["256", "9.50 ms", "1.88 ms", "5.06×", "0.072 ms", "0.071 ms", "0.313 ms"],
   ["512", "164.28 ms", "25.80 ms", "6.37×", "0.232 ms", "0.193 ms", "0.864 ms"],
   ["1024", "2,539.55 ms", "347.83 ms", "7.30×", "1.519 ms", "1.348 ms", "3.400 ms"],
   ["2048", "41,825.25 ms", "6,048.82 ms", "6.91×", "12.803 ms", "9.244 ms", "16.902 ms"],
-], "Table 6. Median times on the workstation (GCC 10.5, CUDA 13.4, WSL2), five trials each."));
+], "Table 7. Median times on the workstation (GCC 10.5, CUDA 13.4, WSL2), five trials each."));
 c.push(...FIGURE("fig17_ws_core.png", "Figure 3. Left: OpenMP speed-up of the ijk loop on the workstation. Middle: basic kernel time divided by tiled kernel time on the T4 and on the RTX 5060 Ti. Right: resident kernel throughput of both kernels on the RTX 5060 Ti."));
 c.push(P("Two results differ from Kaggle. First, OpenMP scaled almost linearly on physical cores: 7.3× on eight threads at N = 1024 (91% efficiency) and 6.9× at N = 2048. The four-thread slowdown seen on Kaggle at N = 1024 did not appear, which points to that host's four shared virtual CPUs and not to the code. Even so, eight threads on the ijk loop at N = 2048 took 6.0 s, slower than one thread of the interchanged loop on the Colab host (1.5 s)."));
 c.push(P("Second, shared-memory tiling gained much less on the newer GPU: 1.01× to 1.39× against 1.51× to 2.25× on the T4. The basic kernel already runs at 1.2–1.4 TFLOP/s here from N = 512 upward, so the repeated global-memory reads that tiling removes cost less on this card. With copies included the tiled kernel was slower than the basic one up to N = 1024 (3.40 ms against 2.69 ms) and faster only at N = 2048 (16.9 ms against 19.2 ms). The two scopes are separate executions run in a fixed order, and we cannot explain that reversal from the timings alone."));
-c.push(P("A complete tiled offload at N = 2048 was 2,475 times faster than the serial loop on this machine and 358 times faster than eight OpenMP threads. Nsight Systems traced one operation per kernel at N = 1024: two uploads of 4 MiB each took 0.54–0.58 ms in total and the 4 MiB download 0.31–0.37 ms, so copies are of the same order as the 1.1–1.7 ms kernel. Compute Sanitizer cannot attach through the WSL2 driver. Nsight Compute did run on this host, and Section 4.5 reports its counters."));
+c.push(P("A complete tiled offload at N = 2048 was 2,475 times faster than the serial loop on this machine and 358 times faster than eight OpenMP threads. Nsight Systems traced one operation per kernel at N = 1024: two uploads of 4 MiB each took 0.54–0.58 ms in total and the 4 MiB download 0.31–0.37 ms, so copies are of the same order as the 1.1–1.7 ms kernel. Compute Sanitizer cannot attach through the WSL2 driver. Nsight Compute did run on this host, and Section 4.6 reports its counters."));
 
-c.push(H2("4.5 Hardware counters for the two kernels"));
-c.push(P("Nsight Compute profiled one launch of each kernel at N = 1024 on the RTX 5060 Ti. This is the only measurement of cache behaviour and occupancy on a GPU in the project (Table 7)."));
+c.push(H2("4.6 Hardware counters for the two kernels"));
+c.push(P("Nsight Compute profiled one launch of each kernel at N = 1024 on the RTX 5060 Ti. This is the only measurement of cache behaviour and occupancy on a GPU in the project (Table 8)."));
 c.push(...TABLE([46, 27, 27], ["Counter at N = 1024", "Basic kernel", "Tiled kernel"], [
   ["Kernel duration under the profiler", "1.437 ms", "1.077 ms"],
   ["Achieved occupancy", "98.3%", "97.9%"],
@@ -189,7 +208,7 @@ c.push(...TABLE([46, 27, 27], ["Counter at N = 1024", "Basic kernel", "Tiled ker
   ["DRAM throughput, share of peak", "1.4%", "2.6%"],
   ["Compute throughput, share of peak", "95.7%", "96.0%"],
   ["DRAM bytes read and written", "not reported on this device", "not reported on this device"],
-], "Table 7. Nsight Compute counters on the RTX 5060 Ti, one profiled launch per kernel, 4,096 blocks of 256 threads on 36 multiprocessors."));
+], "Table 8. Nsight Compute counters on the RTX 5060 Ti, one profiled launch per kernel, 4,096 blocks of 256 threads on 36 multiprocessors."));
 c.push(P("Three points follow. First, both kernels ran at full occupancy, about 47 of 48 possible warps per multiprocessor, so occupancy does not separate them at this tile width."));
 c.push(P("Second, the two kernels moved almost exactly the same amount of data through the L2 cache: 509 MB and 510 MB. The load-count model of Section 4.2 predicts 537 MB for the tiled kernel (2N³ loads of 4 bytes, divided by the tile width of 16), close to the measurement. For the basic kernel it predicts 8.6 GB, seventeen times more than was measured. The basic kernel's L1 cache answered 88% of its loads, which left it with the same L2 traffic that explicit tiling achieves. Measured at the L2 cache, both kernels perform about 4.2 FLOP per byte."));
 c.push(P("Third, DRAM was almost idle. The L2 hit rate was 98% for both kernels and DRAM throughput was 1–3% of its peak, so at N = 1024 the three matrices (12 MiB in total) were served from the L2 cache and neither kernel was limited by memory bandwidth. This is consistent with the small tiling gain on this card. The remaining difference, 1.33× under the profiler, comes from reading operands out of shared memory in place of L1 cache lookups, while both kernels keep the multiprocessors' memory pipeline about 96% busy."));
@@ -197,12 +216,12 @@ c.push(P("These counters cover one size and one launch per kernel. The largest t
 
 // ------------------------------------------------------------------ 5
 c.push(H1("5. CPU follow-up: loop order, blocking and threads"));
-c.push(P("The serial baseline reads B by columns. This experiment kept the matrices, precision and arithmetic fixed and changed only the order in which memory is visited. It ran natively on the Core i7-12700H with one thread per performance core, in two sweeps of five trials with the second sweep in reverse order. Table 8 reports the median of all ten trials. All 180 full-matrix checks passed."));
+c.push(P("The serial baseline reads B by columns. This experiment kept the matrices, precision and arithmetic fixed and changed only the order in which memory is visited. It ran natively on the Core i7-12700H with one thread per performance core, in two sweeps of five trials with the second sweep in reverse order. Table 9 reports the median of all ten trials. All 180 full-matrix checks passed."));
 c.push(...TABLE([10, 15, 15, 15, 15, 15, 15], ["N", "ijk", "ikj", "Blocked 32", "Blocked 64", "Blocked 128", "ikj, 6 threads"], [
   ["256", "13.02", "2.53", "2.06", "2.00", "1.99", "0.80"],
   ["512", "182.92", "20.32", "22.82", "20.49", "17.29", "8.16"],
   ["1024", "3,467.30", "148.64", "176.04", "142.93", "138.72", "31.95"],
-], "Table 8. Median time in milliseconds on the Core i7-12700H. The first five columns use one thread."));
+], "Table 9. Median time in milliseconds on the Core i7-12700H. The first five columns use one thread."));
 c.push(...FIGURE("fig03_cpu_locality.png", "Figure 4. Left: one-thread time for three loop structures. Right: OpenMP speed-up at N = 1024, each line relative to its own serial run. The ijk line exceeds the ideal at 2 and 4 threads because the one-thread OpenMP build of ijk (2,782 ms) was itself faster than the serial build (3,467 ms)."));
 c.push(P("Interchanging the two inner loops cut the serial time at N = 1024 from 3,467 ms to 149 ms, a factor of 23.3, with no extra memory and no threads. Six threads on the original ijk loop gave 5.3× (650 ms), which is still 4.4 times slower than serial ikj. Six threads on ikj reached 31.95 ms, 4.65× over serial ikj and 108× over the original baseline. Fixing the access pattern first and then adding threads gave both gains."));
 c.push(P("Blocking helped less than expected. At N = 1024 the best block size (128) was 7% faster than plain ikj on one thread, and block 32 was slower. With six threads plain ikj was the fastest variant. The ikj loop is already sequential in B and C, so hardware prefetching does much of what blocking would do at these sizes."));
@@ -219,7 +238,7 @@ c.push(...TABLE([10, 15, 15, 15, 15, 15, 15], ["N", "ijk", "ikj", "Blocked 64", 
   ["512", "81.22", "8.04", "11.79", "9.76", "2.86", "2.07"],
   ["1024", "1,078.75", "60.24", "102.81", "83.18", "19.69", "15.18"],
   ["2048", "11,316.65", "527.53", "905.89", "809.77", "173.18", "128.03"],
-], "Table 9. Median time in milliseconds on the Apple M5, three trials each. The first four columns use one thread."));
+], "Table 10. Median time in milliseconds on the Apple M5, three trials each. The first four columns use one thread."));
 c.push(...FIGURE("fig18_m5_locality.png", "Figure 6. Left: one-thread time for three loop structures on the Apple M5. Right: OpenMP speed-up at N = 2048, each line relative to its own serial run."));
 c.push(P("The loop-order result holds on a different architecture and compiler. Interchange alone gave 8.8× at N = 256, 17.9× at N = 1024 and 21.5× at N = 2048. Blocking did not help here: from N = 512 upward every block size was slower than plain ikj, by 21% to 54% for block 128."));
 c.push(P("Threads on the original ijk loop behaved badly at N = 2048. Two threads were slower than one (13.2 s against 11.3 s) and eight threads reached only 2.8×. The three trials of each agree closely, so the effect is repeatable, but no counters were collected to explain it. Threads on the ikj loop reached 3.0× on four threads and 4.1× on eight, 128 ms in total and 88 times faster than the serial ijk loop."));
@@ -241,8 +260,8 @@ c.push(...TABLE([10, 22, 22, 22, 24], ["N", "With host copies", "Resident FP32",
   ["1024", "2.684 ms", "0.252 ms", "0.196 ms", "8.53 TFLOP/s"],
   ["2048", "7.526 ms", "0.872 ms", "0.277 ms", "19.7 TFLOP/s"],
   ["4096", "31.050 ms", "4.736 ms", "0.962 ms", "29.0 TFLOP/s"],
-], "Table 10. TPU v5 lite, one chip. FP32 uses the highest-precision setting."));
-c.push(P("Three observations follow from Table 10 and Figure 8.", { keepNext: true }));
+], "Table 11. TPU v5 lite, one chip. FP32 uses the highest-precision setting."));
+c.push(P("Three observations follow from Table 11 and Figure 8.", { keepNext: true }));
 c.push(B("**Small products are bound by dispatch.** Resident time stays near 0.2 ms from N = 256 to 1,024 while the work grows 64-fold. Below roughly N = 1024 the call overhead dominates, and throughput figures at those sizes describe the software path."));
 c.push(B("**Copies dominate the complete operation.** At N = 4096 the product with host copies took 31.1 ms and the resident product 4.7 ms, about 15% of it. The complete operation moves 128 MiB of inputs and 64 MiB of output through the host. At N = 2048 the complete TPU operation was still 32 times faster than the best CPU run on that host (7.5 ms against 243 ms)."));
 c.push(B("**bfloat16 is faster and is a different computation.** At N = 4096 bfloat16 took 0.96 ms, about 143 TFLOP/s, five times the FP32 rate. Its relative Frobenius error was 2.7 × 10⁻³ and its largest elementwise error 0.39. The default precision mode gave 2.1 × 10⁻³. Neither would pass the tolerance applied to the C++ and CUDA kernels. Only the highest-precision FP32 mode is numerically comparable, with errors of 6.6 × 10⁻⁸ to 2.4 × 10⁻⁷."));
@@ -260,7 +279,7 @@ c.push(...TABLE([34, 16, 16, 17, 17], ["Level", "GEMM", "Full refresh", "GEMM ra
   ["L3 OpenMP + SIMD, 16 threads", "150.7 ms", "220.9 ms", "240 GFLOP/s", "344×"],
   ["L4 CUDA register-tiled, with copies", "19.3 ms", "89.4 ms", "1,877 GFLOP/s", "2,690×"],
   ["L5 CUDA symmetric, with copies", "10.2 ms", "66.7 ms", "3,547 GFLOP/s", "5,084×"],
-], "Table 11. Default lens on the Ryzen 9 7900X and RTX 5060 Ti, median of five. L1–L5 reported zero relative error against L0. The L5 rate counts the full 36.2 GFLOP although L5 computes about half of it."));
+], "Table 12. Default lens on the Ryzen 9 7900X and RTX 5060 Ti, median of five. L1–L5 reported zero relative error against L0. The L5 rate counts the full 36.2 GFLOP although L5 computes about half of it."));
 c.push(...FIGURE("fig08_ipl_ladder.png", "Figure 10. Left: full refresh time by level, CPU levels in blue and GPU levels in orange, against the 1 s and 0.1 s response limits. Right: CUDA-event split of one GPU GEMM call with pageable and with pinned host memory."));
 c.push(P("The ladder repeats the findings of the square-matrix study on a real workload. Loop interchange alone gave 33×. Cache tiling added almost nothing on one core. Threads and SIMD brought the refresh under 1 s, and the GPU brought it under 0.1 s."));
 c.push(P("L4 uses a 64 × 64 shared-memory tile and computes a 4 × 4 group of outputs per thread, so each value read from shared memory feeds several accumulators held in registers. Its kernel alone runs at 4.5 TFLOP/s, yet more than half of the 19.3 ms call is copying. L5 uses the symmetry of S = X Xᵀ: it copies only X, reads the right-hand tile from X itself, and computes only tiles on or above the diagonal. That halves both the upload (9.7 ms to 4.6 ms) and the kernel time (8.0 ms to 4.3 ms). Pinned host memory halves the upload again, giving a 7.4 ms call."));
@@ -271,11 +290,11 @@ c.push(P("With L5, seven of the eight preset lenses refresh within 0.1 s, includ
 
 c.push(H2("8.1 The war-room page"));
 c.push(P("The engine's output feeds a self-contained web page for use in the auction room (Figure 12). The analyst picks the player just lost, chooses which lenses must agree, and filters by origin, IPL experience and last season played. Candidates are ranked by their summed cosine similarity across the selected lenses, and the coloured cells show each candidate's rank within each lens. Marking a player as bought or gone removes him from all later shortlists."));
-c.push(...FIGURE("fig15_ui_war_room.png", "Figure 12. The auction war-room page with one target selected and four lenses required to agree. The refresh times shown on the lens chips are from the page build of 28 November and predate the improvements reported in Table 11.", 5.0));
+c.push(...FIGURE("fig15_ui_war_room.png", "Figure 12. The auction war-room page with one target selected and four lenses required to agree. The refresh times shown on the lens chips are from the page build of 28 November and predate the improvements reported in Table 12.", 5.0));
 c.push(H2("8.2 Where the refresh time goes"));
 c.push(...FIGURE("fig14_ipl_stages_tiles.png", "Figure 13. Left: stages of one refresh for the three fastest levels; the non-GEMM stages were measured once in this run and are shared by all levels. Right: L3 GEMM time for each of 48 cache-tile shapes, grouped by tile length along the inner loop."));
 c.push(P("With sixteen CPU threads the product is 68% of the refresh (150.7 of 220.9 ms). With L5 it is 15% (10.2 of 66.7 ms), and building the fingerprints is 73% (48.8 ms). Further GPU work on the product would now change the refresh time by a few milliseconds at most. The choice of CPU tile shape moved the L3 product between 122 ms and 175 ms across the 48 shapes tested, a factor of 1.4, with the best result from a short, wide tile of 16 × 64 × 2,048."));
-c.push(P("Nsight Systems traces of L4 and L5 on the workstation, each covering four refreshes, confirm what the symmetric kernel changes (Table 12)."));
+c.push(P("Nsight Systems traces of L4 and L5 on the workstation, each covering four refreshes, confirm what the symmetric kernel changes (Table 13)."));
 c.push(...TABLE([44, 28, 28], ["Per refresh, from the trace", "L4 register-tiled", "L5 symmetric"], [
   ["Kernel", "sgemm_regtile", "ssyrk_regtile"],
   ["Thread blocks launched, batters / bowlers", "400 / 289", "210 / 153"],
@@ -283,7 +302,7 @@ c.push(...TABLE([44, 28, 28], ["Per refresh, from the trace", "L4 register-tiled
   ["Host-to-device copies", "4 copies", "2 copies"],
   ["Data uploaded", "120.9 MiB", "60.2 MiB"],
   ["Data downloaded", "10.1 MiB", "10.1 MiB"],
-], "Table 12. Nsight Systems measurements on the RTX 5060 Ti for the default lens. L4 launches every 64 × 64 output tile (20 × 20 for batters). L5 launches only the tiles on or above the diagonal (20 × 21 / 2 = 210)."));
+], "Table 13. Nsight Systems measurements on the RTX 5060 Ti for the default lens. L4 launches every 64 × 64 output tile (20 × 20 for batters). L5 launches only the tiles on or above the diagonal (20 × 21 / 2 = 210)."));
 
 // ------------------------------------------------------------------ 9
 c.push(H1("9. Application 2: aligning 3D scans"));
@@ -297,7 +316,7 @@ c.push(...TABLE([40, 15, 20, 15], ["Level", "Time", "Pairs per second", "Speed-u
   ["L4 GPU, distances materialised", "295 ms", "42 G", "28×"],
   ["L5 GPU fused", "12.7 ms", "986 G", "652×"],
   ["L6 GPU fused + register blocking", "10.1 ms", "1,234 G", "816×"],
-], "Table 13. One nearest-neighbour search of 100,052 scan points against 125,066 model points (Stanford dragon), 12.5 billion pairs, median of three. GPU times include copies. Every level returned the exact nearest neighbour on 2,048 sampled points checked in FP64."));
+], "Table 14. One nearest-neighbour search of 100,052 scan points against 125,066 model points (Stanford dragon), 12.5 billion pairs, median of three. GPU times include copies. Every level returned the exact nearest neighbour on 2,048 sampled points checked in FP64."));
 c.push(...FIGURE("fig10_icp_knn.png", "Figure 14. Left: time for one search by level. Right: time against cloud size with equal numbers of scan and model points, up to one million each."));
 c.push(P("The literal matrix formulation was the slowest option on both processors. On the CPU, L1 was slower than the naive loop. On the GPU, L4 was twice as slow as sixteen CPU threads. L4 writes and re-reads about 100 GB of distances per search, and during its 277 ms of kernel time that is roughly 361 GB/s, about 80% of the card's published 448 GB/s memory bandwidth. The GPU was waiting for memory."));
 c.push(P("Fusing the minimum into the product removes the stored matrix. Each thread block holds a tile of 256 model points in shared memory and each thread keeps its running minimum in a register. The arithmetic is unchanged and the time falls from 295 ms to 12.7 ms. L6 gives each thread four scan points, so one load from shared memory serves four distance evaluations, and reaches 10.1 ms. Copies are 0.5 ms of that because the model stays on the device and only the moving scan is uploaded. At one million points per cloud L6 took 0.76 s against 11.9 s for sixteen CPU threads."));
@@ -313,9 +332,9 @@ c.push(...FIGURE("fig12_throughput_overview.png", "Figure 17. Compute-only throu
 c.push(H2("10.1 Access order came before parallelism"));
 c.push(P("On every CPU we tested, changing the loop order was worth more than adding cores to the original loop. Interchange alone gave 23× on the laptop at N = 1024, 18× on the Apple M5 at N = 1024 and 21× at N = 2048, 30× on the Colab host at N = 1024 and 43× at N = 2048, and 33× on the workstation for the IPL product. Threads on the unimproved loop gave at most 7.3× (eight workstation cores), 5.3× on six laptop cores, 2.8× on eight Apple M5 cores and 1.7× on four Kaggle CPUs at N = 2048, and slowdowns at one size on both of those hosts. Threads applied after the interchange multiplied the gain: 108× in total on the laptop and 344× on the workstation."));
 c.push(H2("10.2 Reuse paid where the bottleneck was"));
-c.push(P("A 16-wide shared-memory tile gave 1.5–2.3× on a T4 and only 1.0–1.4× on the RTX 5060 Ti, and 16 was the best of three widths on the RTX 3050 Ti. On the RTX 5060 Ti the 16 × 16 tiled kernel reached 1.9 TFLOP/s on square matrices, and the counters in Section 4.5 show the basic kernel's L1 cache already absorbing 88% of its loads at N = 1024. Adding reuse in registers, with a larger tile and several outputs per thread, took the application kernel on the same GPU to 4.5 TFLOP/s on its own workload. On the CPU the same idea added only 7% on the laptop once the loop was sequential and made the Apple M5 slower, because prefetching already kept the caches supplied. Reuse helps when the processor is waiting for memory at that level of the hierarchy and adds overhead when it is not."));
+c.push(P("A 16-wide shared-memory tile gave 1.5–2.5× on a T4 across three sessions and only 1.0–1.4× on the RTX 5060 Ti, and 16 was the best of three widths on the RTX 3050 Ti. On the RTX 5060 Ti the 16 × 16 tiled kernel reached 1.9 TFLOP/s on square matrices, and the counters in Section 4.6 show the basic kernel's L1 cache already absorbing 88% of its loads at N = 1024. Adding reuse in registers, with a larger tile and several outputs per thread, took the application kernel on the same GPU to 4.5 TFLOP/s on its own workload. On the CPU the same idea added only 7% on the laptop once the loop was sequential and made the Apple M5 slower, because prefetching already kept the caches supplied. Reuse helps when the processor is waiting for memory at that level of the hierarchy and adds overhead when it is not."));
 c.push(H2("10.3 The transfer decided the outcome as often as the kernel"));
-c.push(P("A second T4 was slower than one at N = 2048 on resident inputs and level with it once copies were included. On the TPU, resident compute was about 15% of a complete N = 4096 operation. In the IPL trace (Table 12) the symmetric kernel halved the upload from 120.9 MiB to 60.2 MiB, which saved as much time as halving the arithmetic, and pinned memory halved the upload time again. The ICP kernels avoid most of the cost by keeping the model on the device: copies are 0.5 ms of a 10.1 ms search."));
+c.push(P("A second T4 was slower than one at N = 2048 on resident inputs and level with it once copies were included. On the TPU, resident compute was about 15% of a complete N = 4096 operation. In the IPL trace (Table 13) the symmetric kernel halved the upload from 120.9 MiB to 60.2 MiB, which saved as much time as halving the arithmetic, and pinned memory halved the upload time again. The ICP kernels avoid most of the cost by keeping the model on the device: copies are 0.5 ms of a 10.1 ms search."));
 c.push(H2("10.4 A roofline view of the two applications"));
 c.push(...FIGURE("fig13_roofline.png", "Figure 18. Roofline plots for the workstation. Left: CPU roofs from the measured multiply-add peak and STREAM-style bandwidth, with the L3 product for each lens. Right: GPU roof from the card's published FP32 peak (23.7 TFLOP/s) and memory bandwidth (448 GB/s), with the three ICP kernels. Arithmetic intensities are modelled, not measured."));
 c.push(P("The roofline model bounds throughput by the smaller of the compute peak and the product of arithmetic intensity and memory bandwidth (Williams et al., 2009). On the CPU, the tile model puts the L3 product near 14 FLOP per byte, left of the 16-thread ridge at 39. The bandwidth roof at that intensity is about 440 GFLOP/s, and the measured 164–319 GFLOP/s is 37–73% of it. The L3 kernel therefore sits in the bandwidth-limited region, which agrees with the flattening thread scaling in Figure 11."));
@@ -336,7 +355,7 @@ c.push(...TABLE([34, 50, 16], ["Planned in the proposal", "Delivered", "Status"]
   ["Arithmetic intensity", "Analytic load model, checked against measured L2 traffic at N = 1024; roofline with measured CPU peaks", "Partly"],
   ["Reproducible code, raw data, plots, report", "Repository, evidence folders, figure script and this report", "Met"],
   ["Not planned", "Two applications on real data with user-facing output", "Added"],
-], "Table 14. The proposal's commitments against what the project produced."));
+], "Table 15. The proposal's commitments against what the project produced."));
 c.push(H2("10.7 Practical guidance"));
 c.push(B("Fix the memory access order of a loop before parallelising it, and measure the thread count on the target machine."));
 c.push(B("On a GPU, time the complete operation as well as the kernel. Keep data resident where possible, use pinned memory for what must move, and exploit structure such as symmetry to move less."));
@@ -349,7 +368,7 @@ c.push(P("For the applications, the practical result is that both now meet an in
 c.push(H1("11. Limitations"));
 c.push(B("**Six machines.** No single machine ran everything. The workstation ran the single-GPU core study and both applications. The two-GPU, loop-order, tile-width and TPU experiments are on other machines."));
 c.push(B("**A deliberately naive baseline.** Speed-ups over serial ijk describe that loop. No optimised BLAS, cuBLAS or other library routine was measured on the CPU or GPU."));
-c.push(B("**Few trials, fixed order, one seed.** The core study used five trials per configuration in a fixed order within one session. The Colab and Apple M5 CPU runs used three. Several conclusions, including the two-GPU result at N = 2048, rest on differences smaller than the spread."));
+c.push(B("**Few trials, fixed order, one seed.** The core study used five trials per configuration in a fixed order. Two earlier Kaggle sessions survive only as summaries without raw evidence. The Colab and Apple M5 CPU runs used three. Several conclusions, including the two-GPU result at N = 2048, rest on differences smaller than the spread."));
 c.push(B("**Limited hardware counters.** The proposal planned perf and Nsight Compute measurements of cache behaviour, memory traffic and occupancy. Nsight Compute was denied counter access on Kaggle and ran only on the workstation, for one size, and that device did not report DRAM byte counts. No CPU counter tool was available on any host, so CPU cache behaviour is modelled with Cachegrind. The application kernels were not profiled with Nsight Compute, so the roofline intensities in Section 10.4 remain modelled. Nsight Systems timelines and Compute Sanitizer did run."));
 c.push(B("**Thread sweep.** The planned sweep of 1–8 threads ran on the workstation and the Colab host. Kaggle allowed 4 threads and the laptop study used 6."));
 c.push(B("**Shared and virtual hosts.** Kaggle, Colab and WSL2 add scheduling noise that we could not control, and the laptop results may include thermal variation."));
@@ -357,7 +376,7 @@ c.push(B("**TPU validation.** The TPU notebook recorded errors without applying 
 
 // ------------------------------------------------------------------ 12
 c.push(H1("12. Conclusion"));
-c.push(P("With the arithmetic held fixed, the time for one matrix product varied by more than five orders of magnitude across the implementations and machines we tested. Within a single machine, the controlled changes gave 23× from loop order, up to 4.7× from six threads on a cache-friendly loop, 1.5–2.3× from shared-memory tiling on a GPU, and at most 1.84× from a second GPU. Each of these depended on matrix size, and three of them reversed at some size."));
+c.push(P("With the arithmetic held fixed, the time for one matrix product varied by more than five orders of magnitude across the implementations and machines we tested. Within a single machine, the controlled changes gave 23× from loop order, up to 4.7× from six threads on a cache-friendly loop, 1.5–2.5× from shared-memory tiling on a T4, and at most 1.84× from a second GPU. Each of these depended on matrix size, and three of them reversed at some size."));
 c.push(P("The applications showed the same pattern at larger scale: the decisive step was to stop moving or storing data that did not need to be moved or stored. Useful next steps are to repeat the core study with interleaved trial order, to profile N = 2048 and the application kernels with Nsight Compute, and to compare the hand-written kernels with cuBLAS and an optimised CPU BLAS."));
 
 // ------------------------------------------------------------------ 13
@@ -367,14 +386,15 @@ c.push(CODE("python docs/final_report/make_figures.py"));
 c.push(new Paragraph({ spacing: { after: 120 }, children: [] }));
 c.push(...TABLE([30, 70], ["Result", "Raw evidence in the repository"], [
   ["Core study (Section 4)", "evidence/completion/kaggle-core/ (benchmark.csv, summary.csv, validation, profiler records); source commit ef6bcbc"],
-  ["Core study on the workstation (Section 4.4)", "results/ws-core/, results/ws-validation/, results/ws-profiles/ (results/ is not tracked by git; source commit 402bc4d)"],
+  ["Earlier Kaggle sessions (Section 4.4)", "docs/figures_1gpu/, docs/figures_2gpu/ (summary tables and plots only; raw trials not retained)"],
+  ["Core study on the workstation (Section 4.5)", "results/ws-core/, results/ws-validation/, results/ws-profiles/ (results/ is not tracked by git; source commit 402bc4d)"],
   ["CPU locality on the laptop (Section 5)", "evidence/cpu-locality/native-20261125/, cache-model.csv, dependent-loads.csv"],
   ["Apple M5 locality (Section 5.2)", "evidence/cpu-locality/apple-silicon-m5-20261125/, dependent-loads-apple-m5.csv"],
   ["Tile width (Section 6)", "evidence/gpu-tile-sweep/"],
   ["TPU and Colab CPU (Sections 5.1, 7)", "evidence/tpu-colab/; notebooks/Kaggle_HPC_CPU_vs_TPU.ipynb"],
   ["IPL application (Section 8)", "experiments/ipl_auction_matchups/ (results/ is rebuilt by the notebook; commit b19792c)"],
   ["ICP application (Section 9)", "experiments/pointcloud_icp/ (results/ is rebuilt by the notebook; commit eec1a09)"],
-], "Table 15. Where the evidence for each section lives. The application result folders are not tracked by git and should be archived with the submission."));
+], "Table 16. Where the evidence for each section lives. The application result folders are not tracked by git and should be archived with the submission."));
 c.push(P("To rebuild and test the core code on any Linux machine with a C++17 compiler:"));
 c.push(CODE("cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMATMUL_ENABLE_CUDA=OFF"));
 c.push(CODE("cmake --build build --parallel 4 && ctest --test-dir build --output-on-failure"));
