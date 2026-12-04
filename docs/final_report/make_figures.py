@@ -274,6 +274,10 @@ for r in rows("evidence/cpu-locality/apple-silicon-m5-20261125/benchmark.csv"):
 M5 = {k: st.median(v) for k, v in m5.items()}
 NUM["m5"] = {"|".join(map(str, k)): v for k, v in M5.items()}
 M5_BAR = [("Apple M5 · OpenMP ikj, 8 threads, N=1024", gf(1024, M5[("omp", "ikj", 1024, 0, 8)]), 0)]
+_cbp = ROOT / "evidence/workstation-gpu-extras-20261204/cublas_baseline.csv"
+CB_BAR = [("RTX 5060 Ti · cuBLAS SGEMM (library), N=4096", gf(4096, st.median(float(r["ms"]) for r in rows("evidence/workstation-gpu-extras-20261204/cublas_baseline.csv") if r["n"] == "4096" and r["scope"] == "resident")), 1)] if _cbp.exists() else []
+_obp = ROOT / "evidence/workstation-cpu-extras-20261204/numpy_blas.csv"
+OB_BAR = [("Ryzen 9 7900X · OpenBLAS (library), 16 threads, N=4096", gf(4096, st.median(float(r["ms"]) for r in rows("evidence/workstation-cpu-extras-20261204/numpy_blas.csv") if r["n"] == "4096" and r["blas_threads"] == "16")), 0)] if _obp.exists() else []
 WS = ROOT / "results/ws-core/plots/summary.csv"   # core study repeated on the workstation (results/ is git-ignored)
 ws = rows("results/ws-core/plots/summary.csv") if WS.exists() else []
 def wget(variant, n, scope, thr=None):
@@ -286,16 +290,18 @@ items = [
     *M5_BAR,
     ("EPYC 7B13 (Colab) · OpenMP blocked 64, 8 threads, N=1024", float(tget("omp-blocked-b64", 1024, 8)["gflops"]), 0),
     ("Ryzen 9 7900X · OpenMP + SIMD tiled, 16 threads (IPL)", float(ipl[3]["gflops"]), 0),
+    *OB_BAR,
     ("Tesla T4 · basic CUDA kernel, N=2048", float(cget("cuda-basic", 2048, "gpu_kernel")["gflops"]), 1),
     ("RTX 3050 Ti · tiled CUDA 16×16, N=1024", float(next(r for r in ts if r["n"] == "1024" and r["tile"] == "16" and r["timing_scope"] == "gpu_kernel")["gflops"]), 1),
     ("Tesla T4 · tiled CUDA 16×16, N=2048", float(cget("cuda-tiled", 2048, "gpu_kernel")["gflops"]), 1),
     *WS_BAR,
     ("RTX 5060 Ti · register-tiled CUDA kernel (IPL L4)", float(ipl[4]["kernel_gflops"]), 1),
+    *CB_BAR,
     ("TPU v5 lite · FP32 highest, N=4096", float(tget("tpu-single-resident-fp32", 4096)["gflops"]), 2),
     ("TPU v5 lite · bfloat16, N=4096", float(tget("tpu-single-resident-bf16", 4096)["gflops"]), 2),
 ]
 NUM["throughput"] = {k: v for k, v, _ in items}
-fig, ax = plt.subplots(figsize=(6.8, 4.5))
+fig, ax = plt.subplots(figsize=(6.8, 5.1))
 ax.barh(range(len(items)), [v for _, v, _ in items], 0.62, color=[C[k] for _, _, k in items])
 for i, (_, v, _) in enumerate(items): ax.text(v * 1.15, i, fmt(v), va="center", fontsize=7.5)
 ax.set_yticks(range(len(items))); ax.set_yticklabels([k for k, _, _ in items], fontsize=7.5); ax.invert_yaxis()
@@ -402,3 +408,105 @@ for i, (lab, var, blk) in enumerate((("ijk", "ijk", 0), ("ikj", "ikj", 0), ("blo
 ax.set_xticks(T); ax.set_title("Apple M5, OpenMP at N = 2048"); ax.set_xlabel("Threads (4 performance + 6 efficiency cores)"); ax.set_ylabel("Speed-up over own serial (×)"); ax.legend()
 save(fig, "fig18_m5_locality.png")
 (OUT.parent / "derived_numbers.json").write_text(json.dumps(NUM, indent=1, default=str))
+
+# ================================================================ workstation GPU extras (4 Dec): counters, cuBLAS
+GX = ROOT / "evidence/workstation-gpu-extras-20261204"
+if GX.exists():
+    N5g = [256, 512, 1024, 2048, 4096]
+    def ncu(label, launch="0"):
+        out = {}
+        for r in rows(f"evidence/workstation-gpu-extras-20261204/{label}/details.csv"):
+            if r["ID"] == launch and r["Metric Value"] not in ("", "n/a"):
+                out.setdefault((r["Section Name"], r["Metric Name"]), r["Metric Value"])
+        return out
+    def nv(m, sec, name): return float(m[(sec, name)])
+    MW, SOL, OCC = "Memory Workload Analysis", "GPU Speed Of Light Throughput", "Occupancy"
+    cnt = {v: {n: ncu(f"ncu/{v}-n{n}-tile16") for n in N5g} for v in ("cuda-basic", "cuda-tiled")}
+    NUM["ncu_sweep"] = {v: {n: {"l1": nv(m, MW, "L1/TEX Hit Rate"), "l2": nv(m, MW, "L2 Hit Rate"), "dram_pct": nv(m, SOL, "DRAM Throughput"),
+                                "mem_gbs": nv(m, MW, "Memory Throughput") / 1e9, "ms": nv(m, SOL, "Duration") / 1e6,
+                                "l2_bytes": float(m[("Command line profiler metrics", "lts__t_bytes.sum")]), "occ": nv(m, OCC, "Achieved Occupancy"),
+                                "sm_pct": nv(m, SOL, "Compute (SM) Throughput")} for n, m in d.items()} for v, d in cnt.items()}
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.9))
+    for ax, key, title, ylab, logy in ((axs[0], "l2", "L2 cache hit rate", "%", False), (axs[1], "dram_pct", "DRAM throughput", "% of peak", False),
+                                       (axs[2], "mem_gbs", "Memory throughput", "GB/s (log)", True)):
+        for i, (v, lab) in enumerate((("cuda-basic", "Basic"), ("cuda-tiled", "Tiled 16 × 16"))):
+            ax.plot(N5g, [NUM["ncu_sweep"][v][n][key] for n in N5g], marker="o", color=C[i], label=lab)
+        ax.set_xscale("log", base=2); ax.set_xticks(N5g); ax.set_xticklabels(N5g, fontsize=7); ax.set_title(title); ax.set_xlabel("N"); ax.set_ylabel(ylab)
+        if logy: ax.set_yscale("log")
+        else: ax.set_ylim(0, 105)
+    axs[0].legend(loc="lower left")
+    save(fig, "fig19_ncu_sweep.png")
+
+    kt = {}
+    for d in sorted((GX / "kernels").iterdir()):
+        t = rows(f"evidence/workstation-gpu-extras-20261204/kernels/{d.name}/timings.csv")
+        kt[d.name] = (st.median(float(x["kernel_ms"]) for x in t), st.median(float(x["operation_ms"]) for x in t))
+    cb = collections.defaultdict(list)
+    for r in rows("evidence/workstation-gpu-extras-20261204/cublas_baseline.csv"): cb[(int(r["n"]), r["scope"])].append(float(r["ms"]))
+    CB = {k: st.median(v) for k, v in cb.items()}
+    NUM["gx_kernels"] = kt; NUM["cublas"] = {f"{k[0]}|{k[1]}": v for k, v in CB.items()}
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 3.0))
+    ax = axs[0]
+    ser = (("Basic CUDA", lambda n: kt[f"cuda-basic-n{n}-tile16"][0]), ("Tiled CUDA 16 × 16", lambda n: kt[f"cuda-tiled-n{n}-tile16"][0]), ("cuBLAS SGEMM", lambda n: CB[(n, "resident")]))
+    for i, (lab, f) in enumerate(ser):
+        ax.plot(N5g, [gf(n, f(n)) / 1000 for n in N5g], marker="o", color=C[i], label=lab)
+    ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_xticks(N5g); ax.set_xticklabels(N5g)
+    ax.set_title("Resident kernel rate"); ax.set_xlabel("N"); ax.set_ylabel("TFLOP/s (log)"); ax.legend()
+    ax = axs[1]
+    ser = (("Basic CUDA", lambda n: kt[f"cuda-basic-n{n}-tile16"][1]), ("Tiled CUDA 16 × 16", lambda n: kt[f"cuda-tiled-n{n}-tile16"][1]), ("cuBLAS SGEMM", lambda n: CB[(n, "with_copies")]))
+    for i, (lab, f) in enumerate(ser):
+        ax.plot(N5g, [f(n) for n in N5g], marker="o", color=C[i], label=lab)
+    ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_xticks(N5g); ax.set_xticklabels(N5g)
+    ax.set_title("Complete operation with copies"); ax.set_xlabel("N"); ax.set_ylabel("Median time (ms, log)"); ax.legend()
+    save(fig, "fig20_cublas.png")
+    (OUT.parent / "derived_numbers.json").write_text(json.dumps(NUM, indent=1, default=str))
+
+# ================================================================ workstation CPU extras (4 Dec)
+CX = ROOT / "evidence/workstation-cpu-extras-20261204"
+if CX.exists():
+    cx = {r["label"]: r for r in rows("evidence/workstation-cpu-extras-20261204/summary.csv")}
+    cms = lambda lab: float(cx[lab]["median_ms"])
+    TT = [2, 4, 8, 12, 16]
+    blas = collections.defaultdict(list)
+    for r in rows("evidence/workstation-cpu-extras-20261204/numpy_blas.csv"): blas[(int(r["blas_threads"]), int(r["n"]))].append(float(r["ms"]))
+    BL = {k: st.median(v) for k, v in blas.items()}
+    NUM["cx"] = {k: float(v["median_ms"]) for k, v in cx.items()}; NUM["openblas"] = {f"{k[0]}|{k[1]}": v for k, v in BL.items()}
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [1.15, 1, 1.15]})
+    ax = axs[0]
+    ax.plot([1] + TT, [1] + TT, color=INK2, lw=0.9, ls="--", label="ideal")
+    for i, (lab, var) in enumerate((("ijk", "ijk"), ("ikj", "ikj"), ("blocked 64", "blocked-b64"))):
+        base = cms(f"ladder-serial-{var}-n2048-p1")
+        ax.plot([1] + TT, [1] + [base / cms(f"ladder-omp-{var}-n2048-p{t}") for t in TT], marker="o", color=C[i], label=lab)
+    base = cms("ladder-serial-ikj-n2048-p1")
+    ax.plot(TT, [base / cms(f"pinned-omp-ikj-n2048-p{t}") for t in TT], marker="s", ms=4, ls=":", color=C[1], label="ikj, pinned")
+    ax.set_xticks([1] + TT); ax.set_title("Strong scaling, N = 2048"); ax.set_xlabel("Threads"); ax.set_ylabel("Speed-up over own serial (×)"); ax.legend(fontsize=6.5)
+    ax = axs[1]
+    wk = sorted((int(r["threads_requested"]), int(r["n"]), float(r["median_ms"])) for r in cx.values() if r["group"] == "weak")
+    eff = [100 * wk[0][2] / w[2] for w in wk]; NUM["weak"] = [(w[0], w[1], w[2], e) for w, e in zip(wk, eff)]
+    ax.bar(range(len(wk)), eff, 0.6, color=C[0])
+    for i, e in enumerate(eff): ax.text(i, e + 2, f"{e:.0f}%", ha="center", fontsize=7)
+    ax.set_xticks(range(len(wk))); ax.set_xticklabels([w[0] for w in wk]); ax.set_ylim(0, 115)
+    for i, w in enumerate(wk): ax.text(i, 3, f"N = {w[1]}", rotation=90, ha="center", va="bottom", fontsize=6.5, color="white")
+    ax.set_title("Weak scaling, ikj"); ax.set_xlabel("Threads"); ax.set_ylabel("Efficiency (%)")
+    ax = axs[2]
+    bars = [("Serial ijk", gf(2048, cms("ladder-serial-ijk-n2048-p1")), 0), ("Serial ikj", gf(2048, cms("ladder-serial-ikj-n2048-p1")), 0),
+            ("OpenMP ikj, 12 thr", gf(2048, cms("ladder-omp-ikj-n2048-p12")), 0), ("OpenBLAS, 1 thr", gf(2048, BL[(1, 2048)]), 1),
+            ("OpenBLAS, 16 thr", gf(2048, BL[(16, 2048)]), 1)]
+    ax.barh(range(len(bars)), [b[1] for b in bars], 0.6, color=[C[b[2]] for b in bars])
+    for i, b in enumerate(bars): ax.text(b[1] * 1.15, i, fmt(b[1]), va="center", fontsize=7.5)
+    ax.set_yticks(range(len(bars))); ax.set_yticklabels([b[0] for b in bars], fontsize=7.5); ax.invert_yaxis(); ax.set_xscale("log"); ax.set_xlim(0.2, 5000)
+    ax.set_title("Throughput at N = 2048"); ax.set_xlabel("GFLOP/s (log)"); ax.grid(axis="y", visible=False)
+    save(fig, "fig21_ws_cpu.png")
+
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.9))
+    ax = axs[0]
+    for i, var in enumerate(("ijk", "ikj")):
+        ax.plot(TT, [max(1, int(cx[f"ladder-omp-{var}-n2048-p{t}"]["involuntary_ctx_switches"])) for t in TT], marker="o", color=C[i], label=f"OpenMP {var}")
+    ax.set_yscale("log"); ax.set_xticks(TT); ax.set_title("Involuntary context switches, N = 2048"); ax.set_xlabel("Threads"); ax.set_ylabel("Count per run (log)"); ax.legend()
+    ax = axs[1]
+    ut = [float(cx["ladder-serial-ijk-n2048-p1"]["monitor_mean_util_pct"])] + [float(cx[f"ladder-omp-ijk-n2048-p{t}"]["monitor_mean_util_pct"]) for t in TT]
+    ax.plot([1] + TT, [100 * t / 16 for t in [1] + TT], color=INK2, lw=0.9, ls="--", label="threads / 16 CPUs")
+    ax.plot([1] + TT, ut, marker="o", color=C[0], label="measured")
+    ax.set_xticks([1] + TT); ax.set_ylim(0, 105); ax.set_title("Mean CPU utilisation, ijk at N = 2048"); ax.set_xlabel("Threads"); ax.set_ylabel("% of 16 logical CPUs"); ax.legend()
+    save(fig, "fig22_ws_cpu_monitor.png")
+    (OUT.parent / "derived_numbers.json").write_text(json.dumps(NUM, indent=1, default=str))

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "all_finite": true,
+  "failed_elements_across_calls": 0,
+  "max_abs_error": 3.352968651881838e-05,
+  "relative_frobenius_error": 4.0798688089641211e-07,
+  "atol": 0.001,
+  "rtol": 0.001,
+  "reference_dtype": "float64",
+  "reference_source": "C++ FP64 i-k-j",
+  "checked_calls": 6,
+  "checked_calls_semantics": "runner invocations; GPU benchmark invocations check both output scopes",
+  "resident_checked_outputs": 6,
+  "operation_checked_outputs": 6,
+  "resident_validation_passed": true,
+  "operation_validation_passed": true,
+  "resident_max_abs_error": 3.352968651881838e-05,
+  "operation_max_abs_error": 3.352968651881838e-05,
+  "comparison": "abs(actual-reference) <= atol + rtol*abs(reference)"
+}

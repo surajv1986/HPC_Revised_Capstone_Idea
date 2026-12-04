@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-12-04T17:19:47.429562Z",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_model": "AMD Ryzen 9 7900X 12-Core Processor",
+  "cpus_available": 16,
+  "threads": [
+    1,
+    2,
+    4,
+    8,
+    12,
+    16
+  ],
+  "sizes": [
+    512,
+    1024,
+    2048
+  ],
+  "repeats": 5,
+  "binary": "/mnt/k/Development/IITB/HPC/build-cpu-extras/cpu_locality_bench",
+  "python": "3.12.3",
+  "binary_version": "cpu_locality_bench 1; GNU 10.5.0",
+  "git_commit": "dd9e261",
+  "omp_env_at_start": {
+    "OMP_NUM_THREADS": null,
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null
+  },
+  "tools": {
+    "perf": null,
+    "mpstat": null,
+    "cmake": "/usr/bin/cmake"
+  },
+  "finished_utc": "2026-12-04T17:32:19.525114Z"
+}

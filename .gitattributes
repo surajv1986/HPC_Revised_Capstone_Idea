@@ -6,3 +6,6 @@ evidence/cpu-locality/** -text whitespace=trailing-space,space-before-tab,cr-at-
 evidence/gpu-tile-sweep/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 # Preserve verbatim tool logs, including whitespace emitted by CMake and CTest.
 evidence/gpu-tile-sweep/**/*.log -whitespace
+
+# Shell scripts must keep LF endings so they run under WSL after a Windows checkout.
+*.sh text eol=lf

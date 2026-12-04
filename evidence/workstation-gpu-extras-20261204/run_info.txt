@@ -1,0 +1,11 @@
+started_utc=2026-12-04T16:42:24Z
+git_commit=dd9e261
+binary=build-cuda/matmul_bench
+sizes=256 512 1024 2048 4096
+repeats=5
+NVIDIA GeForce RTX 5060 Ti, 616.56, 16311 MiB
+matmul_bench 0.1.0 GNU 10.5.0
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2026 NVIDIA Corporation
+Build cuda_13.4.r13.4/compiler.38855100_0
+finished_utc=2026-12-04T16:45:39Z

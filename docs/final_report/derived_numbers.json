@@ -381,11 +381,13 @@
   "Apple M5 \u00b7 OpenMP ikj, 8 threads, N=1024": 141.50175176878537,
   "EPYC 7B13 (Colab) \u00b7 OpenMP blocked 64, 8 threads, N=1024": 117.68414300000893,
   "Ryzen 9 7900X \u00b7 OpenMP + SIMD tiled, 16 threads (IPL)": 240.196,
+  "Ryzen 9 7900X \u00b7 OpenBLAS (library), 16 threads, N=4096": 763.8199258360995,
   "Tesla T4 \u00b7 basic CUDA kernel, N=2048": 541.8565286095658,
   "RTX 3050 Ti \u00b7 tiled CUDA 16\u00d716, N=1024": 574.0166719725651,
   "Tesla T4 \u00b7 tiled CUDA 16\u00d716, N=2048": 910.1959757779232,
   "RTX 5060 Ti \u00b7 tiled CUDA 16\u00d716, N=2048": 1858.5079391303093,
   "RTX 5060 Ti \u00b7 register-tiled CUDA kernel (IPL L4)": 4526.196,
+  "RTX 5060 Ti \u00b7 cuBLAS SGEMM (library), N=4096": 15681.473069283793,
   "TPU v5 lite \u00b7 FP32 highest, N=4096": 29019.865472113484,
   "TPU v5 lite \u00b7 bfloat16, N=4096": 142801.1361544731
  },
@@ -504,5 +506,311 @@
   1.2037867133632416,
   1.12642399350143,
   1.3850217312896733
+ ],
+ "ncu_sweep": {
+  "cuda-basic": {
+   "256": {
+    "l1": 89.15,
+    "l2": 92.34,
+    "dram_pct": 3.35,
+    "mem_gbs": 14.769230769229999,
+    "ms": 0.035776,
+    "l2_bytes": 7253728.0,
+    "occ": 84.56,
+    "sm_pct": 61.55
+   },
+   "512": {
+    "l1": 88.13,
+    "l2": 95.68,
+    "dram_pct": 2.39,
+    "mem_gbs": 10.56092470702,
+    "ms": 0.199328,
+    "l2_bytes": 63376096.0,
+    "occ": 92.5,
+    "sm_pct": 88.67
+   },
+   "1024": {
+    "l1": 88.17,
+    "l2": 97.57,
+    "dram_pct": 2.0,
+    "mem_gbs": 8.84115138593,
+    "ms": 1.440768,
+    "l2_bytes": 510009920.0,
+    "occ": 98.03,
+    "sm_pct": 95.49
+   },
+   "2048": {
+    "l1": 87.54,
+    "l2": 98.33,
+    "dram_pct": 1.49,
+    "mem_gbs": 6.57353881679,
+    "ms": 11.308096,
+    "l2_bytes": 4315733312.0,
+    "occ": 99.45,
+    "sm_pct": 97.08
+   },
+   "4096": {
+    "l1": 87.49,
+    "l2": 49.4,
+    "dram_pct": 34.58,
+    "mem_gbs": 152.58142178770998,
+    "ms": 115.038496,
+    "l2_bytes": 34610635200.0,
+    "occ": 99.84,
+    "sm_pct": 76.76
+   }
+  },
+  "cuda-tiled": {
+   "256": {
+    "l1": 1.78,
+    "l2": 92.21,
+    "dram_pct": 5.35,
+    "mem_gbs": 23.532763532759997,
+    "ms": 0.022464,
+    "l2_bytes": 8526208.0,
+    "occ": 72.12,
+    "sm_pct": 74.03
+   },
+   "512": {
+    "l1": 2.17,
+    "l2": 95.97,
+    "dram_pct": 3.3,
+    "mem_gbs": 14.58259325044,
+    "ms": 0.144128,
+    "l2_bytes": 66776896.0,
+    "occ": 92.34,
+    "sm_pct": 91.57
+   },
+   "1024": {
+    "l1": 5.78,
+    "l2": 97.91,
+    "dram_pct": 1.76,
+    "mem_gbs": 7.78602386748,
+    "ms": 1.077952,
+    "l2_bytes": 509964096.0,
+    "occ": 97.93,
+    "sm_pct": 95.94
+   },
+   "2048": {
+    "l1": 0.61,
+    "l2": 98.71,
+    "dram_pct": 1.6,
+    "mem_gbs": 7.05360744676,
+    "ms": 8.487776,
+    "l2_bytes": 4301638112.0,
+    "occ": 99.43,
+    "sm_pct": 97.05
+   },
+   "4096": {
+    "l1": 0.03,
+    "l2": 49.52,
+    "dram_pct": 57.35,
+    "mem_gbs": 253.02512102085998,
+    "ms": 68.966624,
+    "l2_bytes": 34606961216.0,
+    "occ": 99.83,
+    "sm_pct": 95.81
+   }
+  }
+ },
+ "gx_kernels": {
+  "cuda-basic-n1024-tile16": [
+   1.477728009223938,
+   2.685061
+  ],
+  "cuda-basic-n2048-tile16": [
+   11.396639823913574,
+   17.326624
+  ],
+  "cuda-basic-n256-tile16": [
+   0.07779199630022049,
+   0.290502
+  ],
+  "cuda-basic-n4096-tile16": [
+   114.98860931396484,
+   132.93533
+  ],
+  "cuda-basic-n512-tile16": [
+   0.2377600073814392,
+   0.641952
+  ],
+  "cuda-tiled-n1024-tile16": [
+   1.1229439973831177,
+   2.347694
+  ],
+  "cuda-tiled-n1024-tile32": [
+   1.162335991859436,
+   2.738157
+  ],
+  "cuda-tiled-n1024-tile8": [
+   1.4378559589385986,
+   2.874319
+  ],
+  "cuda-tiled-n2048-tile16": [
+   9.802144050598145,
+   17.620423
+  ],
+  "cuda-tiled-n2048-tile32": [
+   8.90441608428955,
+   16.680999
+  ],
+  "cuda-tiled-n2048-tile8": [
+   11.342207908630371,
+   16.922747
+  ],
+  "cuda-tiled-n256-tile16": [
+   0.05862399935722351,
+   0.244629
+  ],
+  "cuda-tiled-n4096-tile16": [
+   69.06256103515625,
+   93.013951
+  ],
+  "cuda-tiled-n512-tile16": [
+   0.20479999482631683,
+   0.777983
+  ]
+ },
+ "cublas": {
+  "256|resident": 0.03856,
+  "256|with_copies": 0.31956,
+  "512|resident": 0.038048,
+  "512|with_copies": 0.488865,
+  "1024|resident": 0.176096,
+  "1024|with_copies": 1.289398,
+  "2048|resident": 1.136,
+  "2048|with_copies": 5.33077,
+  "4096|resident": 8.764416,
+  "4096|with_copies": 29.118
+ },
+ "cx": {
+  "ladder-serial-ijk-n512-p1": 185.321231,
+  "ladder-serial-ikj-n512-p1": 15.156418,
+  "ladder-serial-blocked-b64-n512-p1": 15.871048,
+  "ladder-serial-blocked-b128-n512-p1": 14.945622,
+  "ladder-omp-ikj-n512-p2": 10.095648,
+  "ladder-omp-blocked-b64-n512-p2": 8.036733,
+  "ladder-omp-ikj-n512-p4": 6.059052,
+  "ladder-omp-blocked-b64-n512-p4": 6.235848,
+  "ladder-omp-ikj-n512-p8": 3.527002,
+  "ladder-omp-blocked-b64-n512-p8": 3.78044,
+  "ladder-omp-ikj-n512-p12": 2.515732,
+  "ladder-omp-blocked-b64-n512-p12": 2.717659,
+  "ladder-omp-ikj-n512-p16": 9.377112,
+  "ladder-omp-blocked-b64-n512-p16": 9.243675,
+  "ladder-serial-ijk-n1024-p1": 2783.698623,
+  "ladder-serial-ikj-n1024-p1": 128.442731,
+  "ladder-serial-blocked-b64-n1024-p1": 131.111608,
+  "ladder-serial-blocked-b128-n1024-p1": 174.751193,
+  "ladder-omp-ikj-n1024-p2": 57.586019,
+  "ladder-omp-blocked-b64-n1024-p2": 79.302203,
+  "ladder-omp-ikj-n1024-p4": 44.087158,
+  "ladder-omp-blocked-b64-n1024-p4": 49.9674,
+  "ladder-omp-ikj-n1024-p8": 25.590367,
+  "ladder-omp-blocked-b64-n1024-p8": 28.668326,
+  "ladder-omp-ikj-n1024-p12": 18.805931,
+  "ladder-omp-blocked-b64-n1024-p12": 20.798736,
+  "ladder-omp-ikj-n1024-p16": 24.888585,
+  "ladder-omp-blocked-b64-n1024-p16": 24.192674,
+  "ladder-omp-ijk-n1024-p2": 1264.579714,
+  "ladder-omp-ijk-n1024-p4": 629.508783,
+  "ladder-omp-ijk-n1024-p8": 339.604945,
+  "ladder-omp-ijk-n1024-p12": 269.629291,
+  "ladder-omp-ijk-n1024-p16": 277.553334,
+  "ladder-serial-ijk-n2048-p1": 40725.721861,
+  "ladder-serial-ikj-n2048-p1": 1157.524273,
+  "ladder-serial-blocked-b64-n2048-p1": 1135.018684,
+  "ladder-serial-blocked-b128-n2048-p1": 1036.175115,
+  "ladder-omp-ikj-n2048-p2": 553.884513,
+  "ladder-omp-blocked-b64-n2048-p2": 635.973872,
+  "ladder-omp-ikj-n2048-p4": 329.443398,
+  "ladder-omp-blocked-b64-n2048-p4": 324.073957,
+  "ladder-omp-ikj-n2048-p8": 180.547045,
+  "ladder-omp-blocked-b64-n2048-p8": 194.610794,
+  "ladder-omp-ikj-n2048-p12": 141.26412,
+  "ladder-omp-blocked-b64-n2048-p12": 164.763688,
+  "ladder-omp-ikj-n2048-p16": 152.182725,
+  "ladder-omp-blocked-b64-n2048-p16": 165.332265,
+  "ladder-omp-ijk-n2048-p2": 18126.465048,
+  "ladder-omp-ijk-n2048-p4": 10748.704789,
+  "ladder-omp-ijk-n2048-p8": 5635.069314,
+  "ladder-omp-ijk-n2048-p12": 4649.637103,
+  "ladder-omp-ijk-n2048-p16": 3175.320338,
+  "pinned-omp-ikj-n1024-p2": 64.704708,
+  "pinned-omp-blocked-b64-n1024-p2": 70.476146,
+  "pinned-omp-ikj-n1024-p4": 37.351716,
+  "pinned-omp-blocked-b64-n1024-p4": 46.13952,
+  "pinned-omp-ikj-n1024-p8": 24.877655,
+  "pinned-omp-blocked-b64-n1024-p8": 26.788067,
+  "pinned-omp-ikj-n1024-p12": 25.581443,
+  "pinned-omp-blocked-b64-n1024-p12": 20.316008,
+  "pinned-omp-ikj-n1024-p16": 26.108491,
+  "pinned-omp-blocked-b64-n1024-p16": 28.982405,
+  "pinned-omp-ikj-n2048-p2": 563.334334,
+  "pinned-omp-blocked-b64-n2048-p2": 616.552802,
+  "pinned-omp-ikj-n2048-p4": 325.142694,
+  "pinned-omp-blocked-b64-n2048-p4": 331.716133,
+  "pinned-omp-ikj-n2048-p8": 188.129009,
+  "pinned-omp-blocked-b64-n2048-p8": 188.215367,
+  "pinned-omp-ikj-n2048-p12": 134.987041,
+  "pinned-omp-blocked-b64-n2048-p12": 158.676802,
+  "pinned-omp-ikj-n2048-p16": 178.888331,
+  "pinned-omp-blocked-b64-n2048-p16": 189.668513,
+  "weak-omp-ikj-n1024-p1": 113.143593,
+  "weak-omp-ikj-n1290-p2": 143.389858,
+  "weak-omp-ikj-n1625-p4": 160.43952,
+  "weak-omp-ikj-n2048-p8": 182.875108,
+  "weak-omp-ikj-n2344-p12": 216.687639,
+  "weak-omp-ikj-n2580-p16": 425.560792
+ },
+ "openblas": {
+  "1|256": 0.251813,
+  "1|512": 1.818275,
+  "1|1024": 15.775003,
+  "1|2048": 122.3288,
+  "1|4096": 989.819803,
+  "16|256": 3.943066,
+  "16|512": 4.074665,
+  "16|1024": 3.895664,
+  "16|2048": 36.709195,
+  "16|4096": 179.936329
+ },
+ "weak": [
+  [
+   1,
+   1024,
+   113.143593,
+   100.0
+  ],
+  [
+   2,
+   1290,
+   143.389858,
+   78.9062731340455
+  ],
+  [
+   4,
+   1625,
+   160.43952,
+   70.52102437105272
+  ],
+  [
+   8,
+   2048,
+   182.875108,
+   61.86932395413814
+  ],
+  [
+   12,
+   2344,
+   216.687639,
+   52.21506566878972
+  ],
+  [
+   16,
+   2580,
+   425.560792,
+   26.586940133338224
+  ]
  ]
 }
