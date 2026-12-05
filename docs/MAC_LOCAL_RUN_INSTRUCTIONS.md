@@ -24,9 +24,9 @@ Before running the benchmarks, here is what this study demonstrates and why thes
    - Pointer-chasing latency measurements on Apple M5:
      - **L1D Cache (16 KiB):** **$1.8\text{ ns}$** (~7 cycles)
      - **L2 Cache (256 KiB):** **$3.9\text{ ns}$** (~16 cycles)
-     - **System-Level Cache (4 MiB):** **$7.8\text{ ns}$** (~32 cycles)
-     - **Off-chip DRAM (64 MiB):** **$70.3\text{ ns}$** (~280 cycles)
-   - DRAM access is **$38.4\times$ slower** than L1, demonstrating physically why stride-$N$ DRAM traversals cripple performance.
+     - **System-Level Cache (4 MiB):** **$8.3\text{ ns}$** (~33 cycles)
+     - **Off-chip DRAM (64 MiB):** **$66.9\text{ ns}$** (~268 cycles)
+   - DRAM access is **$38.9\times$ slower** than L1, demonstrating physically why stride-$N$ DRAM traversals cripple performance.
 
 ---
 

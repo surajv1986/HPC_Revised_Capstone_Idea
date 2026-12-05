@@ -58,20 +58,20 @@ To measure the actual hardware cost of cache misses, we executed a micro-benchma
 
 | Working Set Size | Memory Hierarchy Level | Measured Load Latency (ns) | Cycles @ 4 GHz | Relative Penalty vs L1 |
 | :---: | :---: | :---: | :---: | :---: |
-| **16 KiB** | **L1 Data Cache** | **1.74 – 1.84 ns** | ~7 cycles | **1.0x** |
-| **256 KiB** | **L2 Cache (Local)** | **3.70 – 4.16 ns** | ~16 cycles | **2.2x** |
-| **4,096 KiB (4 MiB)** | **L2 Shared Cache / SLC** | **7.05 – 8.60 ns** | ~32 cycles | **4.3x** |
-| **65,536 KiB (64 MiB)** | **Main DRAM Memory** | **66.27 – 71.03 ns** | ~280 cycles | **38.4x** |
+| **16 KiB** | **L1 Data Cache** | **1.72 ns** (1.62 – 1.73) | ~7 cycles | **1.0x** |
+| **256 KiB** | **L2 Cache (Local)** | **3.85 ns** (3.69 – 4.14) | ~15 cycles | **2.2x** |
+| **4,096 KiB (4 MiB)** | **L2 Shared Cache / SLC** | **8.27 ns** (8.25 – 8.97) | ~33 cycles | **4.8x** |
+| **65,536 KiB (64 MiB)** | **Main DRAM Memory** | **66.9 ns** (64.9 – 70.6) | ~268 cycles | **38.9x** |
 
 ```
 Memory Latency Hierarchy (Apple M5):
   L1D  (16 KB):  [ 1.8 ns ]  (1.0x)
   L2   (256 KB): [ 3.9 ns ]  (2.2x)
-  SLC  (4 MB):   [ 7.8 ns ]  (4.3x)
-  DRAM (64 MB):  [=================================================== 70.3 ns ] (38.4x)
+  SLC  (4 MB):   [ 8.3 ns ]  (4.8x)
+  DRAM (64 MB):  [=================================================== 66.9 ns ] (38.9x)
 ```
 
-> **HPC Theoretical Link:** Main DRAM latency is **$38.4\times$ higher** than L1 cache access. If an algorithm causes consecutive CPU instructions to stall waiting for DRAM lines, the CPU pipeline sits idle 97% of the time.
+> **HPC Theoretical Link:** Main DRAM latency is **$38.9\times$ higher** than L1 cache access. If an algorithm causes consecutive CPU instructions to stall waiting for DRAM lines, the CPU pipeline sits idle 97% of the time.
 
 ---
 
@@ -276,7 +276,7 @@ Throwing more CPU cores at a memory-bound algorithm does not solve the memory bo
 
 Earlier preliminary benchmarks by teammate Suraj were conducted on an Intel Core i7-12700H laptop running Windows (reported in `docs/LOCALITY_AND_TILE_STUDY.md` up to $N = 1024$). Below is a direct comparison between the two platforms at $N = 1024$:
 
-| Metric / Configuration | Intel Core i7-12700H (Windows UCRT64 GCC 15.1) | Apple Silicon M5 (macOS Apple Clang 17 / libomp) | Architectural Advantage |
+| Metric / Configuration | Intel Core i7-12700H (Windows UCRT64 GCC 15.1) | Apple Silicon M5 (macOS Apple Clang 21 / libomp) | Architectural Advantage |
 | :--- | :---: | :---: | :--- |
 | **Serial Naive `ijk`** | 3,467.30 ms | **1,078.75 ms** | Apple M5 is **$3.21\times$ faster** (wider execution pipeline, faster L1/L2) |
 | **Serial `ikj`** | 148.64 ms | **60.24 ms** | Apple M5 is **$2.47\times$ faster** (higher memory streaming bandwidth) |
@@ -296,10 +296,10 @@ The validation suite computed the maximum absolute element-wise error ($\|C - C_
 
 | Matrix Size | Tested Configurations | Mathematical Verification | Maximum Absolute Error | Maximum Relative Frobenius Error |
 | :---: | :---: | :---: | :---: | :---: |
-| **$N = 256$** | 30 | **120 / 120 PASS (100%)** | $3.81 \times 10^{-5}$ | $1.42 \times 10^{-7}$ |
-| **$N = 512$** | 30 | **120 / 120 PASS (100%)** | $7.63 \times 10^{-5}$ | $2.84 \times 10^{-7}$ |
-| **$N = 1024$** | 30 | **120 / 120 PASS (100%)** | $1.14 \times 10^{-4}$ | $4.91 \times 10^{-7}$ |
-| **$N = 2048$** | 30 | **120 / 120 PASS (100%)** | $1.65 \times 10^{-4}$ | $8.11 \times 10^{-7}$ |
+| **$N = 256$** | 30 | **90 / 90 PASS (100%)** | $1.30 \times 10^{-5}$ | $2.89 \times 10^{-7}$ |
+| **$N = 512$** | 30 | **90 / 90 PASS (100%)** | $3.35 \times 10^{-5}$ | $4.08 \times 10^{-7}$ |
+| **$N = 1024$** | 30 | **90 / 90 PASS (100%)** | $8.42 \times 10^{-5}$ | $5.74 \times 10^{-7}$ |
+| **$N = 2048$** | 30 | **90 / 90 PASS (100%)** | $1.65 \times 10^{-4}$ | $8.11 \times 10^{-7}$ |
 
 All differences are well within standard FP32 floating-point accumulation rounding bounds ($\epsilon_{\text{mach}} \approx 1.19 \times 10^{-7}$), confirming that loop interchange and 2D tiling introduce zero semantic or numerical divergence.
 

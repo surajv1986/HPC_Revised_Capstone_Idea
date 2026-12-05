@@ -22,8 +22,24 @@ plt.rcParams.update({
 })
 NUM = {}
 
+# Result folders that are git-ignored have a tracked copy under evidence/; use it when the original is absent.
+FALLBACK = (("experiments/ipl_auction_matchups/results/pinned/L4/", "evidence/applications-workstation/ipl/pinned-L4/"),
+            ("experiments/ipl_auction_matchups/results/pinned/L5/", "evidence/applications-workstation/ipl/pinned-L5/"),
+            ("experiments/ipl_auction_matchups/results/", "evidence/applications-workstation/ipl/"),
+            ("experiments/pointcloud_icp/results/", "evidence/applications-workstation/icp/"),
+            ("results/ws-core/plots/", "evidence/workstation-core-20261203/core/"))
+
+def resolve(p):
+    q = ROOT / p
+    if q.exists():
+        return q
+    for old, new in FALLBACK:
+        if str(p).startswith(old) and (ROOT / (new + str(p)[len(old):])).exists():
+            return ROOT / (new + str(p)[len(old):])
+    return q
+
 def rows(p):
-    with open(ROOT / p, newline="") as f:
+    with open(resolve(p), newline="") as f:
         return list(csv.DictReader(f))
 
 def save(fig, name):
@@ -261,7 +277,7 @@ for j, lab in enumerate(("L3 CPU 16 thr", "L4 GPU stored D", "L5 GPU fused", "L6
     y = [float(sm[s][j]["total_ms"]) / 1000 for s in ("dragon", "redwood")]
     ax.bar([i + (j - 1.5) * w for i in range(2)], y, w - 0.02, color=C[j], label=lab)
     for i, v in enumerate(y): ax.text(i + (j - 1.5) * w, v * 1.12, f"{v:.1f}" if v >= 1 else f"{v:.2f}", ha="center", fontsize=7)
-ax.axhline(1, color=INK2, lw=0.9, ls="--"); ax.set_yscale("log"); ax.set_ylim(0.3, 150)
+ax.axhline(1, color=INK2, lw=0.9, ls="--"); ax.set_yscale("log"); ax.set_ylim(0.3, 2500)
 ax.set_xticks(range(2)); ax.set_xticklabels(["Dragon", "Redwood room"], fontsize=8)
 ax.set_title("Full ICP alignment"); ax.set_ylabel("Total time (s, log)"); ax.legend(fontsize=7, ncol=2, loc="upper left")
 save(fig, "fig11_icp_run.png")
@@ -278,7 +294,7 @@ _cbp = ROOT / "evidence/workstation-gpu-extras-20261204/cublas_baseline.csv"
 CB_BAR = [("RTX 5060 Ti · cuBLAS SGEMM (library), N=4096", gf(4096, st.median(float(r["ms"]) for r in rows("evidence/workstation-gpu-extras-20261204/cublas_baseline.csv") if r["n"] == "4096" and r["scope"] == "resident")), 1)] if _cbp.exists() else []
 _obp = ROOT / "evidence/workstation-cpu-extras-20261204/numpy_blas.csv"
 OB_BAR = [("Ryzen 9 7900X · OpenBLAS (library), 16 threads, N=4096", gf(4096, st.median(float(r["ms"]) for r in rows("evidence/workstation-cpu-extras-20261204/numpy_blas.csv") if r["n"] == "4096" and r["blas_threads"] == "16")), 0)] if _obp.exists() else []
-WS = ROOT / "results/ws-core/plots/summary.csv"   # core study repeated on the workstation (results/ is git-ignored)
+WS = resolve("results/ws-core/plots/summary.csv")   # core study repeated on the workstation (results/ is git-ignored)
 ws = rows("results/ws-core/plots/summary.csv") if WS.exists() else []
 def wget(variant, n, scope, thr=None):
     return next(r for r in ws if r["variant"] == variant and int(r["n"]) == n and r["timing_scope"] == scope and (thr is None or r["threads_actual"] == str(thr)))
@@ -340,6 +356,7 @@ for j, (lv, lab) in enumerate(((4, "L4 stored D"), (5, "L5 fused"), (6, "L6 fuse
 NUM["roof_gpu"] = gp
 ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.3, 3000); ax.set_ylim(100, 60000)
 ax.set_title("GPU: RTX 5060 Ti, ICP search"); ax.set_xlabel("Arithmetic intensity, modelled (FLOP/byte)"); ax.legend(loc="upper left", fontsize=7)
+roof_fig, roof_ax, roof_model = fig, ax, list(gp)   # the GPU panel is redrawn from Nsight Compute counters at the end of the script when they exist
 save(fig, "fig13_roofline.png")
 
 # ---- IPL: where a refresh goes, and tile-shape sensitivity
@@ -509,4 +526,73 @@ if CX.exists():
     ax.plot([1] + TT, ut, marker="o", color=C[0], label="measured")
     ax.set_xticks([1] + TT); ax.set_ylim(0, 105); ax.set_title("Mean CPU utilisation, ijk at N = 2048"); ax.set_xlabel("Threads"); ax.set_ylabel("% of 16 logical CPUs"); ax.legend()
     save(fig, "fig22_ws_cpu_monitor.png")
+    (OUT.parent / "derived_numbers.json").write_text(json.dumps(NUM, indent=1, default=str))
+
+# ================================================================ GPU power and utilisation log (4 Dec)
+if GX.exists():
+    mon = []
+    with open(GX / "gpu_monitor.csv", newline="") as f:
+        rd = csv.reader(f); next(rd)
+        for r in rd:
+            try:
+                hh, mm, ss = r[0].strip().split(" ")[1].split(":")
+                mon.append((int(hh) * 3600 + int(mm) * 60 + float(ss), float(r[1].split()[0]), float(r[3].split()[0]), float(r[4])))
+            except (ValueError, IndexError):
+                pass
+    t0 = mon[0][0]
+    fig, axs = plt.subplots(2, 1, figsize=(6.8, 3.6), sharex=True)
+    axs[0].plot([m[0] - t0 for m in mon], [m[2] for m in mon], color=C[0], lw=1.4)
+    axs[0].set_ylabel("Power draw (W)"); axs[0].set_title("RTX 5060 Ti during the kernel and cuBLAS runs")
+    axs[1].plot([m[0] - t0 for m in mon], [m[1] for m in mon], color=C[1], lw=1.4)
+    axs[1].set_ylabel("GPU utilisation (%)"); axs[1].set_xlabel("Seconds since the start of the run"); axs[1].set_ylim(0, 105)
+    NUM["gpu_monitor"] = {"samples": len(mon), "max_w": max(m[2] for m in mon), "min_w": min(m[2] for m in mon), "max_util": max(m[1] for m in mon), "max_temp": max(m[3] for m in mon)}
+    save(fig, "fig23_gpu_monitor.png")
+    (OUT.parent / "derived_numbers.json").write_text(json.dumps(NUM, indent=1, default=str))
+
+
+# ================================================================ roofline, GPU panel from measured counters
+if GX.exists():
+    ax = roof_ax; ax.clear()
+    ai = [10 ** (i / 20) for i in range(-14, 107)]
+    ax.plot(ai, [min(PEAK, a * BW) for a in ai], color=INK, lw=1.6, label="roof, published specs")
+    cub = float(NUM["cublas"]["4096|resident"]); cub_g = 2 * 4096 ** 3 / (cub * 1e-3) / 1e9
+    ax.axhline(cub_g, color=INK2, lw=1.0, ls=":", label=f"cuBLAS, N = 4,096 ({cub_g / 1000:.1f} TFLOP/s)")
+    bat = next(r for r in rows("experiments/ipl_auction_matchups/results/benchmark_auction.csv") if r["level"] == "4")
+    ipl_flop = 2.0 * int(bat["bat_rows"]) ** 2 * int(bat["bat_K"])
+    icp_flop = float(kb[5]["gflop"]) * 1e9
+    def app(label):
+        m = ncu(f"ncu-apps/{label}")
+        grid = [int(x) for x in rows(f"evidence/workstation-gpu-extras-20261204/ncu-apps/{label}/details.csv")[0]["Grid Size"].strip("()").split(",")]
+        return {"ms": nv(m, SOL, "Duration") / 1e6, "l2_bytes": float(m[("Command line profiler metrics", "lts__t_bytes.sum")]),
+                "mem_gbs": nv(m, MW, "Memory Throughput") / 1e9, "grid": grid}
+    sw = NUM["ncu_sweep"]
+    pts = []   # (label, family colour, FLOP, counters, label offset, ha)
+    for v, lab in (("cuda-basic", "basic"), ("cuda-tiled", "tiled")):
+        pts.append((f"core {lab}, N = 2,048", C[0], 2.0 * 2048 ** 3, sw[v][2048]))
+    pts.append(("IPL L4", C[1], ipl_flop, app("ipl-L4"))); pts.append(("IPL L5", C[1], ipl_flop / 2, app("ipl-L5")))
+    d4 = app("icp-L4")
+    pts.append(("ICP L4 distance kernel", C[2], 8.0 * d4["grid"][1] * int(kb[5]["targets"]), d4))
+    pts.append(("ICP L5", C[2], icp_flop, app("icp-L5"))); pts.append(("ICP L6", C[2], icp_flop, app("icp-L6")))
+    meas = []
+    for lab, col, flop, c in pts:
+        y = flop / (c["ms"] * 1e-3) / 1e9; x2 = flop / c["l2_bytes"]; xd = flop / (c["mem_gbs"] * 1e9 * c["ms"] * 1e-3)
+        ax.plot([x2, xd], [y, y], color=col, lw=1.0, alpha=0.7, zorder=2)
+        ax.scatter([x2], [y], s=34, color=col, zorder=3, edgecolor="white", linewidth=1)
+        ax.scatter([xd], [y], s=26, facecolor="white", edgecolor=col, linewidth=1.3, zorder=3)
+        meas.append({"kernel": lab, "gflops": y, "ai_l2": x2, "ai_dram": xd, "ms": c["ms"], "l2_gb": c["l2_bytes"] / 1e9, "dram_gb": c["mem_gbs"] * c["ms"] * 1e-3})
+    NUM["roof_gpu_measured"] = meas; NUM["roof_gpu_model"] = roof_model; NUM["cublas_gflops_4096"] = cub_g
+    M = {m["kernel"]: m for m in meas}
+    for key, text in (("core basic, N = 2,048", "core basic"), ("core tiled, N = 2,048", "core tiled (N = 2,048)"), ("IPL L5", "IPL L4, L5"),
+                      ("ICP L5", "ICP L5"), ("ICP L6", "ICP L6")):
+        ax.annotate(text, (M[key]["ai_dram"], M[key]["gflops"]), textcoords="offset points", xytext=(7, -2.5), ha="left", fontsize=7)
+    ax.annotate("ICP L4 distance kernel", (M["ICP L4 distance kernel"]["ai_dram"], M["ICP L4 distance kernel"]["gflops"]), textcoords="offset points", xytext=(4, -13), ha="left", fontsize=7)
+    from matplotlib.lines import Line2D
+    h, _ = ax.get_legend_handles_labels()
+    h += [Line2D([], [], marker="o", ls="", color=INK2, markeredgecolor="white", markersize=6, label="FLOP per byte through L2"),
+          Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=INK2, markersize=5, label="FLOP per DRAM byte")]
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.2, 2e5); ax.set_ylim(100, 90000)
+    ax.set_title("GPU: RTX 5060 Ti, measured kernels"); ax.set_xlabel("Arithmetic intensity, measured (FLOP/byte)")
+    ax.legend(handles=h, loc="upper left", fontsize=6.5, ncol=2, columnspacing=1.0, handlelength=1.6)
+    roof_fig.set_size_inches(7.4, 3.5)
+    save(roof_fig, "fig13_roofline.png")
     (OUT.parent / "derived_numbers.json").write_text(json.dumps(NUM, indent=1, default=str))

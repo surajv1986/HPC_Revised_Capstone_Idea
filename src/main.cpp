@@ -23,6 +23,9 @@
 #include <string>
 #include <thread>
 #include <vector>
+#ifndef MATMUL_CUDA_FMAD_VALUE
+#define MATMUL_CUDA_FMAD_VALUE "false"
+#endif
 
 #ifdef __FAST_MATH__
 #error "The core benchmark must be built without fast-math."
@@ -342,7 +345,7 @@ void write_metadata(const Options& options, const std::string& hash, double setu
         << ",\n  \"compiler\": " << quote(MATMUL_COMPILER_ID) << ",\n  \"compiler_version\": " << quote(MATMUL_COMPILER_VERSION)
         << ",\n  \"build_type\": " << quote(MATMUL_BUILD_TYPE) << ",\n  \"build_flags\": " << quote(MATMUL_BUILD_FLAGS)
         << ",\n  \"cxx_standard\": 17,\n  \"openmp_version\": " << _OPENMP
-        << ",\n  \"core_fp_policy\": \"FP32 multiply/accumulate; no fast-math; CPU contraction disabled; GPU --fmad=false\""
+        << ",\n  \"core_fp_policy\": \"FP32 multiply/accumulate; no fast-math; CPU contraction disabled; GPU --fmad=" MATMUL_CUDA_FMAD_VALUE "\""
         << ",\n  \"cuda_enabled\": "
 #ifdef MATMUL_HAS_CUDA
         << "true"

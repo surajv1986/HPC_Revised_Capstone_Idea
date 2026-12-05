@@ -1,0 +1,7 @@
+started_utc=2026-12-05T15:04:19Z
+git_commit=5cac80e
+sizes=512 1024 2048 4096
+repeats=5
+NVIDIA GeForce RTX 5060 Ti, 616.56
+matmul_bench 0.1.0 GNU 10.5.0
+matmul_bench 0.1.0 GNU 10.5.0

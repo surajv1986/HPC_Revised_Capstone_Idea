@@ -1,0 +1,7 @@
+lens,level,kernel,threads,bat_rows,bat_K,bowl_rows,bowl_K,gflop,aggregate_ms,smooth_ms,features_ms,transpose_ms,gemm_bat_ms,gemm_bowl_ms,gemm_ms,topk_ms,refresh_ms,gflops,speedup_gemm,speedup_refresh,max_rel_err,verified,device,gpu_h2d_ms,gpu_kernel_ms,gpu_d2h_ms,kernel_gflops
+all_leagues_5y,0,L0_naive_ijk,1,1223,6444,1074,7338,36.2054,6.638,0.033,48.763,13.595,28582.094,23307.456,51889.549,1.099,51959.677,0.698,1.000,1.000,0.000e+00,reference,cpu x1,,,,0.698
+all_leagues_5y,1,L1_interchange_ikj,1,1223,6444,1074,7338,36.2054,6.638,0.033,48.763,13.595,826.970,742.483,1569.452,1.099,1639.580,23.069,33.062,31.691,0.000e+00,pass,cpu x1,,,,23.069
+all_leagues_5y,2,L2_tiled_ikj,1,1223,6444,1074,7338,36.2054,6.638,0.033,48.763,13.595,824.451,707.356,1531.807,1.099,1601.935,23.636,33.875,32.436,0.000e+00,pass,cpu x1,,,,23.636
+all_leagues_5y,3,L3_omp_simd_tiled,16,1223,6444,1074,7338,36.2054,6.638,0.033,48.763,13.595,81.238,69.494,150.732,1.099,220.860,240.196,344.250,235.261,0.000e+00,pass,cpu x16,,,,240.196
+all_leagues_5y,4,L4_cuda_regtile,1,1223,6444,1074,7338,36.2054,6.638,0.033,48.763,13.595,10.697,8.594,19.290,1.099,89.418,1876.852,2689.905,581.087,0.000e+00,pass,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",9.722,7.999,1.485,4526.196
+all_leagues_5y,5,L5_cuda_syrk,1,1223,6444,1074,7338,36.2054,6.638,0.033,48.763,0.000,5.059,5.147,10.206,1.099,66.739,3547.348,5084.061,778.547,0.000e+00,pass,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",4.610,4.265,1.342,8489.921

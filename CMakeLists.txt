@@ -3,6 +3,7 @@ project(matrix_multiplication_hpc VERSION 0.1.0 LANGUAGES CXX)
 
 option(MATMUL_ENABLE_CUDA "Build the basic and tiled NVIDIA CUDA implementations" OFF)
 option(MATMUL_ENABLE_CPU_LOCALITY "Build the separate opt-in CPU locality experiment" OFF)
+option(MATMUL_CUDA_FMAD "Let nvcc fuse multiply-add in the CUDA kernels. Changes rounding; only for the FMA cost experiment" OFF)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -88,22 +89,28 @@ if(MATMUL_ENABLE_CUDA)
   endif()
   enable_language(CUDA)
   find_package(CUDAToolkit REQUIRED)
+  if(MATMUL_CUDA_FMAD)
+    set(_matmul_fmad true)
+  else()
+    set(_matmul_fmad false)
+  endif()
   add_library(matmul_gpu src/gpu.cu src/gpu_multi.cu)
   target_include_directories(matmul_gpu PUBLIC include)
   set_target_properties(matmul_gpu PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   target_compile_options(matmul_gpu PRIVATE
     $<$<COMPILE_LANGUAGE:CUDA>:-lineinfo>
-    $<$<COMPILE_LANGUAGE:CUDA>:--fmad=false>)
+    $<$<COMPILE_LANGUAGE:CUDA>:--fmad=${_matmul_fmad}>)
   target_link_libraries(matmul_gpu PUBLIC CUDA::cudart)
   target_link_libraries(matmul_gpu PUBLIC Threads::Threads)
   if(BUILD_TESTING)
     target_compile_definitions(matmul_gpu PUBLIC MATMUL_ENABLE_TEST_HOOKS=1)
   endif()
   target_link_libraries(matmul_bench PRIVATE matmul_gpu)
-  matmul_reported_flags(CUDA "-lineinfo --fmad=false" _reported_cuda_flags)
+  matmul_reported_flags(CUDA "-lineinfo --fmad=${_matmul_fmad}" _reported_cuda_flags)
   string(REPLACE ";" "," _reported_cuda_architectures "${CMAKE_CUDA_ARCHITECTURES}")
   target_compile_definitions(matmul_bench PRIVATE
     MATMUL_HAS_CUDA=1
+    MATMUL_CUDA_FMAD_VALUE="${_matmul_fmad}"
     MATMUL_CUDA_COMPILER_ID="${CMAKE_CUDA_COMPILER_ID}"
     MATMUL_CUDA_COMPILER_VERSION="${CMAKE_CUDA_COMPILER_VERSION}"
     MATMUL_CUDA_ARCHITECTURES="${_reported_cuda_architectures}"

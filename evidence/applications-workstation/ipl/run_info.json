@@ -1,0 +1,21 @@
+{
+  "when_utc": "2026-11-29T07:29:40+00:00",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wsl": true,
+  "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+  "logical_cpus": 16,
+  "omp_threads": 16,
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "compute_cap": "12.0",
+    "sm": "sm_120",
+    "driver": "616.56",
+    "memory": "16311 MiB"
+  },
+  "nvcc": "/usr/local/cuda-13.4/bin/nvcc",
+  "engine": "./auction_engine_cuda",
+  "repeats": 5,
+  "pinned_compare": true,
+  "lens": "default",
+  "git_commit": "b19792c"
+}

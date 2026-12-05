@@ -367,8 +367,9 @@ struct Options {
     std::size_t sample = 2048;         // queries checked against float64
     double l0_max_pairs = 2e10;        // skip L0 beyond this many pairs
     double scale_limit_ms = 15000;     // stop a level in --scale once a size would exceed this
-    int max_iter = 60;
-    double max_corr = -1;              // correspondence cut-off, fraction of the target extent (-1 = scene default)
+    int max_iter = 200;                // upper bound; a run stops earlier once the RMSE stops changing
+    double max_corr = -1;
+    double eval_thr = 0;            // evaluation threshold, fraction of extent; 0 = scene default              // correspondence cut-off, fraction of the target extent (-1 = scene default)
     unsigned seed = 7;
 };
 
@@ -592,10 +593,23 @@ double corr_cutoff(const Scene& sc, const Options& opt) {
     return sc.name == "redwood" ? 0.04 / sc.extent : 0.05;
 }
 
+// Evaluation threshold as a fraction of the target extent, independent of the correspondence cut-off used
+// while iterating: 2 cm for the Redwood fragments (the value in the Open3D ICP tutorial), 1 % elsewhere.
+double eval_threshold(const Scene& sc, const Options& opt) {
+    if (opt.eval_thr > 0) return opt.eval_thr;
+    return sc.name == "redwood" ? 0.02 / sc.extent : 0.01;
+}
+
+struct PoseScore {   // reference-free quality of a pose
+    double fitness = 0;      // share of source points with a model point within the evaluation threshold
+    double inlier_rmse = 0;  // RMS distance of those points, original units
+};
+
 struct IcpResult {
     Rigid est;       // original units, src -> target
     int iterations = 0;
     double knn_ms = 0, other_ms = 0, rmse = 0, inlier_frac = 0, rot_err = 0, trans_err = 0;
+    PoseScore start, reference, final;
 };
 
 IcpResult run_icp(const Scene& sc, const LevelInfo& L, const Options& opt, std::ofstream* trace,
@@ -690,6 +704,29 @@ IcpResult run_icp(const Scene& sc, const LevelInfo& L, const Options& opt, std::
         prev = rmse;
     }
     if (frames) *frames << "]";
+    // Score the start pose, the reference pose and the result with the same fixed threshold (not timed).
+    const double et = eval_threshold(sc, opt);
+    auto score = [&](const Rigid& Xn) {
+        for (std::size_t i = 0; i < src_n.size(); ++i) {
+            const Vec3 p = Xn.apply(src_n[i]);
+            Q.x[i] = static_cast<float>(p[0]);
+            Q.y[i] = static_cast<float>(p[1]);
+            Q.z[i] = static_cast<float>(p[2]);
+        }
+        Q.update_norms();
+        L.fn(Q, T, idx.data(), d2.data());
+        PoseScore ps;
+        double se = 0;
+        std::size_t n = 0;
+        for (std::size_t i = 0; i < src_n.size(); ++i)
+            if (d2[i] <= et * et) { se += d2[i]; ++n; }
+        ps.fitness = double(n) / double(src_n.size());
+        ps.inlier_rmse = n ? std::sqrt(se / double(n)) / fr.s : 0;
+        return ps;
+    };
+    res.start = score(to_norm(sc.init));
+    res.reference = score(to_norm(sc.truth));
+    res.final = score(cur);
     return res;
 }
 
@@ -708,7 +745,20 @@ int run_icp_mode(const Options& opt) {
     trace << "scene,kernel,iteration,rmse,inlier_frac,rot_err_deg,trans_err,knn_ms,other_ms\n";
     std::ofstream summary(join_path(opt.out_dir, "icp_summary.csv"));
     summary << "scene,level,kernel,device,source,target,iterations,knn_ms,other_ms,total_ms,ms_per_iter,rmse,"
-               "inlier_frac,rot_err_deg,trans_err,trans_err_pct_extent,units\n";
+               "inlier_frac,rot_err_deg,trans_err,trans_err_pct_extent,units,eval_threshold,fitness_start,inlier_rmse_start,"
+               "fitness_reference,inlier_rmse_reference,fitness_final,inlier_rmse_final\n";
+    // Final, start and reference poses (source -> target, original units), row-major R then t.
+    std::ofstream poses(join_path(opt.out_dir, "icp_poses.csv"));
+    poses << "scene,pose,r00,r01,r02,r10,r11,r12,r20,r21,r22,tx,ty,tz\n";
+    auto write_pose = [&](const std::string& label, const Rigid& X) {
+        poses << sc.name << ',' << label;
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j) poses << ',' << fmt(X.R[i][j], 9);
+        for (int k = 0; k < 3; ++k) poses << ',' << fmt(X.t[k], 9);
+        poses << '\n';
+    };
+    write_pose("start", sc.init);
+    write_pose("reference", sc.truth);
     // Frames for the 3D plots (normalised coordinates): target subsample, then the
     // source after selected iterations of the last level in the list.
     std::ofstream fj(join_path(opt.out_dir, "icp_frames.json"));
@@ -758,13 +808,21 @@ int run_icp_mode(const Options& opt) {
                 << sc.src.size() << ',' << sc.tgt.size() << ',' << r.iterations << ',' << fmt(r.knn_ms, 3) << ','
                 << fmt(r.other_ms, 3) << ',' << fmt(total, 3) << ',' << fmt(total / r.iterations, 3) << ','
                 << fmt(r.rmse, 7) << ',' << fmt(r.inlier_frac, 4) << ',' << fmt(r.rot_err, 5) << ','
-                << fmt(r.trans_err, 7) << ',' << fmt(100 * r.trans_err / sc.extent, 4) << ',' << sc.units << '\n';
+                << fmt(r.trans_err, 7) << ',' << fmt(100 * r.trans_err / sc.extent, 4) << ',' << sc.units << ','
+                << fmt(eval_threshold(sc, opt) * sc.extent, 6) << ',' << fmt(r.start.fitness, 4) << ',' << fmt(r.start.inlier_rmse, 7) << ','
+                << fmt(r.reference.fitness, 4) << ',' << fmt(r.reference.inlier_rmse, 7) << ',' << fmt(r.final.fitness, 4) << ','
+                << fmt(r.final.inlier_rmse, 7) << '\n';
+        write_pose(L->name, r.est);
+        std::cout << "      fitness within " << fmt(eval_threshold(sc, opt) * sc.extent, 4) << ' ' << sc.units << ": start "
+                  << fmt(100 * r.start.fitness, 1) << "%, reference pose " << fmt(100 * r.reference.fitness, 1) << "%, result "
+                  << fmt(100 * r.final.fitness, 1) << "% (inlier RMSE " << fmt(r.reference.inlier_rmse, 5) << " -> "
+                  << fmt(r.final.inlier_rmse, 5) << ")\n";
         fastest = L;
     }
     if (fastest) fj << ",\"kernel\":\"" << fastest->name << "\"";
     else fj << "[]";
     fj << "}";
-    std::cout << "\nWritten: icp_summary.csv, icp_trace.csv, icp_frames.json"
+    std::cout << "\nWritten: icp_summary.csv, icp_poses.csv, icp_trace.csv, icp_frames.json"
               << (fastest ? " (frames from " + std::string(fastest->name) + ")" : "") << "\n";
     return 0;
 }
@@ -785,7 +843,8 @@ void usage(const char* prog) {
               << "  --scale             N = M size sweep on the dragon scan\n"
               << "  --scale-limit-ms T  stop a level once its next size would exceed T ms (default 15000)\n"
               << "  --icp               ICP runs; --icp-levels 3,5,6 (default L3 + GPU levels)\n"
-              << "  --max-iter I        ICP iterations (default 60)  --max-corr F  cut-off, fraction of extent (0.05)\n"
+              << "  --max-iter I        ICP iteration limit (default 200)  --max-corr F  cut-off, fraction of extent (0.05)\n"
+              << "  --eval-thr F        threshold for the fitness score, fraction of extent (default 2 cm on redwood, else 0.01)\n"
               << "  --seed S            sampling / noise seed (default 7)\n"
               << "Levels 4-6 are present when built with `make cuda`"
               << (kHaveCuda ? " (this binary: yes).\n" : " (this binary: no).\n");
@@ -820,6 +879,7 @@ Options parse(int argc, char** argv) {
         }
         else if (a == "--max-iter") o.max_iter = std::stoi(need(i));
         else if (a == "--max-corr") o.max_corr = std::stod(need(i));
+        else if (a == "--eval-thr") o.eval_thr = std::stod(need(i));
         else if (a == "--seed") o.seed = static_cast<unsigned>(std::stoul(need(i)));
         else throw std::invalid_argument("unknown option: " + a);
     }

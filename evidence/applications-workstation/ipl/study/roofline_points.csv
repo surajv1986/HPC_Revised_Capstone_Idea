@@ -1,0 +1,9 @@
+lens,kernel,threads,gflop,bytes_compulsory,bytes_tile_model,gemm_ms,gflops
+all_leagues_5y,L3_omp_simd_tiled,16,36.2054,136693012,2627092804,118.119,306.52
+all_leagues_all_time,L3_omp_simd_tiled,16,166.2088,377656448,11876381312,520.653,319.23
+recent_form,L3_omp_simd_tiled,16,166.2088,377656448,11876381312,572.721,290.21
+last3_seasons,L3_omp_simd_tiled,16,19.8302,91515748,1442378596,67.392,294.25
+ipl_only,L3_omp_simd_tiled,16,2.5801,23513348,186296708,9.549,270.21
+powerplay_5y,L3_omp_simd_tiled,16,2.5066,18459556,184213636,9.932,252.38
+middle_overs_5y,L3_omp_simd_tiled,16,5.9049,32675124,430907524,21.616,273.17
+death_overs_5y,L3_omp_simd_tiled,16,3.3419,22380160,249025792,20.361,164.13

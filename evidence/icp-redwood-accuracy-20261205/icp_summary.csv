@@ -1,0 +1,2 @@
+scene,level,kernel,device,source,target,iterations,knn_ms,other_ms,total_ms,ms_per_iter,rmse,inlier_frac,rot_err_deg,trans_err,trans_err_pct_extent,units,eval_threshold,fitness_start,inlier_rmse_start,fitness_reference,inlier_rmse_reference,fitness_final,inlier_rmse_final
+redwood,3,L3_fused_omp,cpu x2,137833,198835,113,403985.321,325.733,404311.055,3577.974,0.0076656,0.9577,2.37434,0.1026667,3.0108,m,0.020000,0.1490,0.0101882,0.6495,0.0102544,0.9374,0.0064244

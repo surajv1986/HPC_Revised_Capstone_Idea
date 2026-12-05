@@ -1,0 +1,17 @@
+15:03:52 building build-cuda-fmad/matmul_bench with MATMUL_CUDA_FMAD=ON
+15:04:20 fmad=off cuda-basic N=512 ok
+15:04:21 fmad=on cuda-basic N=512 ok
+15:04:21 fmad=off cuda-tiled N=512 ok
+15:04:21 fmad=on cuda-tiled N=512 ok
+15:04:22 fmad=off cuda-basic N=1024 ok
+15:04:23 fmad=on cuda-basic N=1024 ok
+15:04:23 fmad=off cuda-tiled N=1024 ok
+15:04:23 fmad=on cuda-tiled N=1024 ok
+15:04:25 fmad=off cuda-basic N=2048 ok
+15:04:27 fmad=on cuda-basic N=2048 ok
+15:04:29 fmad=off cuda-tiled N=2048 ok
+15:04:32 fmad=on cuda-tiled N=2048 ok
+15:05:01 fmad=off cuda-basic N=4096 ok
+15:05:30 fmad=on cuda-basic N=4096 ok
+15:05:59 fmad=off cuda-tiled N=4096 ok
+15:06:29 fmad=on cuda-tiled N=4096 ok

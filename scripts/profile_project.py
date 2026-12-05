@@ -93,7 +93,7 @@ def verify_capture(output: Path, scope: str, variant: str | None = None) -> dict
 
 
 def resolve_report_artifact(prefix: Path, tool: str) -> Path:
-    suffixes = (".ncu-rep", ".nsight-cuprof") if tool == "ncu" else (".nsys-rep", ".qdrep")
+    suffixes = (".ncu-rep", ".ncu-repz", ".nsight-cuprof") if tool == "ncu" else (".nsys-rep", ".qdrep")
     for suffix in suffixes:
         candidate = prefix.with_suffix(suffix)
         if candidate.is_file() and candidate.stat().st_size:

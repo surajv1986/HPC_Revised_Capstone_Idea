@@ -1,0 +1,9 @@
+lens,description,bat_rows,bat_K,bowl_rows,bowl_K,gflop,aggregate_ms,smooth_ms,features_ms,transpose_ms,gemm_ms,topk_ms,refresh_ms,threads,kernel,device
+all_leagues_5y,"seasons 2022-2026, phases powerplay+middle+death, all 12 leagues",1223,6444,1074,7338,36.2054,6.550,0.027,25.944,0.000,11.274,0.986,44.781,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"
+all_leagues_all_time,"seasons 2005-2026, phases powerplay+middle+death, all 12 leagues",2012,10824,1804,12072,166.2088,13.847,0.028,44.982,0.000,38.659,1.299,98.815,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"
+recent_form,"seasons 2005-2026, half-life 2 seasons, phases powerplay+middle+death, all 12 leagues",2012,10824,1804,12072,166.2088,20.582,0.030,70.166,0.000,37.679,7.213,135.670,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"
+last3_seasons,"seasons 2024-2026, phases powerplay+middle+death, all 12 leagues",996,5298,883,5976,19.8302,4.707,0.028,9.067,0.000,7.026,0.546,21.374,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"
+ipl_only,"seasons 2005-2026, phases powerplay+middle+death, IPL",472,2874,479,2832,2.5801,2.693,0.032,1.562,0.000,2.019,0.207,6.513,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"
+powerplay_5y,"seasons 2022-2026, phases powerplay, all 12 leagues",629,1464,732,1258,2.5066,3.515,0.013,4.170,0.000,2.013,0.263,9.975,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"
+middle_overs_5y,"seasons 2022-2026, phases middle, all 12 leagues",859,1900,950,1718,5.9049,4.712,0.014,2.130,0.000,3.229,0.491,10.576,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"
+death_overs_5y,"seasons 2022-2026, phases death, all 12 leagues",852,1304,652,1704,3.3419,3.887,0.014,1.956,0.000,1.977,0.335,8.169,1,L5_cuda_syrk,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)"

@@ -1,0 +1,5 @@
+metric,threads,value,unit
+stream_triad,1,25.65,GB/s
+fma_peak,1,148.90,GFLOPS
+stream_triad,16,31.90,GB/s
+fma_peak,16,1237.30,GFLOPS

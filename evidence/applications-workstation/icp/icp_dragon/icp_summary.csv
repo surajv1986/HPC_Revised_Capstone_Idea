@@ -1,0 +1,5 @@
+scene,level,kernel,device,source,target,iterations,knn_ms,other_ms,total_ms,ms_per_iter,rmse,inlier_frac,rot_err_deg,trans_err,trans_err_pct_extent,units
+dragon,3,L3_fused_omp,cpu x16,100052,125066,44,6290.719,180.263,6470.982,147.068,0.4682420,1.0000,0.00170,0.0034934,0.0017,model units
+dragon,4,L4_cuda_materialised,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",100052,125066,42,12645.456,92.501,12737.957,303.285,0.4682433,1.0000,0.00208,0.0035883,0.0018,model units
+dragon,5,L5_cuda_fused,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",100052,125066,42,534.052,83.921,617.973,14.714,0.4682433,1.0000,0.00208,0.0035883,0.0018,model units
+dragon,6,L6_cuda_fused_reg,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",100052,125066,44,494.595,89.594,584.189,13.277,0.4682420,1.0000,0.00170,0.0034934,0.0017,model units

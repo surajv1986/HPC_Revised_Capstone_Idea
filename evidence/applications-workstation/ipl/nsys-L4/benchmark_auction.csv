@@ -1,0 +1,2 @@
+lens,level,kernel,threads,bat_rows,bat_K,bowl_rows,bowl_K,gflop,aggregate_ms,smooth_ms,features_ms,transpose_ms,gemm_bat_ms,gemm_bowl_ms,gemm_ms,topk_ms,refresh_ms,gflops,speedup_gemm,speedup_refresh,max_rel_err,verified,device,gpu_h2d_ms,gpu_kernel_ms,gpu_d2h_ms,kernel_gflops
+all_leagues_5y,4,L4_cuda_regtile,1,1223,6444,1074,7338,36.2054,6.615,0.029,13.792,4.228,10.048,9.143,19.191,0.542,44.398,1886.587,,,,skipped,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",9.043,8.096,1.383,4472.184

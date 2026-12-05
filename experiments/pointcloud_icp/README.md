@@ -76,8 +76,11 @@ Engine options: `./knn_engine --help`. The main ones:
 - `--only L`
 - `--scale`
 - `--icp --icp-levels 3,5,6`
-- `--max-iter`
+- `--max-iter`: iteration limit (default 200); a run stops earlier once the RMSE stops changing
 - `--max-corr`: correspondence cut-off as a fraction of the extent
+- `--eval-thr`: threshold for the fitness score as a fraction of the extent (default 2 cm on `redwood`, 1 % elsewhere)
+
+An ICP run also scores the start pose, the reference pose and the result without using the reference: fitness is the share of scan points with a model point inside the threshold, and the inlier RMSE is the RMS distance of those points. These are written to `icp_summary.csv`, and the poses to `icp_poses.csv`. On `redwood` the reference is the dataset's rough `init.log` pose, not ground truth; `compare_poses.py` compares the result with the pose published in the Open3D ICP tutorial.
 
 ## Outputs (`results/`, git-ignored)
 

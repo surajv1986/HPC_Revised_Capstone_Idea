@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-03T14:34:01.288817+00:00",
+  "status": "complete",
+  "cuda_requested": true,
+  "multi_gpu_requested": false,
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "python_executable": "/mnt/k/Development/IITB/HPC/.venv/bin/python",
+    "numpy_version": "2.5.5",
+    "logical_cpu_count": 16,
+    "permitted_cpu_count": 16,
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OMP_DYNAMIC": null,
+      "OMP_PROC_BIND": null,
+      "OMP_PLACES": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "source_commit": "402bc4dd4e233c8688c542240746faeea8576344",
+    "source_dirty": true,
+    "source_tree": {
+      "algorithm": "SHA256 of sorted path NUL file-SHA256 LF records",
+      "sha256": "0976e80bdcfb61f374f07a00975d0faa7b049f4ed1b64137ae933b2fd2d427a8",
+      "files": {
+        ".gitignore": "d62547a9f017d5ae11305032d58934a8ddf6467ab1b42a11ee4a95e8a154084a",
+        "CMakeLists.txt": "4f5540910fd63fda538eeb2c79c2454484a6d8b9123ce637e1202097a6871712",
+        "README.md": "8fde50fff416e2b9492adfac9d57acd889e7821891098d6c2ce3e641417eb790",
+        "configs/core.json": "3989bfbdc8515813f971e5ac30d9de3355151b46be93d2b7116f46f8729ee760",
+        "configs/pilot.json": "4f8e3e5d644189126374f7024833c7d28394d29e0bba60f21cc1889e014c2326",
+        "docs/GAPS_AND_FIXES.md": "9d5cb9b73a0921d3706538c91f87e690449c79c9ee5abd49e718bc5605211006",
+        "docs/GPU_AND_PROFILING.md": "160429add8939e4fc57e718d5f2c1f0d6063e54ab30650e84b8276de1c7aaca3",
+        "docs/IMPLEMENTATION_PLAN_2026-11-07.md": "044e36a49a0a88d875d8b7f54ff9905936fdfb319aff35390d04c68eeb07e600",
+        "docs/IMPLEMENTATION_STATUS.md": "9f6c3f12400fe795826588b79930bfba0580d90a32cd70c38bea2dc92c195b2c",
+        "docs/KAGGLE_RUNBOOK.md": "b33d169245bc212d3b1a3f8ea877769eaf929e5652a28ee49a12b26a1496403b",
+        "docs/KAGGLE_TPU_RUNBOOK.md": "83415d0c406a195c19b7a609b53c99fbb077305b5149a05a3cb0a5570820e8ee",
+        "docs/LOCALITY_AND_TILE_STUDY.md": "5ee43c778ecba15daed9359f6630b15dc123e8f883aac84d4405ef54f3e40718",
+        "docs/PROJECT_OVERVIEW_AND_PROGRESSION.md": "017a46ab5da70df904208fb958f1e2a4aac67ba29280c82b579a1af5e2faf8fb",
+        "docs/REPORT_TEMPLATE.md": "befa664a7aedc342768a5756590047bedb25ce983794cdf86d1f266d1d148a99",
+        "docs/REPOSITORY_REVIEW_2026-11-07.md": "485d58d17992039a26d6a5553ce3b473f67caf016c0971908f0c2a2750672c2f",
+        "docs/TEAM_PLAN.md": "78ef1aeeb9e827271603e1020e2eaf24f163bd1c581fcf2b90eed6afe1e2a40a",
+        "docs/figures_1gpu/plot_manifest.json": "38d11e40e1d7bf8db3e64655deab60c3848ae6535b74e5dedc4a3da83ea9f8f3",
+        "docs/figures_2gpu/plot_manifest.json": "ba1d34f10eae8de1a4958b1f7277e1bfd8ce17fda931189e5514b1cac6cff8c2",
+        "docs/final_report/derived_numbers.json": "0c68d2ca8c9dfd84b164f1ccc348b13c1b0168eec9b016dbcc61e270215e5e16",
+        "docs/final_report/make_figures.py": "9ace97ebaeea40165607acc107463ca47820c8b93944ec9ac40d18f47d4152fd",
+        "docs/report_template_rishabh_1GPU.manifest.json": "44c108c8c32464dd5b9601d7337e6e2b2f1c64047746249a721124709259987e",
+        "docs/report_template_rishabh_1GPU.md": "fdd51af0ec50a92c78a8cf53eb3743e0d80f57744db1ac23a63fde9cc64efbf7",
+        "docs/report_template_rishabh_2GPU.manifest.json": "7aa16da4a9b87e92204654f5040e37455d705b2d01dc15b791884e37afcde5c4",
+        "docs/report_template_rishabh_2GPU.md": "80f26349dd2fcaab6d491d4ad7d43c9553e4008706d8cb7313d62cc3f019593f",
+        "docs/reviews/2026-11-07/review_manifest.json": "99af49de5f0f75e2846a587fd33c22ea4af40ada9a350250ee1add058cb26a7a",
+        "include/cpu_locality.hpp": "e2c95aa852157e889b1cb44e469a4b4be1cf5e1814505181c0bf5c485ca3370e",
+        "include/gpu.hpp": "6494f91f38a74ed9923ba6bd714acc348d621c6a27ded4c53f8b31c33275d354",
+        "include/gpu_execution.hpp": "bba0e5dd29f2b506e1dec4b71588e539eee6e80b0dafb29a201f127d0ef97c9a",
+        "include/gpu_multi.hpp": "3aaf9cf692658e6c7f8457e40d2a8cd275df65a2aaaaffb840ec1910c967a1d1",
+        "include/matmul.hpp": "0289328317e247a7874d2bce7f607308ddeea809ef871855eda224864d2cc567",
+        "notebooks/Kaggle_HPC_CPU_vs_TPU.ipynb": "b0fd9b8607c753e0274a1959ffbadff373180b1f7c0d1efbf1cd232880a75096",
+        "notebooks/Kaggle_HPC_Runbook.ipynb": "a35e241479a44bdd85a5ba84481204c45a17dbc1e9762a3604e161dcf7b3ee88",
+        "notebooks/Kaggle_HPC_Runbook_2GPU.ipynb": "2c663f00553497394cdac7955ffd081af5638887bc27e09baecfb5c3f6056b42",
+        "requirements.txt": "27396c363886f130567267ca2c8e761ef6b5c8f774e77852d666f52f2691bad4",
+        "scripts/archive_results.py": "d589ecdf8b3da670b65c9cfd7c396f55d9517189ca06931b90d03c147e3ae65e",
+        "scripts/build_cpu.ps1": "5cdcc461a4f57e459a932da5fe9d5614d7d50b7d15b05974ca7664d29d8cb403",
+        "scripts/common.py": "d78bcc9c4523c917cae70c7d5914e73174c58921e68f36f949676f53560ecb87",
+        "scripts/kaggle_run.py": "7ad6383c34085b6adabba40860d7a8427df16e71027d578524b11648f107c6b8",
+        "scripts/model_cpu_cache.py": "d250365a9a269eeef5fee454777e8fe546669c3891abd5d6af9d07bc4d131df4",
+        "scripts/package_source.py": "293d276dd03b5d3feb465bd7ac3e2491e344544ab0fa76f5b7f2e66783e5a013",
+        "scripts/plot_results.py": "83db7f942c19dabd941418ee7758d5a8ff2744cb7ec5abe8024e3784dd1a2703",
+        "scripts/plot_tile_sweep.py": "8665ace408e25d4825421b27efa9fac5946c7a9176de718d2129f856fadfa1a3",
+        "scripts/profile_project.py": "f67e889568e9bfe41bdbd89eb0b321c2050ed413c2fdfc3666999d262288ce06",
+        "scripts/report_results.py": "6ca7f921e63131bb7450b6ac137d5ba8f669ee011ce1fd5693b1a17cb855f69e",
+        "scripts/roofline.py": "7ad1d9abe9ced748e084f741c209c7a181d0f419613bbd458b8ae7e60bd70224",
+        "scripts/run_benchmarks.py": "8723eb9901398f1fd0beae9eea3acc027c9a1f3d9d3a33d18e52180855a1a391",
+        "scripts/run_cpu.ps1": "abc1ff7e2f0e01d27c994b82d1cb6f665d19422403b9c5f407807ddafc8aa27a",
+        "scripts/run_cpu_locality.py": "b8fa72f427184e6c7b63d15572735d1c43c68ca0ee7678080438a7f46938e8e4",
+        "scripts/run_cpu_mac.sh": "e939d748d7bd71352b6875664186c0b4ff6f60ae374d2681767389be16d651b3",
+        "scripts/run_tile_sweep.py": "019b23965ef16abad49dedd8c72eedeb748d695c469e919b08d7d2286966d7ff",
+        "scripts/validate.py": "d7116c245e43fde274c3281b2501e406c50f68228ca66530f609521772e31e74",
+        "scripts/verify_mac_table.py": "243473bef759db16ef6e7bb95c0646454f37dac63a14c5d3bc61844839c5ba6b",
+        "src/cache_latency_probe.cpp": "73afb8989602bbe64ed6016ef4903ab63923cdbfe97e85f5ebbe6ce8a42fe903",
+        "src/cache_model_driver.cpp": "21f1d3307e5a0fc9937c7b43c15aafe1516c7d1f98b7beb3fcf5864492475e8e",
+        "src/cpu_locality.cpp": "8b32410ec3ab873f71f9e0a82641a32449b611f8b779bb18f963298358fb3eee",
+        "src/cpu_locality_main.cpp": "aade68c2f35218d588a7a0b2c57b572c50e125b47a0a13e4ebb7ec7089a97b3d",
+        "src/gpu.cu": "cbae211be14fe14b6f3c7ae7ea0db1c4fc4cf73b988dffded6b81093b65aab8f",
+        "src/gpu_multi.cu": "63a48d380ac68aa8b179171d64841e042fc2081bda6775086cc53be07e11bdb9",
+        "src/main.cpp": "abdb06081fbf602822c7cb030403aa65908010819f7e6884704d309ce34f7a5b",
+        "src/matmul.cpp": "67d006e293c45b89040b9ef378ffbc0b3e39c5d467f254ae0a4c1fc7ba400f80",
+        "tests/fake_gpu.cpp": "76c6efbb4d7f28872d9f9c36e76d26432833a292d828c910265e34fe56d40cd4",
+        "tests/test_analysis.py": "028831f2cba626f62214c7d1bff9dcfa81099c52ffe689cfcd736226ba77c019",
+        "tests/test_cpu_locality.cpp": "d1c18995de16148f6b495f8a1c8d148b2e721b4e9d1ff8f7af8566d7ccb8a3aa",
+        "tests/test_cpu_locality_cli.cpp": "2769caf629910ab6381f7f33f0bb67ed5bd488494a1a39e2c00542819c36f3dd",
+        "tests/test_cpu_locality_runner.py": "d2fc640006fc9e484c1fba90aa4da1f7fbdbe057bc840ee4cf497e629558e457",
+        "tests/test_cuda.cpp": "63c65724d141397e3bb11f63bff3d71f2fa1661a45bc4780b571ae4b200f40c4",
+        "tests/test_cuda_multi.cpp": "cc3cc4ef4ba5df405cc88b6c3259cae78acf25f5b95acc18314a11975844e0da",
+        "tests/test_gpu_execution.cpp": "37b9619b3bbb5cc2ef59cb530bf7319487fc6a546021d6a023b31aecbe3dc33b",
+        "tests/test_kaggle.py": "b52700f12c22f2cd58588f6e724fb5773b48f66b3108d70ed5a79a886d05a343",
+        "tests/test_matmul.cpp": "e3b78a453436b80ce4d5d36b8671f560ee295a6c03df774b1dfb5f4ba71a59d5",
+        "tests/test_notebook_reruns.py": "9193ab51e6ae1ed0d6424ee9e423cab7fb9789f8f49e6f1d37d9965f4f7fb404",
+        "tests/test_notebook_setup.py": "e82661bb1dd573363618cd1544bccbf36cf30f0e22f6b0cd1204f26d66056249",
+        "tests/test_profile_output.cpp": "70ca3bc885d0a381ce9fec65b0d62c99526bd5cc59bed04555ab0425d5278f99",
+        "tests/test_scope_artifacts.cpp": "407116f5300b13a3c9359776593649da8dda7992a055a31b1f034ff61ffc0143",
+        "tests/test_tile_sweep.py": "75524c3f2020636f19ba8e061632f6c40caac8308819774125301fab4c91f177",
+        "tests/test_tools.py": "83c4280af7765ef9d822ca76abb78ff3ca96188a1e0c28300ef57f926bc74837",
+        "tests/test_trial_schema.py": "22a3f0079752fd8b21253a97d37c7bc54635ca9b8ca9fe0100979c28937162ae"
+      }
+    },
+    "binary_sha256": "0927695bb8bbe5bc608c54a1569fdb62e5bb32fb1fa47952527b0d7ecb5ee6c9",
+    "nvidia_smi": "NVIDIA GeForce RTX 5060 Ti, 616.56, 16311 MiB"
+  },
+  "checks": [
+    {
+      "fixture": "manual",
+      "n": 2,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:071611321b63e669",
+      "shape": [
+        2,
+        2
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "manual",
+      "n": 2,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:071611321b63e669",
+      "shape": [
+        2,
+        2
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "manual",
+      "n": 2,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:071611321b63e669",
+      "shape": [
+        2,
+        2
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "manual",
+      "n": 2,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:071611321b63e669",
+      "shape": [
+        2,
+        2
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "identity",
+      "n": 17,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:6824b0274f170c11",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "identity",
+      "n": 17,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:6824b0274f170c11",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "identity",
+      "n": 17,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:6824b0274f170c11",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "identity",
+      "n": 17,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:6824b0274f170c11",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "zero",
+      "n": 17,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bc6cc48d93baa37c",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "zero",
+      "n": 17,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bc6cc48d93baa37c",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "zero",
+      "n": 17,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bc6cc48d93baa37c",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "zero",
+      "n": 17,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bc6cc48d93baa37c",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "ones",
+      "n": 33,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bf0a52b606ca8634",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "ones",
+      "n": 33,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bf0a52b606ca8634",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "ones",
+      "n": 33,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bf0a52b606ca8634",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "ones",
+      "n": 33,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:bf0a52b606ca8634",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.0,
+      "rtol": 0.0,
+      "exact": true,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 0.0,
+      "relative_frobenius_error": 0.0
+    },
+    {
+      "fixture": "random",
+      "n": 1,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:64f96389dc8e0fa6",
+      "shape": [
+        1,
+        1
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.213874025386758e-11,
+      "relative_frobenius_error": 5.51944594218617e-10
+    },
+    {
+      "fixture": "random",
+      "n": 1,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:64f96389dc8e0fa6",
+      "shape": [
+        1,
+        1
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.213874025386758e-11,
+      "relative_frobenius_error": 5.51944594218617e-10
+    },
+    {
+      "fixture": "random",
+      "n": 1,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:64f96389dc8e0fa6",
+      "shape": [
+        1,
+        1
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.213874025386758e-11,
+      "relative_frobenius_error": 5.51944594218617e-10
+    },
+    {
+      "fixture": "random",
+      "n": 1,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:64f96389dc8e0fa6",
+      "shape": [
+        1,
+        1
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 8.213874025386758e-11,
+      "relative_frobenius_error": 5.51944594218617e-10
+    },
+    {
+      "fixture": "random",
+      "n": 17,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:d19e5b88c70a5bf0",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 4.421530377385352e-07,
+      "relative_frobenius_error": 7.211649507315044e-08
+    },
+    {
+      "fixture": "random",
+      "n": 17,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:d19e5b88c70a5bf0",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 4.421530377385352e-07,
+      "relative_frobenius_error": 7.211649507315044e-08
+    },
+    {
+      "fixture": "random",
+      "n": 17,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:d19e5b88c70a5bf0",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 4.421530377385352e-07,
+      "relative_frobenius_error": 7.211649507315044e-08
+    },
+    {
+      "fixture": "random",
+      "n": 17,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:d19e5b88c70a5bf0",
+      "shape": [
+        17,
+        17
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 4.421530377385352e-07,
+      "relative_frobenius_error": 7.211649507315044e-08
+    },
+    {
+      "fixture": "random",
+      "n": 31,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:f308a33fc36c1309",
+      "shape": [
+        31,
+        31
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.0966697203684816e-06,
+      "relative_frobenius_error": 1.1162066156568355e-07
+    },
+    {
+      "fixture": "random",
+      "n": 31,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:f308a33fc36c1309",
+      "shape": [
+        31,
+        31
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.0966697203684816e-06,
+      "relative_frobenius_error": 1.1162066156568355e-07
+    },
+    {
+      "fixture": "random",
+      "n": 31,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:f308a33fc36c1309",
+      "shape": [
+        31,
+        31
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.0966697203684816e-06,
+      "relative_frobenius_error": 1.1162066156568355e-07
+    },
+    {
+      "fixture": "random",
+      "n": 31,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:f308a33fc36c1309",
+      "shape": [
+        31,
+        31
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.0966697203684816e-06,
+      "relative_frobenius_error": 1.1162066156568355e-07
+    },
+    {
+      "fixture": "random",
+      "n": 33,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:25c279aaa0c9b3aa",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.359581844440072e-06,
+      "relative_frobenius_error": 1.1312712551877722e-07
+    },
+    {
+      "fixture": "random",
+      "n": 33,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:25c279aaa0c9b3aa",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.359581844440072e-06,
+      "relative_frobenius_error": 1.1312712551877722e-07
+    },
+    {
+      "fixture": "random",
+      "n": 33,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:25c279aaa0c9b3aa",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.359581844440072e-06,
+      "relative_frobenius_error": 1.1312712551877722e-07
+    },
+    {
+      "fixture": "random",
+      "n": 33,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:25c279aaa0c9b3aa",
+      "shape": [
+        33,
+        33
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.359581844440072e-06,
+      "relative_frobenius_error": 1.1312712551877722e-07
+    },
+    {
+      "fixture": "random",
+      "n": 257,
+      "variant": "serial",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:90e98fb93739eef7",
+      "shape": [
+        257,
+        257
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.5656931864782564e-05,
+      "relative_frobenius_error": 2.9163653319398484e-07
+    },
+    {
+      "fixture": "random",
+      "n": 257,
+      "variant": "omp",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:90e98fb93739eef7",
+      "shape": [
+        257,
+        257
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.5656931864782564e-05,
+      "relative_frobenius_error": 2.9163653319398484e-07
+    },
+    {
+      "fixture": "random",
+      "n": 257,
+      "variant": "cuda-basic",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:90e98fb93739eef7",
+      "shape": [
+        257,
+        257
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.5656931864782564e-05,
+      "relative_frobenius_error": 2.9163653319398484e-07
+    },
+    {
+      "fixture": "random",
+      "n": 257,
+      "variant": "cuda-tiled",
+      "reference": "NumPy FP64 matmul",
+      "input_hash": "fnv1a64:90e98fb93739eef7",
+      "shape": [
+        257,
+        257
+      ],
+      "atol": 0.001,
+      "rtol": 0.001,
+      "exact": false,
+      "all_finite": true,
+      "validation_passed": true,
+      "max_abs_error": 1.5656931864782564e-05,
+      "relative_frobenius_error": 2.9163653319398484e-07
+    }
+  ],
+  "finished_utc": "2026-12-03T14:34:13.404583+00:00",
+  "check_count": 36
+}

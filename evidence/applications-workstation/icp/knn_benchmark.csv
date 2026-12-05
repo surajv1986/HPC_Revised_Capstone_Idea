@@ -1,0 +1,8 @@
+scene,level,kernel,threads,device,queries,targets,gpairs,gflop,ms,gpairs_per_s,gflops,speedup,verified,exact_match,correct,h2d_ms,kernel_ms,d2h_ms,h2d_bytes,d2h_bytes,dram_model_bytes
+dragon,0,L0_naive,1,cpu x1,100052,125066,12.5131,100.105,8273.428,1.512,12.10,1.00,pass,1.00000,1.00000,,,,,,
+dragon,1,L1_gemm_rows,1,cpu x1,100052,125066,12.5131,100.105,11698.412,1.070,8.56,0.71,pass,1.00000,1.00000,,,,,,
+dragon,2,L2_fused_tiled,1,cpu x1,100052,125066,12.5131,100.105,1228.871,10.183,81.46,6.73,pass,1.00000,1.00000,,,,,,
+dragon,3,L3_fused_omp,16,cpu x16,100052,125066,12.5131,100.105,142.016,88.110,704.88,58.26,pass,1.00000,1.00000,,,,,,
+dragon,4,L4_cuda_materialised,1,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",100052,125066,12.5131,100.105,294.615,42.473,339.78,28.08,pass,1.00000,1.00000,0.309,277.423,0.337,1600832,800416,100104827456
+dragon,5,L5_cuda_fused,1,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",100052,125066,12.5131,100.105,12.689,986.109,7888.87,652.00,pass,1.00000,1.00000,0.381,11.322,0.263,1600832,800416,784814144
+dragon,6,L6_cuda_fused_reg,1,"NVIDIA GeForce RTX 5060 Ti (sm_120, 36 SMs, 16283 MiB)",100052,125066,12.5131,100.105,10.139,1234.153,9873.22,816.00,pass,1.00000,1.00000,0.265,9.014,0.252,1600832,800416,394608224
