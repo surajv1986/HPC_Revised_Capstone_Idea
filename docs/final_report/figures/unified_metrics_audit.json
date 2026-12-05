@@ -1,0 +1,193 @@
+{
+  "bars_throughput": [
+    [
+      "Kaggle Xeon \u00b7 Serial ijk (N=2048)",
+      0.25
+    ],
+    [
+      "i7-12700H \u00b7 Serial ikj (N=1024)",
+      14.447
+    ],
+    [
+      "i7-12700H \u00b7 OMP ikj 6T (N=1024)",
+      67.218
+    ],
+    [
+      "EPYC 7B13 \u00b7 OMP b64 8T (N=1024)",
+      117.684
+    ],
+    [
+      "Apple M5 \u00b7 OMP ikj 8T (N=1024)",
+      141.502
+    ],
+    [
+      "Ryzen 9 7900X \u00b7 OMP ikj 12T (N=2048)",
+      121.615
+    ],
+    [
+      "Ryzen 9 7900X \u00b7 OMP+SIMD L3 (IPL)",
+      240.196
+    ],
+    [
+      "Ryzen 9 7900X \u00b7 OpenBLAS 16T (N=4096)",
+      763.82
+    ],
+    [
+      "Tesla T4 \u00b7 Basic CUDA (N=2048)",
+      541.857
+    ],
+    [
+      "RTX 3050 Ti \u00b7 Tiled 16\u00d716 (N=1024)",
+      574.017
+    ],
+    [
+      "Tesla T4 \u00b7 Tiled 16\u00d716 (N=2048)",
+      910.196
+    ],
+    [
+      "2\u00d7 Tesla T4 \u00b7 Multi-GPU (N=1024)",
+      1001.674
+    ],
+    [
+      "RTX 5060 Ti \u00b7 Tiled 16\u00d716 (N=4096)",
+      1990.065
+    ],
+    [
+      "RTX 5060 Ti \u00b7 Register-tiled L4 (IPL)",
+      4526.196
+    ],
+    [
+      "RTX 5060 Ti \u00b7 cuBLAS SGEMM (N=4096)",
+      15681.473
+    ],
+    [
+      "TPU v5 lite \u00b7 FP32 Highest (N=4096)",
+      29019.865
+    ],
+    [
+      "TPU v5 lite \u00b7 BF16 MXU* (N=4096)",
+      142801.136
+    ]
+  ],
+  "same_host_speedups": [
+    [
+      "i7-12700H ikj/ijk (1T, N=1024)",
+      23.3267
+    ],
+    [
+      "Apple M5 ikj/ijk (1T, N=2048)",
+      21.452
+    ],
+    [
+      "Colab EPYC ikj/ijk (1T, N=2048)",
+      42.8408
+    ],
+    [
+      "Ryzen 9 ikj/ijk (1T, N=2048)",
+      35.1835
+    ],
+    [
+      "Kaggle Xeon OMP4/Serial (N=2048)",
+      1.6664
+    ],
+    [
+      "i7-12700H OMP6 ikj/ijk (N=1024)",
+      108.5298
+    ],
+    [
+      "Apple M5 OMP8 ikj/ijk (N=2048)",
+      88.3926
+    ],
+    [
+      "Ryzen 9 OMP12 ikj/ijk (N=2048)",
+      288.2949
+    ],
+    [
+      "Kaggle T4 Basic/Tiled (N=2048)",
+      1.6798
+    ],
+    [
+      "5060 Ti Basic/Tiled (N=4096, Dec 4)",
+      1.665
+    ],
+    [
+      "2\u00d7T4 vs 1\u00d7T4 Resident (N=256)",
+      0.6337
+    ],
+    [
+      "2\u00d7T4 vs 1\u00d7T4 Resident (N=1024)",
+      1.8403
+    ],
+    [
+      "2\u00d7T4 vs 1\u00d7T4 Resident (N=2048)",
+      0.8455
+    ]
+  ],
+  "tile_sweep_gflops": {
+    "rtx3050ti_1024": [
+      438.12,
+      574.02,
+      488.51
+    ],
+    "rtx5060ti_1024": [
+      1493.53,
+      1912.37,
+      1847.56
+    ],
+    "rtx5060ti_2048": [
+      1514.68,
+      1752.66,
+      1929.37
+    ]
+  },
+  "offload_compute_share_pct": [
+    [
+      "RTX 3050 Ti (N=256)",
+      27.17
+    ],
+    [
+      "RTX 3050 Ti (N=1024)",
+      71.16
+    ],
+    [
+      "1\u00d7 Tesla T4 (N=256)",
+      22.23
+    ],
+    [
+      "1\u00d7 Tesla T4 (N=1024)",
+      60.14
+    ],
+    [
+      "1\u00d7 Tesla T4 (N=2048)",
+      61.21
+    ],
+    [
+      "2\u00d7 Tesla T4 (N=1024)",
+      53.14
+    ],
+    [
+      "2\u00d7 Tesla T4 (N=2048)",
+      75.08
+    ],
+    [
+      "RTX 5060 Ti Tiled (N=1024)",
+      47.83
+    ],
+    [
+      "RTX 5060 Ti Tiled (N=4096)",
+      74.25
+    ],
+    [
+      "RTX 5060 Ti cuBLAS (N=4096)",
+      30.1
+    ],
+    [
+      "TPU v5 lite FP32 (N=1024)",
+      9.38
+    ],
+    [
+      "TPU v5 lite FP32 (N=4096)",
+      15.25
+    ]
+  ]
+}
