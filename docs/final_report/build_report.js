@@ -72,12 +72,12 @@ function TABLE(widths, header, rows, caption) {
 
 const c = [];
 // ------------------------------------------------------------------ title
-c.push(new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "High Performance Computing · Capstone project · Final report · December 2026", size: 19, color: "555555" })] }));
-c.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun("Parallelisation and Optimisation of Matrix Multiplication with OpenMP and CUDA")] }));
-c.push(new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: "One matrix product measured on CPUs, GPUs and a TPU, and applied to player similarity and 3D scan alignment", size: 26, color: "333333" })] }));
-c.push(P("Suraj Iyer, Mexson Fernandes, Rishabh Gupta"));
-c.push(P("Course: High Performance Computing"));
-c.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "257DE0", space: 1 } }, spacing: { after: 200 }, children: [] }));
+c.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [new TextRun({ text: "High Performance Computing · Capstone project · Final report · December 2026", size: 19, color: "555555" })] }));
+c.push(new Paragraph({ heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER, children: [new TextRun("CPU and GPU Optimisation of Matrix Multiplication using OpenMP and CUDA")] }));
+c.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: "One matrix product measured on CPUs, GPUs and a TPU, and applied to player similarity and 3D scan alignment", size: 26, color: "333333" })] }));
+c.push(P("Suraj Iyer, Mexson Fernandes, Rishabh Gupta", { alignment: AlignmentType.CENTER }));
+c.push(P("Course: High Performance Computing", { alignment: AlignmentType.CENTER }));
+c.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "000000", space: 1 } }, spacing: { after: 200 }, children: [] }));
 
 // ------------------------------------------------------------------ abstract
 c.push(H1("Abstract"));
@@ -490,8 +490,10 @@ c.push(CODE("python scripts/profile_project.py --binary build-cuda/matmul_bench 
 c.push(new Paragraph({ spacing: { after: 120 }, children: [] }));
 c.push(H2("Team contributions"));
 c.push(...TABLE([25, 75], ["Member", "Contribution"], [
-  ["Suraj Iyer", "[[Contribution]]"], ["Mexson Fernandes", "[[Contribution]]"], ["Rishabh Gupta", "[[Contribution]]"],
-]));
+  ["Suraj Iyer", "Initial implementation of the benchmark: the serial, OpenMP, basic CUDA and tiled CUDA kernels, the command-line harness, the FP64 validation and the test suite. Kaggle workflow, GPU timing validation, scoped CUDA profiling and the two-T4 benchmark with its acceptance evidence. The CPU locality, OpenMP scaling and CUDA tile-width study on the laptop. Run guides, the earlier benchmark report and the presentation and viva slides."],
+  ["Mexson Fernandes", "The two applications, IPL player similarity and ICP scan alignment, with their CPU and CUDA kernels. The Colab CPU and TPU benchmark and notebook. All workstation runs: the core study repeat, Nsight Compute counters, cuBLAS and OpenBLAS baselines, the fused multiply-add comparison and the CPU scaling and monitoring runs. Logical-core support for the Mac run script. This report, its figure and build scripts and the evidence folders."],
+  ["Rishabh Gupta", "The two-GPU kernel and its integration into the harness, with the Kaggle runbooks and the one-GPU and two-GPU benchmark figures. The Apple M5 CPU locality study, its local run guide and evidence. Co-author of the TPU benchmark. The cross-platform evaluation charts in Figures 22 to 24 (scripts/plot_unified_overview.py)."],
+], "Table 23. Contributions, compiled from the commit history of the submission-capstone branch (34 commits)."));
 
 c.push(H1("References"));
 [
@@ -509,7 +511,7 @@ c.push(H1("References"));
 
 const head = (size, before, after, color = "1F2A44") => ({ run: { font: FONT, size, bold: true, color }, paragraph: { spacing: { before, after }, keepNext: true } });
 const doc = new Document({
-  creator: "HPC capstone team", title: "Parallelisation and Optimisation of Matrix Multiplication with OpenMP and CUDA",
+  creator: "HPC capstone team", title: "CPU and GPU Optimisation of Matrix Multiplication using OpenMP and CUDA",
   styles: {
     default: {
       document: { run: { font: FONT, size: 22 } },
